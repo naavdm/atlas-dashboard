@@ -1,4 +1,4 @@
-import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { createServer, type IncomingMessage } from "node:http";
 import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
@@ -15,7 +15,8 @@ import { homeDeadlineCommandSchema } from "./shared/atlas-home";
 import { exactFields, isSharedHome } from "./shared/atlas-home-preferences";
 import { starterHome, starterIds, workspaceNameLimit } from "./shared/atlas-setup";
 
-const data = process.cwd();
+const desktop = !!process.versions.electron;
+const data = desktop ? process.env.ATLAS_DESKTOP_DATA! : process.cwd();
 const port = Number(process.env.ATLAS_PORT);
 const address = "127.0.0.1:" + port;
 const origin = "http://" + address;
@@ -49,22 +50,24 @@ async function load() {
 let active = await load();
 let creating = false;
 
-function json(res: ServerResponse, status: number, body: unknown) {
-  res.writeHead(status, {"Content-Type": "application/json; charset=utf-8"});
-  res.end(JSON.stringify(body));
+function json(status: number, body: unknown) {
+  return { status, body: JSON.stringify(body), type: "application/json; charset=utf-8" };
 }
 class RequestError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
-async function body(req: IncomingMessage, limit: number): Promise<unknown> {
-  if (req.headers["content-type"]?.split(";")[0].trim() !== "application/json")
+async function body(req: IncomingMessage | Request, limit: number): Promise<unknown> {
+  const contentType = req instanceof Request ? req.headers.get("content-type") : req.headers["content-type"];
+  if (contentType?.split(";")[0].trim() !== "application/json")
     throw new RequestError(415, "Expected JSON.");
   const parts: Buffer[] = [];
   let size = 0;
-  for await (const part of req.iterator({ destroyOnReturn: false })) {
+  const stream = req instanceof Request ? req.body : req.iterator({ destroyOnReturn: false });
+  if (!stream) throw new RequestError(400, "Missing JSON.");
+  for await (const part of stream) {
     size += part.length;
     if (size > limit) {
-      req.resume();
+      if (!(req instanceof Request)) req.resume();
       throw new RequestError(413, "Request too large.");
     }
     parts.push(part);
@@ -72,10 +75,10 @@ async function body(req: IncomingMessage, limit: number): Promise<unknown> {
   try { return JSON.parse(Buffer.concat(parts).toString()); }
   catch { throw new RequestError(400, "Invalid JSON."); }
 }
-async function api(req: IncomingMessage, res: ServerResponse, path: string) {
+async function api(req: IncomingMessage | Request, path: string) {
   const post = req.method === "POST";
   if (path === "/api/companies" && !post)
-    return json(res, 200, active ? [{
+    return json(200, active ? [{
       ...active.workspace,
       quotaSources: { codex: !!process.env.ATLAS_CODEX_BIN, claude: process.env.ATLAS_CLAUDE === "1" },
     }] : []);
@@ -96,42 +99,42 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
       await writeFile(temp, JSON.stringify(current.workspace), {flag: "wx", mode: 0o600, flush: true});
       await rename(temp, metadata);
       active = current;
-      return json(res, 201, {companyId: current.workspace.id, issuePrefix: current.workspace.issuePrefix});
+      return json(201, {companyId: current.workspace.id, issuePrefix: current.workspace.issuePrefix});
     } finally { creating = false; }
   }
   const prefix = "/api/workspace/atlas/owner/";
   if (active && path === prefix + "home-layouts/" + active.workspace.id) {
-    if (!post) return json(res, 200, await active.layouts.get());
+    if (!post) return json(200, await active.layouts.get());
     const cmd = await body(req, 420000);
     if (!exactFields(cmd, ["expectedRevision", "preferences"]) ||
         typeof cmd.expectedRevision !== "number" || !Number.isSafeInteger(cmd.expectedRevision) ||
         cmd.expectedRevision < 0 || !isSharedHome(cmd.preferences))
       throw new RequestError(400, "Check the layout settings.");
     const result = await active.layouts.update(cmd.expectedRevision, cmd.preferences);
-    return json(res, result.status, result.data);
+    return json(result.status, result.data);
   }
   if (active && !post && path === prefix + "claude-quota/" + active.workspace.id)
-    return json(res, 200, await claudeQuota(data));
+    return json(200, await claudeQuota(desktop ? process.env.ATLAS_SNAPSHOT_DIR! : data));
   if (active && !post && path === prefix + "quota/" + active.workspace.id)
-    return json(res, 200, await quota());
+    return json(200, await quota());
   if (active && post && path === prefix + "projects/" + active.workspace.id) {
     const cmd = projectCommand.safeParse(await body(req, 65536));
     if (!cmd.success) throw new RequestError(400, "Check the project details, milestones and links.");
-    return json(res, 200, await active.todos.command(cmd.data));
+    return json(200, await active.todos.command(cmd.data));
   }
   if (active && post && path === prefix + "github/" + active.workspace.id)
-    return json(res, 200, await checkGithub(await body(req, 1024)));
+    return json(200, await checkGithub(await body(req, 1024)));
   if (active && path === prefix + "todos/" + active.workspace.id) {
-    if (!post) return json(res, 200, await active.todos.get());
+    if (!post) return json(200, await active.todos.get());
     const cmd = todoCommand.safeParse(await body(req, 4096));
     if (!cmd.success) throw new RequestError(400, "Check the task name, project and due date.");
-    return json(res, 200, await active.todos.command(cmd.data));
+    return json(200, await active.todos.command(cmd.data));
   }
   if (active && path === prefix + "deadlines/" + active.workspace.id) {
-    if (!post) return json(res, 200, await active.deadlines.get());
+    if (!post) return json(200, await active.deadlines.get());
     const cmd = homeDeadlineCommandSchema.safeParse(await body(req, 4096));
     if (!cmd.success) throw new RequestError(400, "Check the deadline name and date.");
-    return json(res, 200, await active.deadlines.command(cmd.data));
+    return json(200, await active.deadlines.command(cmd.data));
   }
   throw new RequestError(404, "Unknown operation.");
 }
@@ -140,6 +143,7 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
 const assets = new Map<string, { bytes: Buffer; type: string }>();
 for (const [file, type] of Object.entries({
   "index.html": "text/html; charset=utf-8", "app.js": "text/javascript", "app.css": "text/css",
+  "atlas/horizon.svg": "image/svg+xml",
   "atlas/launch.js": "text/javascript", "atlas/launch.css": "text/css",
   "atlas/brand/atlas-wordmark.svg": "image/svg+xml", "atlas/icon.svg": "image/svg+xml",
   "fonts/rajdhani/Rajdhani-SemiBold.ttf": "font/ttf",
@@ -147,40 +151,57 @@ for (const [file, type] of Object.entries({
   const bytes = await readFile(new URL("./web/" + file, import.meta.url));
   assets.set("/" + file, { bytes, type });
 }
-async function handle(req: IncomingMessage, res: ServerResponse) {
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
-  res.setHeader("X-Frame-Options", "SAMEORIGIN");
-  res.setHeader("Referrer-Policy", "no-referrer");
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
-  const site = req.headers["sec-fetch-site"];
-  if (req.socket.remoteAddress !== "127.0.0.1" || req.headers.host !== address ||
+const headers = {
+  "Cache-Control": "no-store",
+  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "Cross-Origin-Resource-Policy": "same-origin",
+};
+
+async function route(req: IncomingMessage | Request, path: string, navigation: boolean) {
+  try {
+    if (req.method !== "GET" && req.method !== "POST") throw new RequestError(405, "Unsupported method.");
+    if (path.startsWith("/api/")) return await api(req, path);
+    if (req.method !== "GET") throw new RequestError(405, "Unsupported method.");
+    const page = path === "/" || path === "/LOCAL/workspace/home";
+    const asset = assets.get(page ? "/index.html" : path);
+    if (asset) return { status: 200, type: asset.type, body: asset.bytes };
+    if (navigation && path.startsWith("/LOCAL/"))
+      return { status: 302, type: "text/plain", body: "" };
+    throw new RequestError(404, "Not found.");
+  } catch (error) {
+    if (error instanceof RequestError || error instanceof DeadlineError || error instanceof TodoError || error instanceof GithubError)
+      return json(error.status, {error: error.message});
+    return json(503, {error: "Could not read or save your workspace. Check available disk space."});
+  }
+}
+
+// Electron intercepts this origin internally. Desktop mode never binds a TCP port.
+export async function desktopRequest(req: Request) {
+  const url = new URL(req.url);
+  if (!desktop || url.origin !== "https://atlas.invalid") return new Response(null, {status: 403});
+  const result = await route(req, url.pathname, req.mode === "navigate");
+  if (result.status === 302) return Response.redirect(url.origin + "/LOCAL/workspace/home");
+  return new Response(typeof result.body === "string" ? result.body : new Uint8Array(result.body),
+    {status: result.status, headers: {...headers, "Content-Type": result.type}});
+}
+
+if (!desktop) {
+  const server = createServer({requestTimeout: 15000, headersTimeout: 10000}, async (req, res) => {
+    const site = req.headers["sec-fetch-site"];
+    const navigation = req.headers["sec-fetch-mode"] === "navigate";
+    const forbidden = req.socket.remoteAddress !== "127.0.0.1" || req.headers.host !== address ||
       (req.headers.origin !== undefined && req.headers.origin !== origin) ||
       (req.method === "POST" && req.headers.origin !== origin) ||
-      (site && site !== "none" && site !== "same-origin" && req.headers["sec-fetch-mode"] !== "navigate"))
-    throw new RequestError(403, "Open Atlas from this computer.");
-  if (req.method !== "GET" && req.method !== "POST") throw new RequestError(405, "Unsupported method.");
-  const path = req.url?.split("?")[0] ?? "";
-  if (path.startsWith("/api/")) return api(req, res, path);
-  if (req.method !== "GET") throw new RequestError(405, "Unsupported method.");
-  const page = path === "/" || path === "/LOCAL/workspace/home";
-  const asset = assets.get(page ? "/index.html" : path);
-  if (!asset) {
-    if (req.headers["sec-fetch-mode"] === "navigate" && path.startsWith("/LOCAL/")) {
-      res.writeHead(302, {Location: "/LOCAL/workspace/home"});
-      return res.end();
-    }
-    throw new RequestError(404, "Not found.");
-  }
-  res.writeHead(200, {"Content-Type": asset.type, "Content-Length": asset.bytes.length});
-  res.end(asset.bytes);
-}
-const server = createServer({requestTimeout: 15000, headersTimeout: 10000}, (req, res) => {
-  handle(req, res).catch(error => {
-    if (error instanceof RequestError || error instanceof DeadlineError || error instanceof TodoError || error instanceof GithubError) json(res, error.status, {error: error.message});
-    else json(res, 503, {error: "Could not read or save your workspace. Check available disk space."});
+      (site && site !== "none" && site !== "same-origin" && !navigation);
+    const result = forbidden ? json(403, {error: "Open Atlas from this computer."})
+      : await route(req, req.url?.split("?")[0] ?? "", navigation);
+    if (result.status === 302) res.setHeader("Location", "/LOCAL/workspace/home");
+    res.writeHead(result.status, {...headers, "Content-Type": result.type, "Content-Length": Buffer.byteLength(result.body)});
+    res.end(result.body);
   });
-});
-server.once("error", () => { console.error("Atlas could not start. Check the port and try again."); process.exitCode = 1; });
-server.listen(port, "127.0.0.1", () => console.log("Atlas is ready at " + origin));
+  server.once("error", () => { console.error("Atlas could not start. Check the port and try again."); process.exitCode = 1; });
+  server.listen(port, "127.0.0.1", () => console.log("Atlas is ready at " + origin));
+}

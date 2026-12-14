@@ -1,4 +1,5 @@
 // Standalone Claude Code status line. Keep raw session input in memory only.
+import { homedir } from "node:os";
 import { randomUUID } from "node:crypto";
 import { mkdir, lstat, writeFile, rename, unlink } from "node:fs/promises";
 import { join } from "node:path";
@@ -31,10 +32,10 @@ async function capture() {
     if (!quiet) console.log("Claude Code · Waiting for usage");
     return;
   }
-  const dir = join(process.env.HOME, ".atlas-local");
+  const dir = join(homedir(), ".atlas-local");
   await mkdir(dir, { recursive: true, mode: 0o700 });
   const stat = await lstat(dir);
-  if (!stat.isDirectory() || stat.uid !== process.getuid() || (stat.mode & 0o777) !== 0o700) throw Error();
+  if (!stat.isDirectory() || (process.getuid && (stat.uid !== process.getuid() || (stat.mode & 0o777) !== 0o700))) throw Error();
   const tmp = join(dir, ".claude-" + randomUUID());
   try {
     await writeFile(tmp, JSON.stringify({ at, windows }), { flag: "wx", mode: 0o600 });

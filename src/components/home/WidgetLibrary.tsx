@@ -32,7 +32,7 @@ export const catalog: Record<Widget, [LucideIcon, string]> = {
   custom: [Sun, "Start with a workday tracker. Edit CustomWidget.tsx in the source to make it your own."],
   quota: [Activity, "Track Codex and Claude Code limits and resets. Both providers are optional."],
   focus: [Timer, "Start a 15, 25 or 45 minute focus session. The timer keeps its place through reloads."],
-  note: [StickyNote, "Keep a short note handy. It saves automatically in this browser for this workspace."],
+  note: [StickyNote, "Keep a short note handy. It saves automatically locally for this workspace."],
   clock: [Clock3, "See the date and time in your device’s time zone, updated every minute."],
   deadline: [CalendarDays, "Choose a deadline and see how much time is left or how late it is."],
   year: [CalendarDays, "See how much of the year has passed and the current day number."],

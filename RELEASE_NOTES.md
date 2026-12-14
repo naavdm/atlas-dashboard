@@ -1,41 +1,30 @@
-# Atlas Dashboard 0.1.0-beta.5
+# Atlas Dashboard 0.1.0-beta.6
 
-Projects and releases · Linux · 14 December 2026
+**Windows and Linux desktop beta · 14 December 2026**
 
-The new **Projects** widget brings your work together on Home. Named task groups appear automatically. Select **New** to start a project before adding tasks.
+Choose one installer, open Atlas and pick your layout. The app includes its own runtime, works offline and saves your workspace on your computer. No terminal or account needed for the dashboard.
 
-- Choose a color or upload a cover. Switch between cards and a compact list.
-- Add a release name, target date and milestone checklist. Progress counts milestones when present and tasks otherwise.
-- Save project shortcuts and check a public GitHub repository’s default branch, latest push and published release on demand.
-- Rename projects without losing task links. Removing a project keeps its tasks unassigned.
-
-**Upgrading?** Back up your workspace before switching. Saved layouts keep their current widgets. Select **Customize Home → Widget library → Projects → Add to Home** or start with a fresh **Overview**. Earlier versions may not read the new workspace data.
-
-The code and documentation use the [MIT License](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.5/LICENSE). The Atlas name and artwork have [separate branding terms](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.5/BRANDING.md). See the [third-party notices](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.5/THIRD_PARTY.md) for bundled libraries and fonts.
-
-## What to try
-
-- Select a deadline, track the days remaining and see when it becomes overdue.
-- Start a 15, 25 or 45 minute focus session. Pause or reset it from Home.
-- Add a quick note and reopen the same browser profile to see it again.
-- Use **Customize Home** to move and resize widgets, preview screen sizes, and save layouts as templates. Try exporting a layout and importing it back.
-
-## Choose a download
-
-| File | Use |
+| Download | How to start |
 | --- | --- |
-| `atlas-dashboard-0.1.0-beta.5-linux.tar.gz` | Ready to run with Node.js 22.16+, Bash and util-linux on Linux. No npm install required. |
-| `atlas-dashboard-0.1.0-beta.5-source.tar.gz` | Editable source, dependency lock, tests and packaging script. |
-| `SHA256SUMS` | SHA-256 checksums for both archives. |
+| [Windows 10 and 11 · x64](https://github.com/naavdm/atlas-dashboard/releases/download/v0.1.0-beta.6/Atlas-Dashboard-0.1.0-beta.6-Setup.exe) | Open Setup, select **Install** and choose **Finish**. Use the Start menu to return later. |
+| [Ubuntu 22.04+ and Debian 12+ · amd64](https://github.com/naavdm/atlas-dashboard/releases/download/v0.1.0-beta.6/atlas-dashboard-0.1.0-beta.6-amd64.deb) | Open the package with your software installer. Choose **Install**, then open Atlas Dashboard in Applications. |
+| `atlas-dashboard-0.1.0-beta.6-linux.tar.gz` | Linux browser edition with Bash, Node.js 22.16+ and util-linux. |
+| `atlas-dashboard-0.1.0-beta.6-source.tar.gz` | Editable source, dependency lock, tests and packaging scripts. |
 
-Follow the [installation guide](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.5/README.md) to verify and run the download.
+**Unsigned beta.** Windows may flag an unknown publisher. Verify your download against `SHA256SUMS`. Follow your device’s software installation policy. The desktop app was exercised on Linux. Windows installation, reinstallation and removal were checked under Wine. Native Windows testing is still needed.
 
-## Before testing
+![Set up Atlas on your desktop](https://raw.githubusercontent.com/naavdm/atlas-dashboard/v0.1.0-beta.6/docs/setup.png)
 
-This beta is for one trusted computer. Atlas has no login or hosted account sync. Quota integrations are optional. GitHub checks send the repository identifier to GitHub only when requested. The Claude Code helper keeps writing snapshots when configured, even if Atlas is closed. Remove the helper from your status line to stop it. Other programs and users on the same machine can access the running server. The screen previews do not provide remote access.
+## Your first minute with Atlas
 
-Use the same browser profile and port for the quick note and timer. Save important notes separately. Stop Atlas and back up `~/.atlas-local` before testing over an existing local workspace.
+1. Name your workspace. Choose **Overview** to see all eight built-in widgets, **Focus** for a timer beside your notes, or **Planner** for deadlines and tasks.
+2. Select **Create dashboard**. Add a task with a project name. Open the Projects card to plan a release.
+3. Select **Customize Home** to move or hide widgets. The title bar menu includes zoom, full screen, workspace files and optional [AI quota connections](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.6/docs/quota.md).
 
-## Reporting problems
+**Moving from the Linux browser beta?** The desktop app uses a separate profile. Back up your work and follow the [migration instructions](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.6/README.md#install-atlas) before creating a new workspace. Notes, timers and usage history stay in the original browser. Uninstalling the desktop app leaves your profile in place. Updates are manual.
 
-Include the release version, Linux distribution, Node.js and browser versions, steps to reproduce, and what you expected to happen. Use an example workspace and remove personal data from screenshots and logs. Keep security details and workspace files out of public reports.
+The desktop app handles dashboard requests internally. The browser edition uses a loopback server without a login. Use a trusted computer. Project checks contact GitHub on demand. Optional quota tools require separate setup.
+
+For feedback include your operating system, version and steps to reproduce the issue. Keep personal notes, account details and private workspace files out of public reports.
+
+[MIT license](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.6/LICENSE) · [Atlas branding](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.6/BRANDING.md) · [Third-party notices](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.6/THIRD_PARTY.md)

@@ -104,7 +104,7 @@ export function HomeTemplates({
     entries.push({
       ...item,
       id: "saved:" + item.name,
-      description: "Saved in this browser for this workspace.",
+      description: "Saved locally for this workspace.",
       icon: Folder,
     });
   if (loaded)

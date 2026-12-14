@@ -1,6 +1,6 @@
 {
   "name": "atlas-dashboard",
-  "version": "0.1.0-beta.5",
+  "version": "0.1.0-beta.6",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,14 +12,15 @@
     "start": "./atlas"
   },
   "devDependencies": {
+    "@tanstack/react-query": "5.108.7",
     "@types/node": "22.19.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@tanstack/react-query": "5.108.7",
     "esbuild": "0.28.2",
     "lucide-react": "0.574.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "resedit": "3.1.1",
     "typescript": "5.9.3",
     "zod": "4.6.7"
   },

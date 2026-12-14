@@ -68,6 +68,10 @@ export function AtlasSetupPage({ loadFailed }: { loadFailed: boolean }) {
   }
 
   return <main className="atlas-setup">
+    <div className="as-frame">
+    <div className="as-art" aria-hidden="true">
+      <img src="/atlas/brand/atlas-wordmark.svg" alt="" width="162" height="25" />
+    </div>
     <form className="as-card" onSubmit={submit} aria-labelledby="as-title" aria-busy={saving}>
       <header>
         <img src="/atlas/brand/atlas-wordmark.svg" alt="Atlas" width="158" height="32" />
@@ -77,7 +81,7 @@ export function AtlasSetupPage({ loadFailed }: { loadFailed: boolean }) {
       {!blocked && <>
         <label className="as-name">Workspace name
           <input required autoComplete="off" maxLength={workspaceNameLimit} value={name}
-            disabled={saving} onChange={event => setName(event.target.value)} />
+            onFocus={event => event.target.select()} disabled={saving} onChange={event => setName(event.target.value)} />
         </label>
         <fieldset disabled={saving}>
           <legend>Starting layout</legend>
@@ -93,12 +97,13 @@ export function AtlasSetupPage({ loadFailed }: { loadFailed: boolean }) {
       </>}
       {(loadFailed || error) && <p role="alert">{loadFailed ? "Atlas couldn’t check for a saved workspace. Try again before creating one." : error}</p>}
       <footer>
-        <span><HardDrive size={19} aria-hidden="true" />Runs on this computer. No account needed.</span>
+        <span><HardDrive size={19} aria-hidden="true" />Saved on this device. No account needed.</span>
         <button disabled={saving || (!blocked && !name.trim())} type="submit">
           {loadFailed ? "Try again" : saving ? "Creating dashboard…" : exists ? "Open Home" : "Create dashboard"}
           {!saving && <ArrowRight size={18} />}
         </button>
       </footer>
     </form>
+    </div>
   </main>;
 }

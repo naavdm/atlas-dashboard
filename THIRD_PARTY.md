@@ -4,7 +4,9 @@ Atlas Dashboard includes code derived from Paperclip. Its original MIT notice ap
 
 The bundled Rajdhani SemiBold font is by Indian Type Foundry. Its SIL Open Font License 1.1 and copyright notice travel with the font. See `public/fonts/rajdhani/OFL.txt` in the source or `dist/web/fonts/rajdhani/OFL.txt` in the Linux archive.
 
-The Linux bundle contains the following libraries. The build collects their license texts directly from the installed packages in `dist/NOTICES.txt`.
+Desktop installers include Electron 45.7.0. Electron and Chromium notices ship beside the executable in `LICENSE` and `LICENSES.chromium.html`. The app code, artwork and font notices are under `resources/app`. The Windows installer uses NSIS.
+
+The application bundle contains the following libraries. The build collects their license texts directly from the installed packages in `dist/NOTICES.txt`.
 
 | Library | Version | License |
 | --- | --- | --- |

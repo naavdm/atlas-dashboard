@@ -43,7 +43,10 @@ function limits(rawResult: unknown): QuotaResult {
 function readLimits(binary: string): Promise<QuotaResult> {
   return new Promise(resolve => {
     const child = spawn(binary, ["app-server"], {
-      env: { HOME: process.env.ATLAS_USER_HOME, CODEX_HOME: process.env.CODEX_HOME,
+      windowsHide: true,
+      env: { ...(process.platform === "win32" && { USERPROFILE: process.env.USERPROFILE, SystemRoot: process.env.SystemRoot,
+          LOCALAPPDATA: process.env.LOCALAPPDATA, APPDATA: process.env.APPDATA, TEMP: process.env.TEMP, TMP: process.env.TMP }),
+        HOME: process.env.ATLAS_USER_HOME, CODEX_HOME: process.env.CODEX_HOME,
         PATH: process.env.ATLAS_CLI_PATH, LANG: "C.UTF-8" },
       stdio: ["pipe", "pipe", "ignore"],
     });
@@ -88,7 +91,7 @@ function readLimits(binary: string): Promise<QuotaResult> {
       }
     });
     send({ method: "initialize", id: 1, params: {
-      clientInfo: { name: "atlas_dashboard", version: "0.1.0-beta.5" },
+      clientInfo: { name: "atlas_dashboard", version: "0.1.0-beta.6" },
     } });
   });
 }

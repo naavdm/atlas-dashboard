@@ -99,10 +99,14 @@ export function AiQuota({ companyId, now, sources }: Props & { sources: Sources 
     </header>
     {provider ? <ProviderQuota key={provider + companyId} provider={provider} companyId={companyId} now={now}/> :
       <div className="aq-connect"><strong>Connect your coding tools</strong>
+        {location.hostname === "atlas.invalid" ? <>
+          <p>Open the Atlas menu in the title bar to connect Codex or Claude Code.</p>
+          <small>Optional · Your dashboard works offline.</small>
+        </> : <>
         <p>Restart Atlas with the options you use.</p>
         <code>./atlas --codex</code>
         <code>./atlas --claude</code>
-        <small>For Claude Code, run ./atlas --claude-setup first. You can enable both providers together.</small>
+        <small>For Claude Code, run ./atlas --claude-setup first. You can enable both providers together.</small></>}
       </div>}
   </section>;
 }
@@ -155,7 +159,7 @@ function ProviderQuota({ companyId, now, provider }: Props & { provider: Provide
         {memoryOnly && <small>Browser storage unavailable. History is temporary.</small>}
       </> : <p role="status">{claude ?
         result?.status === "waiting"
-          ? "Waiting for a Claude Code reading. Run ./atlas --claude-setup, configure the status line and use Claude Code."
+          ? "Waiting for a reading. Configure the Atlas status line and use Claude Code."
           : "Couldn’t read the Claude Code snapshot. Check your status line setup."
         : result?.status === "unsupported" ? "Codex returned no active quota window for this account." :
         "Couldn’t read quota. Check your connection and Codex CLI sign-in, then retry."}</p>}

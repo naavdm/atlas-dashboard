@@ -24,11 +24,11 @@ export function HomeSyncPanel({ sync, back }: { sync: HomeSync; back: () => void
     pending: "Your edits will sync shortly.",
     checking: "Checking your private workspace for updates…",
     syncing: "Saving your settings to Atlas…",
-    paused: "Sync is paused in this browser. You can continue editing here.",
+    paused: "Sync is paused locally. You can continue editing here.",
     offline: "Atlas couldn’t be reached. This browser will retry when you reconnect.",
     locked: "Reopen Atlas from this computer to resume syncing.",
     invalid: "Check the saved layouts. Sync supports up to 100 named layouts.",
-    unavailable: "Sync is unavailable for this workspace. Changes stay in this browser.",
+    unavailable: "Sync is unavailable for this workspace. Changes stay locally.",
     deferred: "Another device changed Home. Close the editor or sync now to apply the updates.",
     conflict:
       "Both versions have edits to the same settings. Choose which version to use for those edits. Other changes will be combined.",

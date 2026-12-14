@@ -10,7 +10,7 @@ const options = {
   define:{"process.env.NODE_ENV":'"production"'},
 };
 const client = await build({...options, entryPoints:["src/app.tsx"], outfile:web+"/app.js",
-  external:["/fonts/*"], platform:"browser", format:"esm", target:"es2022"});
+  external:["/fonts/*", "/atlas/*"], platform:"browser", format:"esm", target:"es2022"});
 const server = await build({...options, entryPoints:["src/server.ts"], outfile:"dist/server.mjs",
   platform:"node", format:"esm", target:"node22"});
 const packages = new Set();

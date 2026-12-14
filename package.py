@@ -13,11 +13,11 @@ if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-(?:rc|beta)\.[0-9]+)?", version)
     raise ValueError("Invalid release version")
 name = "atlas-dashboard-" + version
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "releases" / name
-out.mkdir(parents=True, exist_ok=True)
-common = ["claude-statusline.mjs", "docs/quota.md", "docs/widgets.md", "docs/full-dashboard.png", "docs/overview.png", "LICENSE", "BRANDING.md", "README.md", "RELEASE_NOTES.md", "THIRD_PARTY.md", "atlas"]
+common = ["claude-statusline.mjs", "docs/quota.md", "docs/widgets.md", "docs/full-dashboard.png", "docs/overview.png", "docs/setup.png", "LICENSE", "BRANDING.md", "README.md", "RELEASE_NOTES.md", "THIRD_PARTY.md", "atlas"]
 assets = """
 atlas/brand/atlas-wordmark.svg
 atlas/icon.svg
+atlas/horizon.svg
 atlas/launch.css
 atlas/launch.js
 fonts/rajdhani/OFL.txt
@@ -27,11 +27,17 @@ index.html
 source = """
 .gitignore
 build.mjs
+desktop/brand.mjs
+desktop/build.py
+desktop/main.cjs
+desktop/preload.cjs
+desktop/setup.nsi
 package.json
 package-lock.json
 package.py
 tsconfig.json
 tests/server.test.mjs
+tests/desktop.test.mjs
 tests/projects.test.mjs
 src/shared/projects.ts
 src/github.ts
@@ -129,13 +135,14 @@ def check_inputs():
     for asset in assets:
         if (root / "public" / asset).read_bytes() != (root / "dist/web" / asset).read_bytes():
             raise ValueError(f"Rebuild before packaging {asset}")
-    for folder, include in [("src", source), ("tests", source), ("public", ["public/" + f for f in assets])]:
+    for folder, include in [("desktop", source), ("src", source), ("tests", source), ("public", ["public/" + f for f in assets])]:
         for file in (root / folder).rglob("*"):
-            if file.is_file() and str(file.relative_to(root)) not in include:
+            if "__pycache__" not in file.parts and file.is_file() and str(file.relative_to(root)) not in include:
                 raise ValueError(f"Review unlisted file: {file.relative_to(root)}")
 
 
 if __name__ == "__main__":
+    out.mkdir(parents=True, exist_ok=True)
     check_inputs()
     hashes = archive("linux", runtime + ["dist/web/" + asset for asset in assets])
     hashes += archive("source", source + ["public/" + asset for asset in assets])

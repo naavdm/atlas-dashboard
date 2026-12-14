@@ -54,10 +54,10 @@ export function QuickNote({ scope }: Scope) {
       />
       <small role="status">
         {note.failed
-          ? "Unable to save in this browser"
+          ? "Unable to save locally"
           : note.value
-            ? "Saved in this browser"
-            : "Stored in this browser"}
+            ? "Saved locally"
+            : "Stored locally"}
       </small>
     </section>
   );
