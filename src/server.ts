@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import { claudeQuota } from "./claude-quota";
 import { quota } from "./quota";
+import { HomeTodos, TodoError } from "./todos";
+import { todoCommand } from "./shared/todos";
 import { HomeLayouts } from "./layouts";
 import { DeadlineError, HomeDeadlines } from "./deadlines";
 import { homeDeadlineCommandSchema } from "./shared/atlas-home";
@@ -27,6 +29,7 @@ function stores(workspace: z.infer<typeof identity>) {
   return {
     workspace,
     layouts: new HomeLayouts(join(dir, "layouts.json"), workspace.id),
+    todos: new HomeTodos(join(dir, "todos.json")),
     deadlines: new HomeDeadlines(join(dir, "deadlines.json")),
   };
 }
@@ -109,6 +112,12 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
     return json(res, 200, await claudeQuota(data));
   if (active && !post && path === prefix + "quota/" + active.workspace.id)
     return json(res, 200, await quota());
+  if (active && path === prefix + "todos/" + active.workspace.id) {
+    if (!post) return json(res, 200, await active.todos.get());
+    const cmd = todoCommand.safeParse(await body(req, 4096));
+    if (!cmd.success) throw new RequestError(400, "Check the task name, project and due date.");
+    return json(res, 200, await active.todos.command(cmd.data));
+  }
   if (active && path === prefix + "deadlines/" + active.workspace.id) {
     if (!post) return json(res, 200, await active.deadlines.get());
     const cmd = homeDeadlineCommandSchema.safeParse(await body(req, 4096));
@@ -160,7 +169,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 }
 const server = createServer({requestTimeout: 15000, headersTimeout: 10000}, (req, res) => {
   handle(req, res).catch(error => {
-    if (error instanceof RequestError || error instanceof DeadlineError) json(res, error.status, {error: error.message});
+    if (error instanceof RequestError || error instanceof DeadlineError || error instanceof TodoError) json(res, error.status, {error: error.message});
     else json(res, 503, {error: "Could not read or save your workspace. Check available disk space."});
   });
 });

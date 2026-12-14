@@ -88,7 +88,7 @@ function readLimits(binary: string): Promise<QuotaResult> {
       }
     });
     send({ method: "initialize", id: 1, params: {
-      clientInfo: { name: "atlas_dashboard", version: "0.1.0-beta.3" },
+      clientInfo: { name: "atlas_dashboard", version: "0.1.0-beta.4" },
     } });
   });
 }

@@ -1,5 +1,6 @@
 import "./base.css";
 import { useEffect, useState } from "react";
+import { HomeTodos } from "./components/home/HomeTodos";
 import { CustomWidget } from "./components/home/CustomWidget";
 import { AiQuota } from "./components/home/AiQuota";
 import { createRoot } from "react-dom/client";
@@ -64,6 +65,7 @@ function Home({workspace}: {workspace: Workspace}) {
       {layout.editor}
       {renderHomeGrid(layout.layout, ready, {
         ...layout.extras,
+        todos: <HomeTodos companyId={workspace.id} now={now}/>,
         custom: <CustomWidget now={now}/>,
         quota: <AiQuota sources={workspace.quotaSources} companyId={workspace.id} now={now} />,
         year: <Dial widget="year" value={progress.percent + "%"} detail={"Day " + progress.elapsed} percent={progress.percent}/>,

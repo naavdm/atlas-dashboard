@@ -6,11 +6,11 @@ Keep your editor on one screen and your day on the other. See what needs doing, 
 
 Atlas is free and open source. **Arrange widgets in the browser or build your own in React.**
 
-[**Download the Linux beta**](https://github.com/naavdm/atlas-dashboard/releases/tag/v0.1.0-beta.3) · [Quick start](#start-in-a-terminal) · [Build a widget](docs/widgets.md) · [Build from source](#build-from-source) · [Data and privacy](#data-and-privacy)
+[**Download the Linux beta**](https://github.com/naavdm/atlas-dashboard/releases/tag/v0.1.0-beta.4) · [Quick start](#start-in-a-terminal) · [Build a widget](docs/widgets.md) · [Build from source](#build-from-source) · [Data and privacy](#data-and-privacy)
 
 ![Illustration of the personal build with sample projects, tasks, calendar and health readings](docs/full-dashboard.png)
 
-*The personal setup that inspired Atlas, illustrated with sample data. The Digital Twin, Projects, Garmin, Todoist and Outlook are specific to this build. The screenshot below shows the downloadable beta.*
+*The personal setup that inspired Atlas, illustrated with sample data. The Digital Twin, standalone Projects panel, Garmin, Todoist and Outlook are specific to this build. The screenshot below shows the downloadable beta.*
 
 ## One screen for deep work. Another for release day.
 
@@ -18,7 +18,15 @@ Start with **Focus** and set a 25-minute timer. Keep a note beside it for ideas 
 
 Prefer everything in view? Start with **Overview** and arrange it yourself. In this example, a developer has added a workday tracker beneath their to-do list.
 
-![The Linux beta with a workday widget, release countdown, focus timer, notes and sample usage data](docs/overview.png)
+![The Linux beta with native to-dos grouped by project, a workday tracker, release countdown, focus timer and sample usage data](docs/overview.png)
+
+## Track all your projects at once
+
+Add a task to **To-dos**, give it a project name and set a due date if you have one. The **Open** view puts dated tasks first, starting with the most overdue. Check a box to finish a task or reopen it from **Done**. Select the title to edit, move or delete the task.
+
+Switch to **Projects** to see how many tasks you’ve finished in each project and which ones have overdue work. Select a project to see its tasks. Progress is based on the tasks you keep in Atlas. No external account or sync service is required.
+
+New **Overview** and **Planner** layouts include To-dos. On an existing dashboard, choose **Customize Home → Widget library → To-dos → Add to Home**. In the widget settings, choose whether to start with open tasks or project progress.
 
 ## Make it yours
 
@@ -27,7 +35,7 @@ Prefer everything in view? Start with **Overview** and arrange it yourself. In t
 | Focus on one priority | Open **Customize Home**. Move, resize or hide widgets in the live preview. |
 | Switch between routines | Save a layout as a template. Keep one for coding, another for planning and a third for release day. |
 | Fit a different screen | Preview phone, tablet, monitor and TV layouts on your computer. Adjust the arrangement for each size. |
-| Share your setup | Export your layout. Friends can import the arrangement without receiving your notes, deadlines or history. |
+| Share your setup | Export your layout. Friends can import the arrangement without receiving your tasks, project names, notes, deadlines or history. |
 | Keep your tools in view | Follow the [optional AI quota guide](docs/quota.md) to see usage and reset times alongside your work. |
 
 ## Build the widget you wish you had
@@ -44,12 +52,12 @@ The core dashboard runs locally on Linux and works offline without an account.
 
 Use a regular Linux account on a computer you trust. You need Bash, Node.js 22.16 or newer, `flock` from util-linux, and a modern browser with JavaScript and site storage enabled. The prebuilt archive includes the application libraries. You can check the prerequisites with `node --version` and `flock --version`.
 
-1. Open the [beta release page](https://github.com/naavdm/atlas-dashboard/releases/tag/v0.1.0-beta.3) and expand **Assets**. Download `atlas-dashboard-0.1.0-beta.3-linux.tar.gz` and `SHA256SUMS` from the same release. Put them together in an empty folder.
+1. Open the [beta release page](https://github.com/naavdm/atlas-dashboard/releases/tag/v0.1.0-beta.4) and expand **Assets**. Download `atlas-dashboard-0.1.0-beta.4-linux.tar.gz` and `SHA256SUMS` from the same release. Put them together in an empty folder.
 2. Open a terminal there. Run the following commands. Stop if the checksum fails.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS &&
-  tar -xzf atlas-dashboard-0.1.0-beta.3-linux.tar.gz &&
+  tar -xzf atlas-dashboard-0.1.0-beta.4-linux.tar.gz &&
   cd atlas-dashboard &&
   ./atlas
 ```
@@ -64,7 +72,7 @@ Leave the terminal open while you use Atlas. Press **Ctrl+C** there to stop the 
 
 | Location | Contents |
 | --- | --- |
-| `~/.atlas-local` | Workspace identity, saved layouts, templates, deadlines and change history, including removed deadlines. The optional Claude Code helper writes a local quota snapshot here. |
+| `~/.atlas-local` | Workspace identity, saved layouts, templates, tasks, project names, deadlines and change history, including removed deadlines. The optional Claude Code helper writes a local quota snapshot here. |
 | Browser site storage | Quick note, timer, cached settings, local edits and optional quota history (time, window length and usage percentage) |
 | Exported layouts | Widget positions, visibility and sizes only |
 
@@ -92,7 +100,7 @@ Use a clean checkout, or download the source archive and `SHA256SUMS` together i
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS &&
-  tar -xzf atlas-dashboard-0.1.0-beta.3-source.tar.gz &&
+  tar -xzf atlas-dashboard-0.1.0-beta.4-source.tar.gz &&
   cd atlas-dashboard
 ```
 
@@ -111,7 +119,7 @@ To create the two archives from a clean build, use Python 3.10 or newer.
 
 ```sh
 python3 package.py
-cd releases/atlas-dashboard-0.1.0-beta.3
+cd releases/atlas-dashboard-0.1.0-beta.4
 sha256sum --check SHA256SUMS
 ```
 

@@ -92,6 +92,54 @@ test("isolated Atlas workspace", {timeout: 30000}, async t => {
     assert.deepEqual(results.map(r => r.status).sort(), [200,409]);
     for (const result of results) assert.equal((await result.json()).revision, 2);
   });
+  const tasks = base + "todos/" + companyId;
+  const first = { action:"create", id:randomUUID(), expectedRevision:0, requestId:randomUUID(),
+    title:"  Review tests  ", project:"Studio", dueDate:"2028-02-29" };
+  await t.test("to-dos are workspace scoped and malformed data is rejected", async () => {
+    const other = base + "todos/" + randomUUID();
+    assert.equal((await get(other)).status,404);
+    assert.equal((await post(other, first)).status,404);
+    assert.equal((await post(tasks, first, "https://example.invalid")).status,403);
+    for (const fields of [{title:" "},{project:"a".repeat(49)},{dueDate:"2027-02-29"},{done:true},{title:"two\nlines"}])
+      assert.equal((await post(tasks,{...first,...fields})).status,400);
+    assert.deepEqual(await (await get(tasks)).json(), {revision:0, items:[]});
+  });
+  await t.test("task retries, concurrent changes and project names are consistent", async () => {
+    for(let n=0;n<2;n++){
+      const saved = await (await post(tasks, first)).json();
+      assert.equal(saved.revision,1);
+      assert.equal(saved.items[0].title,"Review tests");
+      assert.equal("audit" in saved,false);
+    }
+    assert.equal((await post(tasks,{...first,title:"Conflicting change"})).status,409);
+    const second = {...first,title:"Release",project:"studio",id:randomUUID(),expectedRevision:1,dueDate:null};
+    const writes = await Promise.all([1,2].map(()=>post(tasks,{...second,requestId:randomUUID(),id:randomUUID()})));
+    assert.deepEqual(writes.map(r=>r.status).sort(),[200,409]);
+    const state = await (await get(tasks)).json();
+    assert.deepEqual(state.items.map(t=>t.project),["Studio","Studio"]);
+    assert.equal((await stat(join(home,".atlas-local",companyId,"todos.json"))).mode & 0o777,0o600);
+    const done = {id:first.id,action:"complete",expectedRevision:2,requestId:randomUUID(),done:true};
+    assert.equal((await post(tasks,done)).status,200);
+    assert.equal((await post(tasks,done)).status,200);
+  });
+  await t.test("tasks persist through restart, reopen, edit and delete", async () => {
+    await stop();
+    await start();
+    const before = await (await get(tasks)).json();
+    assert.equal(before.revision,3);
+    assert.ok(before.items.find(t=>t.id===first.id).completedAt);
+    const send = async (expectedRevision,change) => (await post(tasks,{
+      requestId:randomUUID(),expectedRevision,id:first.id,...change,
+    })).json();
+    const reopened = await send(3,{action:"complete",done:false});
+    assert.equal(reopened.items.find(t=>t.id===first.id).completedAt,null);
+    const edited = await send(4,{action:"edit",title:"New title",project:"",dueDate:null});
+    assert.equal(edited.items.find(t=>t.id===first.id).title,"New title");
+    const removed = await send(5,{action:"remove"});
+    assert.equal(removed.items.length,1);
+    assert.equal(removed.items[0].title,"Release");
+    assert.equal(JSON.stringify(await (await get(layouts)).json()).includes("Release"),false);
+  });
   const entry = {requestId:randomUUID(), expectedRevision:0, action:"create",
     id:randomUUID(), title:"Example", dueDate:"2028-03-10"};
   await t.test("deadline commands validate dates and tolerate retries", async () => {

@@ -1,6 +1,7 @@
 
 import * as React from "react";
 import {
+  ListChecks,
   Sun,
   Activity,
   ArrowLeft,
@@ -25,6 +26,7 @@ import {
 } from "./home-layout";
 
 export const catalog: Record<Widget, [LucideIcon, string]> = {
+  todos: [ListChecks, "Check off tasks, see upcoming due dates and track progress across projects."],
   custom: [Sun, "Start with a workday tracker. Edit CustomWidget.tsx in the source to make it your own."],
   quota: [Activity, "Track Codex and Claude Code limits and resets. Both providers are optional."],
   focus: [Timer, "Start a 15, 25 or 45 minute focus session. The timer keeps its place through reloads."],
@@ -53,6 +55,8 @@ function Preview({ id }: { id: Widget }) {
           <span className="wl-start">▷ &nbsp; Start</span>
         </>
       );
+    case "todos":
+      return <><strong>3 open</strong><span>Review changes · Today</span></>;
     case "custom":
       return <><strong>3h 25m</strong><span>Workday · Example</span></>;
     case "quota":

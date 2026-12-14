@@ -32,6 +32,10 @@ package-lock.json
 package.py
 tsconfig.json
 tests/server.test.mjs
+src/shared/todos.ts
+src/todos.ts
+src/components/home/HomeTodos.tsx
+src/components/home/todos.css
 tests/quota.test.mjs
 tests/claude.test.mjs
 src/claude-quota.ts
