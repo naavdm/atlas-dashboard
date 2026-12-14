@@ -14,7 +14,7 @@ if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-(?:rc|beta)\.[0-9]+)?", version)
 name = "atlas-dashboard-" + version
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "releases" / name
 out.mkdir(parents=True, exist_ok=True)
-common = ["docs/overview.png", "LICENSE", "BRANDING.md", "README.md", "RELEASE_NOTES.md", "THIRD_PARTY.md", "atlas"]
+common = ["docs/full-dashboard.png", "docs/overview.png", "LICENSE", "BRANDING.md", "README.md", "RELEASE_NOTES.md", "THIRD_PARTY.md", "atlas"]
 assets = """
 atlas/brand/atlas-wordmark.svg
 atlas/icon.svg
