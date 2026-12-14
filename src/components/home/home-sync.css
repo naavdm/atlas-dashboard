@@ -1,0 +1,116 @@
+.hl-editor .hy-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.hl-editor .hy-panel .hl-header button {
+  margin-left: 0;
+}
+.hl-editor .hy-panel .hl-scroll {
+  padding: 22px var(--hl-pad);
+  max-width: 100%;
+  width: 100%;
+}
+.hl-editor .hy-panel strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #67ebee;
+  font-size: 19px !important;
+}
+.atlas-home-shell .hl-editor .hy-panel p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+  font-size: 16px !important;
+  color: #a6c4d5;
+}
+.atlas-home-shell .hl-editor .hy-panel :is(p[role="alert"], .hy-fields) {
+  color: #ffc480;
+}
+.hl-editor .hy-scope {
+  margin-top: 20px;
+  border-top: 1px solid #163749;
+}
+.hl-editor .hy-scope h3 {
+  margin-top: 18px;
+}
+.hl-editor .hy-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px auto;
+}
+.hl-editor .hy-compare > div {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #17526a;
+  border-radius: 9px;
+  background: #04202e;
+}
+.hl-editor .hy-panel footer button:last-child {
+  margin-left: auto;
+}
+.atlas-home-shell .hl-editor .hl-actions .hy-toggle {
+  background: transparent;
+  border-color: transparent;
+  color: #91c8db;
+  font-size: 14px !important;
+}
+.atlas-home-shell .hl-editor .hl-status[data-error="true"] .hy-toggle {
+  color: #ffc480;
+}
+@media (hover: hover) {
+  .atlas-home-shell .hl-editor .hl-actions .hy-toggle:hover {
+    border-color: #18546a;
+    background: #072432;
+  }
+}
+.atlas-home-shell .home-layout-trigger[data-review="true"] {
+  position: relative;
+}
+.atlas-home-shell .home-layout-trigger[data-review="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 5px 5px auto auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc480;
+}
+@media (max-width: 600px) {
+  .hl-editor .hy-compare {
+    grid-template-columns: 1fr;
+  }
+  .hl-editor .hy-panel footer {
+    gap: 5px;
+  }
+  .atlas-home-shell .hl-editor .hy-panel footer button {
+    font-size: 14px !important;
+    padding-inline: 8px;
+    min-width: 0;
+  }
+  .atlas-home-shell .hl-editor .hl-actions .hy-toggle {
+    min-height: 28px;
+    padding-block: 2px;
+  }
+}
+
+.hy-panel .hy-differences {
+  display: grid;
+  gap: 6px;
+  max-height: 160px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.hy-panel .hy-differences small {
+  font-size: 14px !important;
+  line-height: 1.35;
+}
+.hl-editor .hy-panel .hy-compare > div {
+  grid-template-rows: 1fr auto;
+}

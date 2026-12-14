@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-atlas-launch="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#18181b" />
+    <meta name="apple-mobile-web-app-title" content="Atlas Dashboard" />
+    <title>Atlas Dashboard</title>
+    <link rel="icon" href="/atlas/icon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="preload" as="image" href="/atlas/brand/atlas-wordmark.svg" />
+    <link rel="stylesheet" href="/atlas/launch.css" />
+  </head>
+  <body>
+    <div id="atlas-launch" class="atlas-launch" role="status" aria-live="polite" aria-label="Loading Atlas">
+      <div class="atlas-launch-content">
+        <img class="atlas-launch-logo" src="/atlas/brand/atlas-wordmark.svg" alt="Atlas" width="390" height="60" />
+        <p id="atlas-launch-message">Preparing your workspace</p>
+        <div class="atlas-launch-line" aria-hidden="true"></div>
+        <button id="atlas-launch-retry" type="button" hidden>Try again</button>
+        <noscript><p>Enable JavaScript to open your workspace.</p></noscript>
+      </div>
+    </div>
+    <div id="root" inert aria-hidden="true"></div>
+    <script src="/atlas/launch.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

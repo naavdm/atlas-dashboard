@@ -1,0 +1,8 @@
+node_modules/
+dist/
+releases/
+__pycache__/
+.env
+.env.*
+*.log
+.atlas-local/

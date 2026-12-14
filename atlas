@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+fail() { printf '%s\n' "$1" >&2; exit 1; }
+root=$(cd -- "$(dirname -- "$0")" && pwd -P)
+[[ $# == 0 || ( $# == 1 && $1 == --no-open ) ]] || fail "Usage: ./atlas [--no-open]"
+[[ $(uname -s) == Linux && $EUID != 0 ]] || fail "Use a regular Linux account."
+command -v flock >/dev/null || fail "Install util-linux for flock."
+node=$(command -v node) || fail "Install Node.js 22.16 or newer."
+[[ -f "$root/dist/server.mjs" ]] || fail "Build this source package first. See README.md."
+data="$HOME/.atlas-local"
+port=${ATLAS_PORT:-3189}
+[[ $port =~ ^[1-9][0-9]{3,4}$ ]] && ((port>=1024 && port<=65535)) || fail "Choose a port from 1024 to 65535."
+[[ ! -L "$data" ]] || fail "Use a private Atlas data folder."
+mkdir -p "$data"
+[[ -O "$data" && $(stat -c %a "$data") == 700 ]] || fail "Atlas needs its own private data directory."
+cd "$data"
+exec 9<"$data"
+flock -n 9 || fail "Atlas is already running."
+env -i "$node" -e 'const [major,minor]=process.versions.node.split(".").map(Number);process.exit(major>22||major===22&&minor>=16?0:1)' || fail "Install Node.js 22.16 or newer."
+if [[ $# == 0 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v xdg-open >/dev/null; then
+  (
+    exec 9<&-
+    url="http://127.0.0.1:$port"
+    env -i "$node" -e 'async function wait(){
+      for(let i=0;i<50;i++){
+        const res=await fetch(process.argv[1],{signal:AbortSignal.timeout(600),redirect:"error"}).catch(()=>null);
+        if(res?.ok && (await res.text()).includes("atlas-launch-logo")) return;
+        await new Promise(resolve=>setTimeout(resolve,150));
+      }
+      process.exit(1)
+    } wait()' "$url" && xdg-open "$url"
+  ) >/dev/null 2>&1 &
+fi
+exec env -i HOME="$data" LANG=C.UTF-8 ATLAS_PORT="$port" "$node" "$root/dist/server.mjs"

@@ -1,0 +1,440 @@
+.atlas-home-shell .hl-editor .hl-header .wl-open {
+  background: #083247;
+  border-color: #19617a;
+  color: #57e7ff;
+  gap: 4px;
+}
+.hl-editor .hl-header .wl-open + button,
+.hl-editor .wl-view .hl-header button {
+  margin-left: 0;
+}
+.hl-editor .wl-view {
+  display: flex;
+  flex-direction: column;
+  height: min(638px, 94dvh);
+  overflow: auto;
+  border-radius: inherit;
+  scrollbar-width: thin;
+}
+.hl-editor .wl-body {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  min-height: 0;
+  flex: 1;
+}
+.hl-editor .wl-browser,
+.hl-editor .wl-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 12px;
+  padding: 18px var(--hl-pad);
+}
+.hl-editor .wl-browser {
+  border-right: 1px solid var(--hl-line);
+  padding-right: 18px;
+}
+.hl-editor .wl-search {
+  display: flex;
+  align-items: center;
+  color: #73a4bc;
+  padding-left: 12px;
+  background: #020f19;
+  border: 1px solid #194154;
+  border-radius: 8px;
+}
+.hl-editor .wl-search:focus-within {
+  border-color: #31c4df;
+}
+.atlas-home-shell .hl-editor .wl-search :is(input, button) {
+  border: 0;
+  background: transparent;
+  padding-inline: 8px;
+}
+.atlas-home-shell .hl-editor .wl-search input {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+  outline: none;
+}
+.hl-editor .wl-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #245368 transparent;
+  padding: 4px;
+  margin: -4px;
+  min-height: 0;
+}
+.atlas-home-shell .hl-editor .wl-list button {
+  justify-content: flex-start;
+  gap: 10px;
+  background: transparent;
+  border-color: transparent;
+  min-height: 42px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.hl-editor .wl-list button > svg {
+  color: #69c3d6;
+}
+.atlas-home-shell .hl-editor .wl-list button span {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #7eb0bf;
+  font-size: 12px !important;
+}
+.atlas-home-shell .hl-editor .wl-list button:hover {
+  background: #072532;
+}
+.atlas-home-shell .hl-editor .wl-list button[aria-pressed="true"] {
+  border-color: #15c8e4;
+  color: #82f6ff;
+  background: linear-gradient(110deg, #06364a, #062330);
+}
+.hl-editor .wl-detail {
+  padding: 24px 32px;
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 16px;
+  background: linear-gradient(125deg, #061c29, #04141f);
+}
+.hl-editor .wl-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  padding: 12px;
+}
+.hl-editor .wl-placement {
+  margin-top: auto;
+}
+.hl-editor .wl-placement h3 {
+  margin-bottom: 6px;
+}
+.atlas-home-shell .hl-editor .wl-detail > .hl-primary {
+  min-height: 40px;
+  flex-shrink: 0;
+}
+.hl-editor .wl-present {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto !important;
+}
+.hl-editor .wl-present svg {
+  color: #17debc;
+}
+.atlas-home-shell .hl-editor .wl-copy p {
+  margin-top: 5px;
+  font-size: 16px !important;
+  line-height: 1.35;
+  color: #a6c4d5;
+}
+.hl-editor .wl-preview {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 165px;
+  flex: 1;
+  border: 1px solid #133849;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse, #09557355, transparent 70%),
+    radial-gradient(#0d3345 1px, transparent 1px) center/14px 14px,
+    #020f19;
+}
+.hl-editor .wl-preview > div {
+  width: min(85%, 290px);
+  padding: 12px;
+  border: 1px solid #17526a;
+  border-radius: 9px;
+  background: linear-gradient(140deg, #06202f, #020e16);
+  box-shadow: 0 12px 35px #02091180;
+}
+.atlas-home-shell .hl-editor .wl-preview h3 {
+  color: #25defb;
+  letter-spacing: 0.04em;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 14px !important;
+}
+.hl-editor .wl-preview small {
+  color: #83aabe;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 11px !important;
+}
+.hl-editor .wl-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 95px;
+  gap: 6px;
+  font-size: 14px;
+}
+.atlas-home-shell .hl-editor .wl-sample strong {
+  font-size: 36px !important;
+  line-height: 1.1;
+  color: #cbeafa;
+  font-variant-numeric: tabular-nums;
+}
+.hl-editor .wl-start {
+  border: 1px solid #13697d;
+  color: #43d7f0;
+  padding: 4px 14px;
+  border-radius: 6px;
+  background: #053344;
+}
+.hl-editor .wl-dial {
+  border: 4px solid #14d6ef;
+  border-left-color: #134054;
+  border-radius: 50%;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 12px;
+}
+.atlas-home-shell .hl-editor .wl-dial strong {
+  font-size: 24px !important;
+}
+.hl-editor .wl-paper {
+  padding: 8px 10px;
+  border: 1px solid #184052;
+  background: #02121d;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 6px;
+}
+.hl-editor .wl-example {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+}
+.hl-editor .wl-example img {
+  width: 26%;
+  height: 90px;
+  object-fit: contain;
+}
+.hl-editor .wl-example > div {
+  flex: 1;
+}
+.hl-editor .wl-example > div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  padding-block: 5px;
+  border-bottom: 1px solid #0e3244;
+}
+.hl-editor .wl-example b {
+  color: #56c6da;
+  font-size: 12px !important;
+}
+.atlas-home-shell .home-personal-cell[data-widget="clock"] {
+  --base: 144px;
+}
+.atlas-home-shell .home-personal-cell[data-widget="focus"] {
+  --base: 196px;
+}
+.atlas-home-shell .home-personal-cell[data-widget="note"] {
+  --base: 180px;
+}
+.atlas-home-shell .home-personal-cell > .wu-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  container: utility / inline-size;
+}
+.atlas-home-shell .wu-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.atlas-home-shell .wu-panel small {
+  color: #84acbf;
+  font-size: var(--type-meta) !important;
+}
+.atlas-home-shell .wu-panel small:empty {
+  display: none;
+}
+.atlas-home-shell .wu-panel textarea {
+  display: block;
+  flex: 1;
+  min-height: 78px;
+  border: 1px solid #153744;
+  border-radius: 6px;
+  background: #010f18;
+  color: #b1ccdc;
+  font: inherit;
+  padding: 9px;
+  resize: none;
+  scrollbar-width: thin;
+}
+.wu-panel .wu-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 1;
+  text-align: center;
+}
+.atlas-home-shell .wu-panel :is(time, [role="timer"]) {
+  font-size: clamp(29px, 13cqi, 54px) !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  letter-spacing: 0.025em;
+  color: #c3e6f4;
+}
+.atlas-home-shell .wu-panel progress {
+  width: min(90%, 320px);
+  height: 5px;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #143546;
+  accent-color: #18def6;
+}
+.wu-panel progress::-webkit-progress-bar {
+  background: #143546;
+}
+.wu-panel progress::-webkit-progress-value {
+  background: #18def6;
+}
+.wu-panel .wu-controls {
+  display: flex;
+  gap: 8px;
+}
+.atlas-home-shell .wu-panel :is(select, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  cursor: pointer;
+  background: #082737;
+  color: #9ad9ef;
+  border: 1px solid #165570;
+  border-radius: 6px;
+  padding: 4px 9px;
+  min-height: 32px;
+}
+.atlas-home-shell .wu-panel button:first-child {
+  min-width: 98px;
+  color: #48dff9;
+}
+.wu-panel :is(button, select):hover:enabled {
+  border-color: #36d4ea;
+}
+.wu-panel :is(button, select, textarea):focus-visible {
+  outline: 2px solid #5aeaff;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .hl-editor .wl-body {
+    grid-template-columns: 46% 1fr;
+  }
+  .hl-editor .wl-detail,
+  .hl-editor .wl-browser {
+    padding: 12px;
+    gap: 10px;
+  }
+  .hl-editor .wl-preview > div {
+    width: 94%;
+  }
+  .atlas-home-shell .hl-editor .wl-list button {
+    gap: 6px;
+    padding: 6px;
+  }
+}
+@media (max-width: 620px) {
+  .hl-editor .wl-view {
+    height: 94dvh;
+  }
+  .hl-editor .wl-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    min-height: 590px;
+  }
+  .hl-editor .wl-browser {
+    height: clamp(215px, 33dvh, 350px);
+    gap: 7px;
+    border-right: none;
+    border-bottom: 1px solid var(--hl-line);
+  }
+  .hl-editor .wl-detail,
+  .hl-editor .wl-empty {
+    flex: 1;
+    gap: 8px;
+    overflow: visible;
+  }
+  .hl-editor .wl-detail {
+    min-height: 362px;
+  }
+  .hl-editor .wl-preview {
+    gap: 4px;
+    min-height: 147px;
+  }
+  .hl-editor .wl-preview > div {
+    padding: 8px;
+  }
+  .hl-editor .wl-sample {
+    min-height: 80px;
+  }
+  .atlas-home-shell .hl-editor .wl-copy h2 {
+    font-size: 19px !important;
+  }
+  .atlas-home-shell .hl-editor .wl-copy p {
+    font-size: 14px !important;
+    margin-top: 3px;
+  }
+  .hl-editor .wl-placement h3 {
+    display: none;
+  }
+  .hl-editor .hl-header {
+    gap: 7px;
+  }
+  .hl-editor .hl-header .hl-logo,
+  .hl-editor .wl-open span {
+    display: none;
+  }
+  .atlas-home-shell .hl-editor .hl-header h2 {
+    font-size: 19px !important;
+  }
+  .atlas-home-shell .hl-editor .hl-header .wl-open {
+    padding: 6px 8px;
+    text-transform: capitalize;
+  }
+}
+@media (max-height: 544px) and (min-width: 621px) {
+  .hl-editor .wl-body {
+    min-height: 420px;
+    flex-shrink: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hl-editor .wl-detail .hl-primary,
+  .wu-panel .wu-controls button {
+    transition: transform 0.15s ease-out;
+  }
+  .hl-editor .wl-detail .hl-primary:enabled:active,
+  .wu-panel .wu-controls button:enabled:active {
+    transform: scale(0.96);
+  }
+}

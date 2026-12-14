@@ -1,0 +1,124 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { once } from "node:events";
+import { mkdtemp, rm, stat } from "node:fs/promises";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawn } from "node:child_process";
+
+test("isolated Atlas workspace", {timeout: 30000}, async t => {
+  const home = await mkdtemp(join(tmpdir(), "atlas-test-"));
+  const socket = createServer().listen(0, "127.0.0.1");
+  await once(socket, "listening");
+  const port = String(socket.address().port);
+  await new Promise(resolve => socket.close(resolve));
+  const origin = "http://127.0.0.1:" + port;
+  let child;
+  async function stop() {
+    if (!child || child.exitCode !== null || child.signalCode !== null) return;
+    const exited = once(child, "exit");
+    child.kill();
+    await exited;
+  }
+  t.after(async () => {
+    await stop();
+    await rm(home, {recursive:true, force:true});
+  });
+  async function start() {
+    child = spawn("./atlas", ["--no-open"], {
+      env: {PATH: process.env.PATH, HOME: home, ATLAS_PORT: port},
+      stdio: ["ignore", "pipe", "inherit"],
+    });
+    const [line] = await Promise.race([once(child.stdout, "data"), once(child, "exit")]);
+    assert.equal(String(line).trim(), "Atlas is ready at " + origin);
+  }
+  const get = path => fetch(origin + path);
+  const post = (path, data, from = origin) => fetch(origin + path, {
+    method:"POST", headers:{"Content-Type":"application/json", ...(from && {Origin:from})},
+    body:JSON.stringify(data),
+  });
+  const setup = "/api/workspace/setup";
+  const starter = {name:"Test space", starter:"overview"};
+  const base = "/api/workspace/atlas/owner/";
+  await start();
+  await t.test("only the published assets and API are available", async () => {
+    const page = await get("/");
+    assert.equal(page.status, 200);
+    assert.equal(page.headers.get("cache-control"), "no-store");
+    assert.match(page.headers.get("content-security-policy"), /connect-src 'self'/);
+    assert.equal(page.headers.get("x-frame-options"), "SAMEORIGIN");
+    assert.deepEqual(await (await get("/api/companies")).json(), []);
+    for (const path of ["/server.mjs", "/workspace.json", "/src/server.ts", "/api/agents",
+      "/api/plugins", "/api/auth/get-session", "/api/secrets", "/api/companies/LOCAL/skills",
+      "/api/companies/LOCAL/routines", "/atlas/twin.png"]) {
+      assert.equal((await get(path)).status, 404, path);
+    }
+  });
+  await t.test("setup checks origin, size and starter", async () => {
+    for (const from of ["", "https://example.invalid"]) {
+      assert.equal((await post(setup, starter, from)).status, 403);
+    }
+    assert.equal((await post(setup, {...starter, name:" ".repeat(3000)})).status, 413);
+    assert.equal((await post(setup, {...starter, starter:"unknown"})).status, 400);
+    assert.equal((await post(setup, {...starter, name:"  "})).status, 400);
+  });
+  const created = await post(setup, starter);
+  assert.equal(created.status, 201);
+  const {companyId, issuePrefix} = await created.json();
+  assert.equal(issuePrefix, "LOCAL");
+  assert.equal((await post(setup, starter)).status, 409);
+  const layouts = base + "home-layouts/" + companyId;
+  const deadlines = base + "deadlines/" + companyId;
+  await t.test("writes stay in the local workspace", async () => {
+    for (const path of [layouts, deadlines]) {
+      const wrong = path.replace(companyId, randomUUID());
+      assert.equal((await get(wrong)).status, 404);
+      assert.equal((await post(wrong, {})).status, 404);
+    }
+    assert.equal((await stat(join(home, ".atlas-local"))).mode & 0o777, 0o700);
+    assert.equal((await stat(join(home, ".atlas-local", "workspace.json"))).mode & 0o777, 0o600);
+  });
+  await t.test("only supported widgets save and concurrent changes conflict", async () => {
+    const state = await (await get(layouts)).json();
+    assert.equal(state.revision, 1);
+    assert.deepEqual(Object.keys(state).sort(), ["preferences", "revision"]);
+    const update = {expectedRevision:1, preferences:state.preferences};
+    update.preferences.layout.hidden = ["unsupported"];
+    assert.equal((await post(layouts, update)).status, 400);
+    update.preferences.layout.hidden = ["clock"];
+    const results = await Promise.all([post(layouts, update), post(layouts, update)]);
+    assert.deepEqual(results.map(r => r.status).sort(), [200,409]);
+    for (const result of results) assert.equal((await result.json()).revision, 2);
+  });
+  const entry = {requestId:randomUUID(), expectedRevision:0, action:"create",
+    id:randomUUID(), title:"Example", dueDate:"2028-03-10"};
+  await t.test("deadline commands validate dates and tolerate retries", async () => {
+    assert.equal((await post(deadlines, {...entry, dueDate:"2027-02-29"})).status, 400);
+    for (let i=0; i<2; i++) {
+      const result = await post(deadlines, entry);
+      assert.equal(result.status, 200);
+      const state = await result.json();
+      assert.equal(state.revision, 1);
+      assert.equal(state.items.length, 1);
+      assert.equal(state.selectedId, entry.id);
+      assert.equal("audit" in state, false);
+    }
+    assert.equal((await post(deadlines, {...entry, title:"Other"})).status, 409);
+  });
+  await t.test("saved workspace survives restart and deadline removal", async () => {
+    await stop();
+    await start();
+    assert.equal((await (await get("/api/companies")).json())[0].id, companyId);
+    assert.deepEqual((await (await get(layouts)).json()).preferences.layout.hidden, ["clock"]);
+    assert.equal((await (await get(deadlines)).json()).selectedId, entry.id);
+    const remove = {action:"remove", id:entry.id, expectedRevision:1, requestId:randomUUID()};
+    const result = await post(deadlines, remove);
+    assert.equal(result.status, 200);
+    const state = await result.json();
+    assert.equal(state.selectedId, null);
+    assert.deepEqual(state.items, []);
+    assert.equal("removed" in state, false);
+  });
+});
