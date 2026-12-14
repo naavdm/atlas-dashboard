@@ -56,6 +56,7 @@ function TodoPanel({ companyId, now, initial }: {companyId: string; now: number;
   const items = state?.items ?? [];
   const today = localDate(now, Intl.DateTimeFormat().resolvedOptions().timeZone);
   const projects = summarize(items, today);
+  const suggestions = new Set([...(state?.projects ?? []).map(p => p.name), ...projects.map(p => p.name)]);
   const active = projects.some(p => p.name === filter) ? filter : null;
   const subset = active === null ? items : items.filter(t => t.project === active);
   const completed = subset.filter(t => t.completedAt).sort((a,b) => b.completedAt!.localeCompare(a.completedAt!));
@@ -122,7 +123,7 @@ function TodoPanel({ companyId, now, initial }: {companyId: string; now: number;
       <div className="task-fields">
         <label>Project<input disabled={busy || confirm} list={listId} maxLength={48} placeholder="Optional" value={draft.project}
           onChange={e => setDraft({...draft, project:e.target.value})}/></label>
-        <datalist id={listId}>{projects.filter(p => p.name).map(p => <option key={p.name} value={p.name}/>)}</datalist>
+        <datalist id={listId}>{[...suggestions].filter(Boolean).map(name => <option key={name} value={name}/>)}</datalist>
         <label>Due date<input disabled={busy || confirm} type="date" min="2000-01-01" max="2199-12-31" value={draft.dueDate ?? ""}
           onChange={e => setDraft({...draft,dueDate:e.target.value || null})}/></label>
       </div>

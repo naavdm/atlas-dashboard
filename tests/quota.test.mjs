@@ -74,7 +74,7 @@ test("Codex opt-in, quota privacy and beta.1 upgrade", {timeout:30000}, async t 
   await start({result:{rateLimits:{limitId:"other"},rateLimitsByLimitId:{codex:{primary,secondary,credits:{balance:"private"}}}}});
   const {preferences} = await (await fetch(base+"home-layouts/"+companyId)).json();
   for (const card of [preferences.layout,preferences.templates[0].layout,...Object.values(preferences.screens.layouts)]) {
-    assert.deepEqual(card.hidden,["clock","quota","custom","todos"]);
+    assert.deepEqual(card.hidden,["clock","quota","custom","todos","projects"]);
     assert.deepEqual(card.lanes.left,["quota","focus","clock"]);
     assert.deepEqual(card.settings,layout.settings);
     assert.deepEqual(card.sizes,layout.sizes);
@@ -102,15 +102,21 @@ test("beta.1 layout imports keep quota hidden and exports never include readings
     lanes:{left:["focus","clock"],center:["year","deadline"],right:["note"]},hidden:[],sizes:{focus:"small"}
   }};
   const upgraded = layouts.importLayout(JSON.stringify(old));
-  assert.deepEqual(upgraded.hidden,["quota","custom","todos"]);
+  assert.deepEqual(upgraded.hidden,["quota","custom","todos","projects"]);
   const beta2 = structuredClone(old);
   beta2.layout.lanes.left.unshift("quota");
-  assert.deepEqual(layouts.importLayout(JSON.stringify(beta2)).hidden,["custom","todos"]);
+  assert.deepEqual(layouts.importLayout(JSON.stringify(beta2)).hidden,["custom","todos","projects"]);
   const beta3 = structuredClone(beta2);
   beta3.layout.lanes.right.push("custom");
   const imported = layouts.importLayout(JSON.stringify(beta3));
-  assert.deepEqual(imported.hidden,["todos"]);
+  assert.deepEqual(imported.hidden,["todos","projects"]);
   assert.deepEqual(imported.lanes.right,["todos","note","custom"]);
+  const beta4 = structuredClone(beta3);
+  beta4.layout.lanes.right.unshift("todos");
+  const latest = layouts.importLayout(JSON.stringify(beta4));
+  assert.deepEqual(latest.hidden,["projects"]);
+  assert.deepEqual(latest.lanes.right,beta4.layout.lanes.right);
+  assert.deepEqual(latest.lanes.center,["year","deadline","projects"]);
   const text = layouts.exportLayout({...upgraded,hidden:[],settings:{quota:["used"]},quota:{used:1234}});
   assert.doesNotMatch(text,/used|1234|settings/);
   assert.deepEqual(layouts.importLayout(text),{...upgraded,hidden:[]});

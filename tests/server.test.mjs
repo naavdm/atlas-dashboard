@@ -140,6 +140,47 @@ test("isolated Atlas workspace", {timeout: 30000}, async t => {
     assert.equal(removed.items[0].title,"Release");
     assert.equal(JSON.stringify(await (await get(layouts)).json()).includes("Release"),false);
   });
+  const projectPath = base+"projects/"+companyId;
+  const repoPath = base+"github/"+companyId;
+  const project = {
+    name:"Studio", repository:"example/studio", cover:null, color:"iris", release:"Beta", target:"2028-04-04",
+    milestones:[{title:"Build",done:true},{title:"Test",done:false}],
+    links:[{label:"Docs",url:"https://example.org/docs"}],
+  };
+  const save = {expectedRevision:6,requestId:randomUUID(),previous:"Studio",action:"saveProject",project};
+  await t.test("project metadata is scoped, validated, and excluded from layout export", async () => {
+    assert.equal((await post(projectPath+"other",save)).status,404);
+    assert.equal((await post(projectPath,save,"https://other.invalid")).status,403);
+    assert.equal((await post(repoPath,{repository:"name/foo/bar"})).status,400);
+    assert.equal((await post(repoPath+"other",{repository:"org/lib"})).status,404);
+    for(const bad of [{repository:"org/path?x=1"},{color:"other"},{target:"2026-02-29"},
+        {cover:"data:image/svg+xml,..."},
+        {links:[{label:"X",url:"javascript:alert(1)"}]},
+        {links:[{label:"X",url:"https://user:pass@example.org"}]}]){
+      assert.equal((await post(projectPath,{...save,project:{...project,...bad}})).status,400);
+    }
+    const result = await post(projectPath,save);
+    assert.equal(result.status,200);
+    assert.deepEqual((await result.json()).projects,[project]);
+    assert.equal((await (await post(projectPath,save)).json()).revision,7);
+    assert.equal(JSON.stringify(await (await get(layouts)).json()).includes("example/studio"),false);
+  });
+  await t.test("renaming a project updates its tasks atomically and removal preserves them",async () => {
+    const update = {...save,requestId:randomUUID(),expectedRevision:7,project:{...project,name:"Studio Pro"}};
+    assert.equal((await post(projectPath,{...update,previous:null,project:{...project,name:"studio"}})).status,409);
+    const changed = await (await post(projectPath,update)).json();
+    assert.equal(changed.items[0].project,"Studio Pro");
+    assert.equal(changed.projects[0].name,"Studio Pro");
+    assert.equal((await post(projectPath,{...update,requestId:randomUUID()})).status,409);
+    await stop();
+    await start();
+    assert.deepEqual(await (await get(tasks)).json(),changed);
+    const removed = await (await post(projectPath,{action:"removeProject",previous:"Studio Pro",
+      requestId:randomUUID(),expectedRevision:8})).json();
+    assert.deepEqual(removed.projects,[]);
+    assert.equal(removed.items[0].project,"");
+    assert.equal(removed.items[0].title,"Release");
+  });
   const entry = {requestId:randomUUID(), expectedRevision:0, action:"create",
     id:randomUUID(), title:"Example", dueDate:"2028-03-10"};
   await t.test("deadline commands validate dates and tolerate retries", async () => {

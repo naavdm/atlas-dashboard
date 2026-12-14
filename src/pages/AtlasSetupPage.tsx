@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Check, HardDrive, ListChecks, StickyNote, Timer } from "lucide-react";
+import { ArrowRight, Check, HardDrive, Folder, ListChecks, StickyNote, Timer } from "lucide-react";
 import {
   starterColumns, starterHome, starterIds, workspaceNameLimit,
   type AtlasSetupResult, type StarterId,
@@ -18,6 +18,7 @@ function Miniature({ id }: { id: StarterId }) {
         {widgets.map(widget => <span className={"as-mini as-" + widget} key={widget}>
           {widget === "quota" && <><b>78%</b><i /></>}
           {widget === "clock" && <><b>09:41</b><i /></>}
+          {widget === "projects" && <Folder size={16} />}
           {widget === "todos" && <ListChecks size={17} />}
           {widget === "note" && <><StickyNote size={13} /><i /><i /><i /></>}
           {widget === "focus" && <><Timer size={14} />25:00</>}

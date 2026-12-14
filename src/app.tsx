@@ -1,5 +1,6 @@
 import "./base.css";
 import { useEffect, useState } from "react";
+import { HomeProjects } from "./components/home/HomeProjects";
 import { HomeTodos } from "./components/home/HomeTodos";
 import { CustomWidget } from "./components/home/CustomWidget";
 import { AiQuota } from "./components/home/AiQuota";
@@ -65,6 +66,7 @@ function Home({workspace}: {workspace: Workspace}) {
       {layout.editor}
       {renderHomeGrid(layout.layout, ready, {
         ...layout.extras,
+        projects: <HomeProjects companyId={workspace.id} now={now}/>,
         todos: <HomeTodos companyId={workspace.id} now={now}/>,
         custom: <CustomWidget now={now}/>,
         quota: <AiQuota sources={workspace.quotaSources} companyId={workspace.id} now={now} />,

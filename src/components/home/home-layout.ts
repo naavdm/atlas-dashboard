@@ -10,6 +10,7 @@ import {
   homeWidgetIds,
 } from "@shared/atlas-home-preferences";
 export const widgets = {
+  projects: "Projects",
   todos: "To-dos",
   custom: "My widget",
   quota: "AI quota",

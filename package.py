@@ -32,6 +32,11 @@ package-lock.json
 package.py
 tsconfig.json
 tests/server.test.mjs
+tests/projects.test.mjs
+src/shared/projects.ts
+src/github.ts
+src/components/home/HomeProjects.tsx
+src/components/home/projects.css
 src/shared/todos.ts
 src/todos.ts
 src/components/home/HomeTodos.tsx

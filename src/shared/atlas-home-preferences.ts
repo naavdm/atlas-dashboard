@@ -1,6 +1,6 @@
 // Portable settings for a single verified workspace owner. Only structure belongs here.
 export const homeWidgetIds = [
-  "year", "deadline", "clock", "focus", "note", "quota", "custom", "todos",
+  "year", "deadline", "clock", "focus", "note", "quota", "custom", "todos", "projects",
 ] as const;
 export const homeProfiles = [
   "phonePortrait",
@@ -15,6 +15,7 @@ type Widget = (typeof homeWidgetIds)[number];
 // Only allow portable display choices. Never store widget contents or provider data.
 const dial = ["detail", "value"];
 export const settingChoices = {
+  projects: ["cards", "list"],
   todos: ["open", "projects"],
   custom: ["time", "percent"],
   quota: ["remaining", "used"],
@@ -142,7 +143,8 @@ export function upgradeLayout(_key: string, value: unknown): unknown {
     lanes: {
       ...lanes,
       left: added.includes("quota") ? ["quota", ...lanes.left as Widget[]] : lanes.left,
-      right: ["todos", ...lanes.right as Widget[], ...(added.includes("custom") ? ["custom"] : [])],
+      center: [...lanes.center as Widget[], "projects"],
+      right: [...(added.includes("todos") ? ["todos"] : []), ...lanes.right as Widget[], ...(added.includes("custom") ? ["custom"] : [])],
     },
     hidden: [...value.hidden, ...added],
   };

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { projectsSchema } from "./projects";
 import { homeDeadlineSchema } from "./atlas-home";
 
 const text = (length: number) => z.string().trim().max(length).regex(/^[^\x00-\x1f\x7f]*$/);
@@ -15,6 +16,7 @@ const task = z.object({
 }).strict();
 export const todosSchema = z.object({
   revision,
+  projects: projectsSchema.optional(),
   items: z.array(task).max(todoLimit).refine(rows => new Set(rows.map(t => t.id)).size === rows.length),
 });
 const base = { id, expectedRevision: revision, requestId: id };

@@ -1,6 +1,6 @@
 import { starterHome, starterIds } from "@shared/atlas-setup";
 export const starterLabels = {
-  overview: ["Overview", "To-dos, AI quota and five more widgets"],
+  overview: ["Overview", "Projects, to-dos and six more widgets"],
   focus: ["Focus", "Timer, clock and notes"],
   planner: ["Planner", "To-dos, year progress, deadline and notes"],
 };

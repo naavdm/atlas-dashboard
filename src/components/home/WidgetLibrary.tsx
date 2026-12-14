@@ -1,6 +1,7 @@
 
 import * as React from "react";
 import {
+  Folder,
   ListChecks,
   Sun,
   Activity,
@@ -26,6 +27,7 @@ import {
 } from "./home-layout";
 
 export const catalog: Record<Widget, [LucideIcon, string]> = {
+  projects: [Folder, "Track releases and tasks, set milestones and link public GitHub repositories."],
   todos: [ListChecks, "Check off tasks, see upcoming due dates and track progress across projects."],
   custom: [Sun, "Start with a workday tracker. Edit CustomWidget.tsx in the source to make it your own."],
   quota: [Activity, "Track Codex and Claude Code limits and resets. Both providers are optional."],
@@ -55,6 +57,8 @@ function Preview({ id }: { id: Widget }) {
           <span className="wl-start">▷ &nbsp; Start</span>
         </>
       );
+    case "projects":
+      return <><strong>Nova CLI</strong><span>2 of 3 milestones · Example</span></>;
     case "todos":
       return <><strong>3 open</strong><span>Review changes · Today</span></>;
     case "custom":

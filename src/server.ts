@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import { claudeQuota } from "./claude-quota";
 import { quota } from "./quota";
+import { projectCommand } from "./shared/projects";
+import { checkGithub, GithubError } from "./github";
 import { HomeTodos, TodoError } from "./todos";
 import { todoCommand } from "./shared/todos";
 import { HomeLayouts } from "./layouts";
@@ -112,6 +114,13 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
     return json(res, 200, await claudeQuota(data));
   if (active && !post && path === prefix + "quota/" + active.workspace.id)
     return json(res, 200, await quota());
+  if (active && post && path === prefix + "projects/" + active.workspace.id) {
+    const cmd = projectCommand.safeParse(await body(req, 65536));
+    if (!cmd.success) throw new RequestError(400, "Check the project details, milestones and links.");
+    return json(res, 200, await active.todos.command(cmd.data));
+  }
+  if (active && post && path === prefix + "github/" + active.workspace.id)
+    return json(res, 200, await checkGithub(await body(req, 1024)));
   if (active && path === prefix + "todos/" + active.workspace.id) {
     if (!post) return json(res, 200, await active.todos.get());
     const cmd = todoCommand.safeParse(await body(req, 4096));
@@ -140,7 +149,7 @@ for (const [file, type] of Object.entries({
 }
 async function handle(req: IncomingMessage, res: ServerResponse) {
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
+  res.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -169,7 +178,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 }
 const server = createServer({requestTimeout: 15000, headersTimeout: 10000}, (req, res) => {
   handle(req, res).catch(error => {
-    if (error instanceof RequestError || error instanceof DeadlineError || error instanceof TodoError) json(res, error.status, {error: error.message});
+    if (error instanceof RequestError || error instanceof DeadlineError || error instanceof TodoError || error instanceof GithubError) json(res, error.status, {error: error.message});
     else json(res, 503, {error: "Could not read or save your workspace. Check available disk space."});
   });
 });

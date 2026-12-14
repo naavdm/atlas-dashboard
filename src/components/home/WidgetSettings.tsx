@@ -6,6 +6,7 @@ import "./widget-settings.css";
 
 const dial = ["Dial label", "Keep the full description on hover.", "Value and caption", "Value only"];
 const fields: Record<Widget, string[]> = {
+  projects: ["Project layout", "Choose how projects appear on Home.", "Cover cards", "Compact list"],
   todos: ["Starting view", "Choose what to see when Home opens.", "Open tasks", "Projects"],
   custom: ["Workday display", "Uses the local time on your device.", "Time left", "Percent complete"],
   quota: ["Quota display", "Applies to the percentage and chart.", "Remaining", "Used"],

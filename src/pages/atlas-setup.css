@@ -89,7 +89,7 @@
 .as-option:has(:checked) .as-preview { color: #52e4ff; }
 .as-lane { display: grid; flex: 1; grid-auto-rows: 1fr; min-width: 0; }
 .as-lane:has(.as-deadline) { grid-template-columns: repeat(2, 1fr); flex: 1.2; }
-.as-lane:has(.as-deadline) .as-focus { grid-column: span 2; }
+.as-lane:has(.as-deadline) :is(.as-focus, .as-projects) { grid-column: span 2; }
 .as-lane:has(.as-deadline):not(:has(.as-focus)) { grid-template-columns: auto; flex: .7; }
 .as-mini {
   display: flex;
