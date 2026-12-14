@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export type QuotaWindow = { minutes: number; used: number; reset: number };
 export type QuotaResult =
-  | { status: "off" | "unavailable" | "unsupported" }
+  | { status: "off" | "waiting" | "unavailable" | "unsupported" }
   | { status: "ready"; at: number; windows: QuotaWindow[] };
 
 const windowSchema = z.object({
@@ -88,7 +88,7 @@ function readLimits(binary: string): Promise<QuotaResult> {
       }
     });
     send({ method: "initialize", id: 1, params: {
-      clientInfo: { name: "atlas_dashboard", version: "0.1.0-beta.2" },
+      clientInfo: { name: "atlas_dashboard", version: "0.1.0-beta.3" },
     } });
   });
 }

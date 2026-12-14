@@ -3,6 +3,7 @@ import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { z } from "zod";
+import { claudeQuota } from "./claude-quota";
 import { quota } from "./quota";
 import { HomeLayouts } from "./layouts";
 import { DeadlineError, HomeDeadlines } from "./deadlines";
@@ -69,7 +70,10 @@ async function body(req: IncomingMessage, limit: number): Promise<unknown> {
 async function api(req: IncomingMessage, res: ServerResponse, path: string) {
   const post = req.method === "POST";
   if (path === "/api/companies" && !post)
-    return json(res, 200, active ? [active.workspace] : []);
+    return json(res, 200, active ? [{
+      ...active.workspace,
+      quotaSources: { codex: !!process.env.ATLAS_CODEX_BIN, claude: process.env.ATLAS_CLAUDE === "1" },
+    }] : []);
   if (path === "/api/workspace/setup" && post) {
     const input = setup.safeParse(await body(req, 2048));
     if (!input.success) throw new RequestError(400, "Check the workspace name and starter.");
@@ -101,6 +105,8 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
     const result = await active.layouts.update(cmd.expectedRevision, cmd.preferences);
     return json(res, result.status, result.data);
   }
+  if (active && !post && path === prefix + "claude-quota/" + active.workspace.id)
+    return json(res, 200, await claudeQuota(data));
   if (active && !post && path === prefix + "quota/" + active.workspace.id)
     return json(res, 200, await quota());
   if (active && path === prefix + "deadlines/" + active.workspace.id) {

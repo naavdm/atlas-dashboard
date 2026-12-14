@@ -1,6 +1,6 @@
 // Portable settings for a single verified workspace owner. Only structure belongs here.
 export const homeWidgetIds = [
-  "year", "deadline", "clock", "focus", "note", "quota",
+  "year", "deadline", "clock", "focus", "note", "quota", "custom",
 ] as const;
 export const homeProfiles = [
   "phonePortrait",
@@ -15,6 +15,7 @@ type Widget = (typeof homeWidgetIds)[number];
 // Only allow portable display choices. Never store widget contents or provider data.
 const dial = ["detail", "value"];
 export const settingChoices = {
+  custom: ["time", "percent"],
   quota: ["remaining", "used"],
   year: dial,
   deadline: dial,
@@ -124,17 +125,24 @@ export function isHomeRevision(v: unknown): v is HomeRevision {
   );
 }
 
-// JSON reviver for beta.1 saves, per-screen layouts, sync bases and exported templates.
-// Only an otherwise valid five-widget layout can gain the hidden sixth widget.
+// Existing layouts, sync bases and exports keep their old cards visible.
+// Accept only complete beta.1 or beta.2 sets, then validate the upgraded layout.
 export function upgradeLayout(_key: string, value: unknown): unknown {
   if (!record(value) || !exactFields(value.lanes, homeColumns) || !knownWidgets(value.hidden)) return value;
   const lanes = value.lanes;
   if (!homeColumns.every(c => knownWidgets(lanes[c]))) return value;
   const ids = homeColumns.flatMap(c => lanes[c] as Widget[]);
-  if (ids.length !== 5 || ids.includes("quota") || value.hidden.includes("quota")) return value;
+  const legacy = ids.length === 5 && !ids.includes("quota");
+  if (ids.includes("custom") || !(legacy || (ids.length === 6 && ids.includes("quota")))) return value;
+  if (!value.hidden.every(id => ids.includes(id)) || value.hidden.length === ids.length) return value;
   const next = {
-    ...value, lanes: { ...lanes, left: ["quota", ...lanes.left as Widget[]] },
-    hidden: [...value.hidden, "quota"],
+    ...value,
+    lanes: {
+      ...lanes,
+      left: legacy ? ["quota", ...lanes.left as Widget[]] : lanes.left,
+      right: [...lanes.right as Widget[], "custom"],
+    },
+    hidden: [...value.hidden, ...(legacy ? ["quota"] : []), "custom"],
   };
   return isSharedLayout(next) ? next : value;
 }

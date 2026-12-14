@@ -20,7 +20,7 @@ export function starterHome(starter: StarterId): SharedHome {
   const visible = new Set<string>([...left, ...center, ...right]);
   const hidden = homeWidgetIds.filter(id => !visible.has(id));
   const lanes: SharedLayout["lanes"] = {
-    left: [...left], center: [...center], right: [...right],
+    left: [...left], center: [...center], right: [...right, "custom"],
   };
   if (!visible.has("quota")) lanes.left.unshift("quota");
   if (!visible.has("clock")) lanes.left.push("clock");

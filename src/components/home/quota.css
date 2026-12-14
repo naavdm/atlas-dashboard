@@ -18,3 +18,4 @@
 .aq-tabs button { border: 1px solid #164052; padding-inline: 11px; border-radius: 6px; }
 .aq-tabs button[aria-pressed=true] { border-color: #10cce1; color: #50edff; background: #073141; }
 .aq button:hover { color: #54deff; }
+.aq select { min-height: 32px; border: 1px solid #18506a; border-radius: 6px; background: #041a27; color: #87ddf4; padding-inline: 8px; max-width: 100%; }

@@ -1,14 +1,14 @@
-# Atlas Dashboard 0.1.0-beta.2
+# Atlas Dashboard 0.1.0-beta.3
 
-Codex quota tracking · Linux · 14 December 2026
+Claude Code and custom widgets · Linux · 14 December 2026
 
-See how much Codex quota you have left and when it resets. Switch between the usage windows your account reports and inspect up to seven days of local history.
+- **Build your own widget.** Try the Workday tracker from **Customize Home → Widget library → My widget**. [Adapt the starter in React](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.3/docs/widgets.md) and rebuild to change what it shows.
+- **Track Claude Code quota.** Run `./atlas --claude-setup` to print the status line configuration. Follow the [setup guide](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.3/docs/quota.md#claude-code) and start with `./atlas --claude`. Reading availability depends on your account and Claude Code session. The helper uses only the five-hour and seven-day usage readings.
+- **Switch providers.** Start with `./atlas --codex --claude` to select either source in the AI quota widget. Each has separate browser history. The default `./atlas` command still works offline.
 
-Start with `./atlas --codex` to enable the widget using your signed-in Codex CLI. The regular `./atlas` command still works offline. See [setup and privacy](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/README.md#track-your-codex-quota).
+**Upgrading from beta.1 or beta.2?** Stop Atlas and back up your data first. Existing layouts keep new widgets hidden. Older versions may be unable to read a layout saved by beta.3, so keep your backup for rollback.
 
-**Upgrading from beta.1?** Stop Atlas and back up your data before switching. Your layouts and templates keep their existing widgets. Add **AI quota** through **Customize Home → Widget library**. A new **Overview** includes all six widgets. Once saved with beta.2, layouts may be unreadable by beta.1. Keep your backup if you plan to roll back.
-
-The code and documentation use the [MIT License](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/LICENSE). The Atlas name and artwork have [separate branding terms](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/BRANDING.md). See the [third-party notices](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/THIRD_PARTY.md) for bundled libraries and fonts.
+The code and documentation use the [MIT License](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.3/LICENSE). The Atlas name and artwork have [separate branding terms](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.3/BRANDING.md). See the [third-party notices](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.3/THIRD_PARTY.md) for bundled libraries and fonts.
 
 ## What to try
 
@@ -21,15 +21,15 @@ The code and documentation use the [MIT License](https://github.com/naavdm/atlas
 
 | File | Use |
 | --- | --- |
-| `atlas-dashboard-0.1.0-beta.2-linux.tar.gz` | Ready to run with Node.js 22.16+, Bash and util-linux on Linux. No npm install required. |
-| `atlas-dashboard-0.1.0-beta.2-source.tar.gz` | Editable source, dependency lock, tests and packaging script. |
+| `atlas-dashboard-0.1.0-beta.3-linux.tar.gz` | Ready to run with Node.js 22.16+, Bash and util-linux on Linux. No npm install required. |
+| `atlas-dashboard-0.1.0-beta.3-source.tar.gz` | Editable source, dependency lock, tests and packaging script. |
 | `SHA256SUMS` | SHA-256 checksums for both archives. |
 
-Follow the [installation guide](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/README.md) to verify and run the download.
+Follow the [installation guide](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.3/README.md) to verify and run the download.
 
 ## Before testing
 
-This beta is for one trusted computer. Atlas has no login or hosted account sync. Codex requires internet access only if enabled. Other programs and users on the same machine can access the running server. The screen previews do not provide remote access.
+This beta is for one trusted computer. Atlas has no login or hosted account sync. Quota integrations are optional. The Claude Code helper keeps writing snapshots when configured, even if Atlas is closed. Remove the helper from your status line to stop it. Other programs and users on the same machine can access the running server. The screen previews do not provide remote access.
 
 Use the same browser profile and port for the quick note and timer. Save important notes separately. Stop Atlas and back up `~/.atlas-local` before testing over an existing local workspace.
 

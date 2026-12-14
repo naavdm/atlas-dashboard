@@ -14,7 +14,7 @@ if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-(?:rc|beta)\.[0-9]+)?", version)
 name = "atlas-dashboard-" + version
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "releases" / name
 out.mkdir(parents=True, exist_ok=True)
-common = ["docs/full-dashboard.png", "docs/overview.png", "LICENSE", "BRANDING.md", "README.md", "RELEASE_NOTES.md", "THIRD_PARTY.md", "atlas"]
+common = ["claude-statusline.mjs", "docs/quota.md", "docs/widgets.md", "docs/full-dashboard.png", "docs/overview.png", "LICENSE", "BRANDING.md", "README.md", "RELEASE_NOTES.md", "THIRD_PARTY.md", "atlas"]
 assets = """
 atlas/brand/atlas-wordmark.svg
 atlas/icon.svg
@@ -33,6 +33,9 @@ package.py
 tsconfig.json
 tests/server.test.mjs
 tests/quota.test.mjs
+tests/claude.test.mjs
+src/claude-quota.ts
+src/components/home/CustomWidget.tsx
 src/quota.ts
 src/components/home/AiQuota.tsx
 src/components/home/quota.css

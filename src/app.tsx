@@ -1,5 +1,6 @@
 import "./base.css";
 import { useEffect, useState } from "react";
+import { CustomWidget } from "./components/home/CustomWidget";
 import { AiQuota } from "./components/home/AiQuota";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
@@ -11,7 +12,7 @@ import { yearProgress } from "./lib/atlas-home";
 import { useAtlasLaunchReady } from "./lib/atlas-launch";
 import { AtlasSetupPage } from "./pages/AtlasSetupPage";
 
-type Workspace = {id: string; name: string};
+type Workspace = {id: string; name: string; quotaSources: {codex: boolean; claude: boolean}};
 type Reading = {value: string; detail: string; percent?: number};
 
 function Dial({widget, value, detail, percent}: Reading & {widget: "year" | "deadline"}) {
@@ -63,7 +64,8 @@ function Home({workspace}: {workspace: Workspace}) {
       {layout.editor}
       {renderHomeGrid(layout.layout, ready, {
         ...layout.extras,
-        quota: <AiQuota companyId={workspace.id} now={now} />,
+        custom: <CustomWidget now={now}/>,
+        quota: <AiQuota sources={workspace.quotaSources} companyId={workspace.id} now={now} />,
         year: <Dial widget="year" value={progress.percent + "%"} detail={"Day " + progress.elapsed} percent={progress.percent}/>,
         deadline: <HomeDeadlines companyId={workspace.id} now={now} onReady={setLoaded} renderGauge={props => <Dial widget="deadline" {...props}/>}/>,
       }, layout.live)}
