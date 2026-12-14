@@ -32,6 +32,10 @@ package-lock.json
 package.py
 tsconfig.json
 tests/server.test.mjs
+tests/quota.test.mjs
+src/quota.ts
+src/components/home/AiQuota.tsx
+src/components/home/quota.css
 src/api/workspace.ts
 src/app.tsx
 src/base.css

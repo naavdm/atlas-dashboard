@@ -1,3 +1,4 @@
+import { upgradeLayout } from "@shared/atlas-home-preferences";
 import {
   isHomeRevision,
   isSharedHome,
@@ -38,7 +39,7 @@ function read(key: string, initial: SharedHome): State {
   const prefs = readPreferences(key);
   try {
     const saved = localStorage.getItem(key);
-    const meta = JSON.parse(saved ?? "null")?.sync;
+    const meta = JSON.parse(saved ?? "null", upgradeLayout)?.sync;
     return {
       prefs: saved === null ? localHome(initial, prefs) : prefs,
       failed: false,

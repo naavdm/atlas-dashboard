@@ -6,6 +6,7 @@ import "./widget-settings.css";
 
 const dial = ["Dial label", "Keep the full description on hover.", "Value and caption", "Value only"];
 const fields: Record<Widget, string[]> = {
+  quota: ["Quota display", "Applies to the percentage and chart.", "Remaining", "Used"],
   year: dial,
   deadline: dial,
   clock: ["Time format", "Uses the time zone of this device.", "Device default", "12-hour", "24-hour"],

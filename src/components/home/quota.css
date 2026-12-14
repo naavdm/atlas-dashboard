@@ -1,0 +1,20 @@
+.atlas-home-shell .home-personal-cell[data-widget="quota"] { --base: 256px; --weight: 1.4; }
+.aq, .aq-connect { display: flex; flex-direction: column; gap: 7px; overflow-wrap: anywhere; }
+.aq { container: quota / inline-size; font-size: var(--type-meta); }
+.aq .home-panel-heading { margin-bottom: 4px; flex-wrap: wrap; }
+.aq small { color: #85abc1; font-size: max(12px, .92em); }
+.aq-value { line-height: 1.12; color: #9dc3d6; }
+.aq-value strong { font-size: clamp(29px, 11cqi, 42px); color: #d7f4ff; margin-right: 4px; }
+.aq-meter { height: 5px; background: #123242; border-radius: 6px; margin: 3px 0; }
+.aq-meter span { display: block; height: 100%; background: #20d9ef; border-radius: inherit; }
+.aq-trend { margin-block: auto; }
+.aq-trend svg { display: block; width: min(100%, 520px); margin: 4px auto; cursor: crosshair; }
+.aq-connect { margin-block: auto; align-items: flex-start; }
+.aq-connect strong { color: #c9e6f4; font-size: 1.2em; }
+.aq-connect code { padding: 6px 9px; color: #69e5ff; background: #062836; border-radius: 5px; font-size: .92em; }
+.aq footer, .aq-tabs, .aq button { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.aq footer { justify-content: space-between; border-top: 1px solid #103143; margin-top: auto; padding-top: 3px; }
+.aq button { color: #92b9ca; min-height: 30px; }
+.aq-tabs button { border: 1px solid #164052; padding-inline: 11px; border-radius: 6px; }
+.aq-tabs button[aria-pressed=true] { border-color: #10cce1; color: #50edff; background: #073141; }
+.aq button:hover { color: #54deff; }

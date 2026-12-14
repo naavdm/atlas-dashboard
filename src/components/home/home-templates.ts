@@ -1,3 +1,4 @@
+import { upgradeLayout } from "@shared/atlas-home-preferences";
 import { columns, decodeLayout, widgetIds, type Layout, type Widget } from "./home-layout";
 
 export { localTemplates as homeTemplates } from "./local-home";
@@ -64,7 +65,7 @@ export function importLayout(text: string): Layout {
   if (text.length > maxLayoutBytes) throw new Error("Layout files must be 16 KB or smaller.");
   let data: unknown;
   try {
-    data = JSON.parse(text);
+    data = JSON.parse(text, upgradeLayout);
   } catch {
     throw new Error("Could not read the file. Choose an Atlas layout in JSON format.");
   }

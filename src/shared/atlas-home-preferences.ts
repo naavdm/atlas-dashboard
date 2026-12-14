@@ -1,6 +1,6 @@
 // Portable settings for a single verified workspace owner. Only structure belongs here.
 export const homeWidgetIds = [
-  "year", "deadline", "clock", "focus", "note",
+  "year", "deadline", "clock", "focus", "note", "quota",
 ] as const;
 export const homeProfiles = [
   "phonePortrait",
@@ -15,6 +15,7 @@ type Widget = (typeof homeWidgetIds)[number];
 // Only allow portable display choices. Never store widget contents or provider data.
 const dial = ["detail", "value"];
 export const settingChoices = {
+  quota: ["remaining", "used"],
   year: dial,
   deadline: dial,
   clock: ["local", "12", "24"],
@@ -121,4 +122,19 @@ export function isHomeRevision(v: unknown): v is HomeRevision {
     v.revision >= 0 &&
     (v.revision === 0 ? v.preferences === null : isSharedHome(v.preferences))
   );
+}
+
+// JSON reviver for beta.1 saves, per-screen layouts, sync bases and exported templates.
+// Only an otherwise valid five-widget layout can gain the hidden sixth widget.
+export function upgradeLayout(_key: string, value: unknown): unknown {
+  if (!record(value) || !exactFields(value.lanes, homeColumns) || !knownWidgets(value.hidden)) return value;
+  const lanes = value.lanes;
+  if (!homeColumns.every(c => knownWidgets(lanes[c]))) return value;
+  const ids = homeColumns.flatMap(c => lanes[c] as Widget[]);
+  if (ids.length !== 5 || ids.includes("quota") || value.hidden.includes("quota")) return value;
+  const next = {
+    ...value, lanes: { ...lanes, left: ["quota", ...lanes.left as Widget[]] },
+    hidden: [...value.hidden, "quota"],
+  };
+  return isSharedLayout(next) ? next : value;
 }

@@ -26,7 +26,7 @@ import {
 import { homeTemplates, exportLayout, importLayout, maxLayoutBytes, sameLayout } from "./home-templates";
 import { catalog } from "./WidgetLibrary";
 
-const shortLabels: Record<Widget, string> = { year:"Year", deadline:"Deadline", clock:"Clock", focus:"Focus", note:"Note" };
+const shortLabels: Record<Widget, string> = { quota:"Quota", year:"Year", deadline:"Deadline", clock:"Clock", focus:"Focus", note:"Note" };
 function Blueprint({ layout }: { layout: Layout }) {
   const lanes = columns.filter((col) => visible(layout, col).length);
   function card(w: Widget) {

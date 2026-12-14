@@ -16,6 +16,7 @@ function Miniature({ id }: { id: StarterId }) {
     {Object.entries(starterColumns[id]).map(([lane, widgets]) => widgets.length > 0 &&
       <span className="as-lane" key={lane}>
         {widgets.map(widget => <span className={"as-mini as-" + widget} key={widget}>
+          {widget === "quota" && <><b>78%</b><i /></>}
           {widget === "clock" && <><b>09:41</b><i /></>}
           {widget === "note" && <><StickyNote size={13} /><i /><i /><i /></>}
           {widget === "focus" && <><Timer size={14} />25:00</>}

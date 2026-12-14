@@ -3,7 +3,21 @@ set -euo pipefail
 umask 077
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 root=$(cd -- "$(dirname -- "$0")" && pwd -P)
-[[ $# == 0 || ( $# == 1 && $1 == --no-open ) ]] || fail "Usage: ./atlas [--no-open]"
+open=1
+codex=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-open) open=0 ;;
+    --codex) codex=1 ;;
+    *) fail "Usage: ./atlas [--no-open] [--codex]" ;;
+  esac
+done
+extra=()
+if ((codex)); then
+  cli=$(type -P codex) || fail "Install the Codex CLI and sign in first, or run ./atlas without --codex."
+  [[ "$cli" == /* ]] || fail "Use an absolute directory for Codex on PATH."
+  extra=("ATLAS_CODEX_BIN=$cli" "ATLAS_CLI_PATH=$PATH" "ATLAS_USER_HOME=$HOME" "CODEX_HOME=${CODEX_HOME:-$HOME/.codex}")
+fi
 [[ $(uname -s) == Linux && $EUID != 0 ]] || fail "Use a regular Linux account."
 command -v flock >/dev/null || fail "Install util-linux for flock."
 node=$(command -v node) || fail "Install Node.js 22.16 or newer."
@@ -18,7 +32,7 @@ cd "$data"
 exec 9<"$data"
 flock -n 9 || fail "Atlas is already running."
 env -i "$node" -e 'const [major,minor]=process.versions.node.split(".").map(Number);process.exit(major>22||major===22&&minor>=16?0:1)' || fail "Install Node.js 22.16 or newer."
-if [[ $# == 0 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v xdg-open >/dev/null; then
+if [[ $open == 1 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v xdg-open >/dev/null; then
   (
     exec 9<&-
     url="http://127.0.0.1:$port"
@@ -32,4 +46,4 @@ if [[ $# == 0 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v xdg-open >
     } wait()' "$url" && xdg-open "$url"
   ) >/dev/null 2>&1 &
 fi
-exec env -i HOME="$data" LANG=C.UTF-8 ATLAS_PORT="$port" "$node" "$root/dist/server.mjs"
+exec env -i HOME="$data" LANG=C.UTF-8 ATLAS_PORT="$port" "${extra[@]}" "$node" "$root/dist/server.mjs"

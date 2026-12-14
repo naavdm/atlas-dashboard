@@ -1,3 +1,4 @@
+import { upgradeLayout } from "@shared/atlas-home-preferences";
 import { randomUUID } from "node:crypto";
 import { open, readFile, rename, unlink, mkdir, stat } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -22,7 +23,7 @@ export class HomeLayouts {
   private async read(): Promise<Saved> {
     try {
       if ((await stat(this.file)).size > 500000) throw new Error("Invalid layout store");
-      const data: Saved = JSON.parse(await readFile(this.file, "utf8"));
+      const data: Saved = JSON.parse(await readFile(this.file, "utf8"), upgradeLayout);
       if (
         data.version !== 1 ||
         data.companyId !== this.companyId ||

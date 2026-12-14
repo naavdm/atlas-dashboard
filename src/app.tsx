@@ -1,5 +1,6 @@
 import "./base.css";
 import { useEffect, useState } from "react";
+import { AiQuota } from "./components/home/AiQuota";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { CalendarDays, Circle } from "lucide-react";
@@ -62,6 +63,7 @@ function Home({workspace}: {workspace: Workspace}) {
       {layout.editor}
       {renderHomeGrid(layout.layout, ready, {
         ...layout.extras,
+        quota: <AiQuota companyId={workspace.id} now={now} />,
         year: <Dial widget="year" value={progress.percent + "%"} detail={"Day " + progress.elapsed} percent={progress.percent}/>,
         deadline: <HomeDeadlines companyId={workspace.id} now={now} onReady={setLoaded} renderGauge={props => <Dial widget="deadline" {...props}/>}/>,
       }, layout.live)}

@@ -3,6 +3,7 @@ import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { z } from "zod";
+import { quota } from "./quota";
 import { HomeLayouts } from "./layouts";
 import { DeadlineError, HomeDeadlines } from "./deadlines";
 import { homeDeadlineCommandSchema } from "./shared/atlas-home";
@@ -100,6 +101,8 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
     const result = await active.layouts.update(cmd.expectedRevision, cmd.preferences);
     return json(res, result.status, result.data);
   }
+  if (active && !post && path === prefix + "quota/" + active.workspace.id)
+    return json(res, 200, await quota());
   if (active && path === prefix + "deadlines/" + active.workspace.id) {
     if (!post) return json(res, 200, await active.deadlines.get());
     const cmd = homeDeadlineCommandSchema.safeParse(await body(req, 4096));

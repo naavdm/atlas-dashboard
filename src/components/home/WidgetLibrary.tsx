@@ -1,6 +1,7 @@
 
 import * as React from "react";
 import {
+  Activity,
   ArrowLeft,
   CalendarDays,
   Check,
@@ -23,6 +24,7 @@ import {
 } from "./home-layout";
 
 export const catalog: Record<Widget, [LucideIcon, string]> = {
+  quota: [Activity, "See Codex limits and resets. Start Atlas with --codex to connect."],
   focus: [Timer, "Start a 15, 25 or 45 minute focus session. The timer keeps its place through reloads."],
   note: [StickyNote, "Keep a short note handy. It saves automatically in this browser for this workspace."],
   clock: [Clock3, "See the date and time in your device’s time zone, updated every minute."],
@@ -49,6 +51,8 @@ function Preview({ id }: { id: Widget }) {
           <span className="wl-start">▷ &nbsp; Start</span>
         </>
       );
+    case "quota":
+      return <><strong>78%</strong><span>Weekly remaining · Example</span></>;
     case "clock":
       return (
         <>

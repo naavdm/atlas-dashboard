@@ -1,10 +1,14 @@
-# Atlas Dashboard 0.1.0-beta.1
+# Atlas Dashboard 0.1.0-beta.2
 
-First public beta · Linux · 14 December 2026
+Codex quota tracking · Linux · 14 December 2026
 
-Atlas Dashboard gives you a dashboard you can arrange yourself. Start with **Overview** for all five widgets, **Focus** for a timed work session, or **Planner** to keep dates and notes together.
+See how much Codex quota you have left and when it resets. Switch between the usage windows your account reports and inspect up to seven days of local history.
 
-The code and documentation use the [MIT License](LICENSE). The Atlas name and artwork have [separate branding terms](BRANDING.md). See the [third-party notices](THIRD_PARTY.md) for bundled libraries and fonts.
+Start with `./atlas --codex` to enable the widget using your signed-in Codex CLI. The regular `./atlas` command still works offline. See [setup and privacy](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/README.md#track-your-codex-quota).
+
+**Upgrading from beta.1?** Stop Atlas and back up your data before switching. Your layouts and templates keep their existing widgets. Add **AI quota** through **Customize Home → Widget library**. A new **Overview** includes all six widgets. Once saved with beta.2, layouts may be unreadable by beta.1. Keep your backup if you plan to roll back.
+
+The code and documentation use the [MIT License](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/LICENSE). The Atlas name and artwork have [separate branding terms](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/BRANDING.md). See the [third-party notices](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/THIRD_PARTY.md) for bundled libraries and fonts.
 
 ## What to try
 
@@ -17,15 +21,15 @@ The code and documentation use the [MIT License](LICENSE). The Atlas name and ar
 
 | File | Use |
 | --- | --- |
-| `atlas-dashboard-0.1.0-beta.1-linux.tar.gz` | Ready to run with Node.js 22.16+, Bash and util-linux on Linux. No npm install required. |
-| `atlas-dashboard-0.1.0-beta.1-source.tar.gz` | Editable source, dependency lock, tests and packaging script. |
+| `atlas-dashboard-0.1.0-beta.2-linux.tar.gz` | Ready to run with Node.js 22.16+, Bash and util-linux on Linux. No npm install required. |
+| `atlas-dashboard-0.1.0-beta.2-source.tar.gz` | Editable source, dependency lock, tests and packaging script. |
 | `SHA256SUMS` | SHA-256 checksums for both archives. |
 
-Follow the [installation guide](README.md) to verify and run the download.
+Follow the [installation guide](https://github.com/naavdm/atlas-dashboard/blob/v0.1.0-beta.2/README.md) to verify and run the download.
 
 ## Before testing
 
-This beta is for one trusted computer. It has no login, hosted service, account sync or external integrations. Other programs and users on the same machine can access the running server. The screen previews do not provide remote access.
+This beta is for one trusted computer. Atlas has no login or hosted account sync. Codex requires internet access only if enabled. Other programs and users on the same machine can access the running server. The screen previews do not provide remote access.
 
 Use the same browser profile and port for the quick note and timer. Save important notes separately. Stop Atlas and back up `~/.atlas-local` before testing over an existing local workspace.
 

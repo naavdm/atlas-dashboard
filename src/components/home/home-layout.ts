@@ -1,3 +1,4 @@
+import { upgradeLayout } from "@shared/atlas-home-preferences";
 import { starterHome } from "@shared/atlas-setup";
 import {
   type WidgetSettings,
@@ -9,6 +10,7 @@ import {
   homeWidgetIds,
 } from "@shared/atlas-home-preferences";
 export const widgets = {
+  quota: "AI quota",
   year: "Year progress",
   deadline: "Deadline",
   clock: "Local clock",
@@ -121,7 +123,7 @@ function decodeScreens(input: unknown): ScreenRules | undefined {
 export function readPreferences(key: string): Preferences {
   const empty: Preferences = { layout: standard, templates: [] };
   try {
-    const raw = JSON.parse(localStorage.getItem(key) || "null");
+    const raw = JSON.parse(localStorage.getItem(key) || "null", upgradeLayout);
     if (!raw) return empty;
     const templates: Preferences["templates"] = [];
     if (Array.isArray(raw.templates))
