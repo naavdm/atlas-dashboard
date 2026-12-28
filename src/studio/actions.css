@@ -1,0 +1,72 @@
+.st-countdown,
+.st-custom-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  width: 100%;
+  padding-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+.st-countdown,
+.st-list-item > button {
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  padding-inline: 0;
+  font: inherit;
+}
+button.st-countdown,
+.st-list-item > button:not(:disabled) {
+  cursor: pointer;
+}
+button.st-countdown:hover,
+.st-list-item > button:not(:disabled):hover {
+  color: #8ceaff;
+}
+.st-countdown strong {
+  font-size: clamp(1.35rem, 6.6cqi, 1.85rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.st-countdown span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.st-list-item {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 0.3rem;
+  width: 100%;
+  border-block-end: 1px solid #123443;
+}
+.st-list-item > :first-child {
+  display: grid;
+  min-height: 32px;
+  place-items: center;
+}
+.st-list-item > :nth-child(2) {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 2;
+}
+.st-list-item button:disabled {
+  opacity: 0.68;
+}
+.st-list-item small {
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .st-list-item {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+  .st-list-item > button {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,151 @@
+.ts-heading,
+.ts-task,
+.ts-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ts-heading span,
+.ts-task span,
+.ts-times {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  flex: 1;
+}
+.ts-heading strong,
+.ts-task strong,
+.ts-conflict strong {
+  overflow-wrap: anywhere;
+  color: var(--bright);
+}
+.ts-heading svg,
+.ts-task svg,
+.ts-end svg {
+  flex: none;
+  color: var(--cyan);
+}
+.ts-task,
+.ts-times,
+.ts-conflict {
+  padding: 14px;
+  background: #0615218c;
+  border-radius: 12px;
+  line-height: 1.45;
+  text-align: left;
+}
+.ts-times,
+.ts-conflict {
+  display: grid;
+  gap: 12px;
+}
+.ts-conflict {
+  flex: 1 0 100%;
+  min-width: 0;
+  background: #412b2166;
+}
+.ts-conflict strong {
+  color: #ffcb86;
+}
+.ts-task:hover {
+  background: #0d3446;
+}
+.ts-heading {
+  margin-bottom: 4px;
+}
+.ts-lane {
+  height: 13px;
+  border-radius: 5px;
+  background: #163246;
+  position: relative;
+  overflow: hidden;
+}
+.ts-lane i,
+.ts-lane b {
+  position: absolute;
+  height: 100%;
+  border-radius: 3px;
+  background: #487188;
+}
+.ts-lane b {
+  background: #34dce7;
+}
+.ts-lane b[data-warn="true"] {
+  background: #fbb46c;
+}
+.ts-end {
+  align-self: end;
+  color: var(--bright);
+  min-height: 40px;
+}
+.ts-timer {
+  color: var(--muted);
+  opacity: 0.74;
+}
+.ts-timer:hover,
+.ts-timer:focus-visible {
+  opacity: 1;
+  color: var(--cyan);
+}
+.studio .ts-search {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.studio .ts-search input {
+  grid-column: 1/-1;
+}
+@media (max-width: 540px), (max-height: 840px) {
+  .st-modal .ts-pick .st-actions {
+    position: sticky;
+    bottom: -13px;
+    z-index: 2;
+    padding: 10px 0 12px;
+    background: linear-gradient(100deg, #092333, #071b29);
+    box-shadow: 0 -8px 18px #01101c44;
+    border-radius: 4px;
+  }
+  .st-modal .ts-pick {
+    gap: 12px;
+    scroll-padding-bottom: 72px;
+  }
+  .st-modal:has(.ts-pick) {
+    scroll-padding-bottom: 76px;
+  }
+}
+@media (min-width: 355px) and (max-width: 720px) {
+  .st-modal .ts-pick .ts-range {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+@media (max-height: 570px) {
+  .st-modal .ts-pick .st-actions:has(.ts-conflict) {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .ts-pick .ts-conflict {
+    padding: 10px;
+    gap: 6px;
+  }
+  .ts-pick .ts-conflict .st-check {
+    font-size: 13px;
+  }
+  .ts-pick .st-actions {
+    gap: 8px;
+  }
+  .ts-pick .st-btn {
+    padding-inline: 10px;
+    min-height: 40px;
+  }
+  .ts-pick .st-actions {
+    flex-wrap: wrap;
+  }
+  .ts-timer {
+    min-width: 32px;
+  }
+  .ts-schedule small {
+    font-size: 12px;
+  }
+}

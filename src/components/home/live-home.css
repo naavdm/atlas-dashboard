@@ -186,17 +186,18 @@
   border-radius: 10px;
   user-select: none;
   transition:
-    border-color 0.15s,
-    background 0.15s,
-    box-shadow 0.15s;
+    border-color 120ms ease-out,
+    background-color 120ms ease-out;
   scroll-margin: 20px;
 }
 .atlas-home-shell .live-canvas button[hidden] {
   display: none;
 }
-.atlas-home-shell .live-canvas button[data-live-id]:hover {
-  border-color: #26a8bf;
-  background: #1aabc606;
+@media (hover: hover) {
+  .atlas-home-shell .live-canvas button[data-live-id]:hover {
+    border-color: #26a8bf;
+    background: #1aabc606;
+  }
 }
 .atlas-home-shell .live-canvas button[data-live-id][aria-pressed="true"] {
   border: 2px solid #17d7f0;
@@ -239,7 +240,7 @@
   color: #032132;
   border-color: #17d7f0;
 }
-.live-canvas[data-drag] button {
+.live-canvas[data-drag="move"] button {
   cursor: grabbing !important;
 }
 .live-canvas [data-drop]:after {
@@ -399,5 +400,348 @@
   .atlas-home-shell .hl-editor .hl-header .live-launch + .wl-open {
     font-size: 0 !important;
     gap: 0;
+  }
+}
+
+/* Keep a drag from invalidating style on every descendant of the grid.
+   Older engines can still use these as ordinary custom properties. */
+@property --edited-columns {
+  syntax: "*";
+  inherits: false;
+}
+@property --edited-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --dial-share {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1000;
+}
+/* Explicit sizes override the preset only on the rows that were touched. */
+@container dashboard (min-width: 990px) {
+  .atlas-home-shell .atlas-home .home-personal-grid[data-widths] {
+    grid-template-columns: var(--edited-columns);
+  }
+}
+.home-personal-lane > [data-height] {
+  flex: none;
+  min-height: 0;
+  height: var(--edited-height);
+  overflow: auto;
+  border-radius: 10px;
+}
+.atlas-home-shell .home-personal-cell[data-height] > .home-panel {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+.home-personal-lane .home-personal-dials .home-personal-cell[style*="--dial-share"] {
+  flex: var(--dial-share) 1 0;
+  /* Match the unedited flex basis. Otherwise resizing can suddenly fit a
+     fourth gauge on this line and make the card being widened shrink. */
+  min-width: var(--dial-base);
+}
+@container dashboard (width < 580px) {
+  /* Keep the two-across phone layout. A 40% basis would consume most of
+     the width before applying saved shares, leaving little room to resize. */
+  .atlas-home-shell .home-personal-dials .home-personal-cell[style*="--dial-share"] {
+    min-width: max(33.34%, min(92px, 42%));
+  }
+}
+.home-personal-lane > .home-personal-dials[data-height] {
+  height: auto;
+  min-height: var(--edited-height);
+  overflow: visible;
+}
+.home-personal-dials[data-height] .home-personal-cell {
+  min-height: 112px;
+}
+.live-canvas .live-resize {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 32px;
+  height: 32px;
+  touch-action: none;
+  cursor: nwse-resize !important;
+  color: #62cfe7;
+  background: linear-gradient(135deg, transparent 35%, #072635 65%);
+  border-radius: 8px;
+}
+.live-resize::after {
+  content: "";
+  position: absolute;
+  inset: 9px 5px 5px 9px;
+  background: linear-gradient(
+    135deg,
+    transparent 42%,
+    currentColor 43% 51%,
+    transparent 52% 64%,
+    currentColor 65% 73%,
+    transparent 74%
+  );
+}
+.live-canvas [data-side="left"] .live-resize {
+  left: -2px;
+  right: auto;
+  transform: scaleX(-1);
+  cursor: nesw-resize !important;
+}
+.live-canvas [data-side="none"] .live-resize {
+  cursor: ns-resize !important;
+  right: 50%;
+  transform: translateX(50%);
+  background: #082535;
+  height: 24px;
+  width: 44px;
+}
+.live-canvas [data-side="none"] .live-resize::after {
+  inset: 8px 11px;
+  border-block: 2px solid;
+  background: none;
+}
+.live-canvas [aria-pressed="true"] .live-resize {
+  background: #12d6f1;
+  color: #031722;
+}
+.live-dimensions {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  font:
+    600 14px/1.3 "Atlas Display",
+    sans-serif;
+  color: #b8f5ff;
+  background: #03141f;
+  padding: 4px 8px;
+  border: 1px solid #23b6d2;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+@container editbar (width < 400px) {
+  .live-toolbar .live-label .live-default-name {
+    display: none;
+  }
+  .live-toolbar .live-options {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .live-toolbar .live-options .live-group {
+    flex: 0 1 auto;
+  }
+  .live-toolbar .live-options {
+    gap: 3px;
+  }
+  .atlas-home-shell .live-toolbar .live-options button {
+    min-width: clamp(26px, 8.5cqw, 34px);
+    padding-inline: 3px;
+  }
+  .atlas-home-shell .live-toolbar .live-options .live-column select {
+    padding-inline: 5px 16px;
+  }
+}
+@media (max-width: 435px) {
+  .mini-tools.live-toolbar .live-options {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Broad grab areas, compact visible grips. Width always follows the shared seam. */
+.live-edge {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  touch-action: none;
+  color: #b6faff;
+}
+.live-edge::before {
+  content: "";
+  background: currentColor;
+  box-shadow: 0 0 0 2px #082937;
+  border-radius: 4px;
+  opacity: 0;
+}
+.live-edge[data-axis="width"] {
+  width: 30px;
+  height: min(45%, 64px);
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+.live-canvas [data-side="left"] .live-edge[data-axis="width"] {
+  right: auto;
+  left: -5px;
+}
+.live-edge[data-axis="width"]::before {
+  width: 4px;
+  height: 28px;
+  transform: translateX(10px);
+}
+.live-canvas [data-side="left"] .live-edge[data-axis="width"]::before {
+  transform: translateX(-10px);
+}
+.live-edge[data-axis="height"] {
+  height: 30px;
+  width: min(36%, 80px);
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: ns-resize;
+}
+.live-edge[data-axis="height"]::before {
+  width: 28px;
+  height: 4px;
+  transform: translateY(10px);
+}
+.live-canvas [data-side="none"] .live-edge {
+  display: none;
+}
+.live-canvas [aria-pressed="true"] .live-edge::before {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .live-canvas:not([data-drag]) button:hover .live-edge::before {
+    opacity: 0.72;
+  }
+  .live-canvas:not([data-drag]) button .live-edge:hover::before {
+    opacity: 1;
+    color: #25eaff;
+  }
+  .live-canvas .live-resize:hover {
+    background: #12d6f1;
+    color: #031722;
+  }
+}
+@media (pointer: coarse) {
+  .live-grip:before {
+    inset: 0 -8px -31px;
+  }
+  .live-canvas .live-resize {
+    width: 44px;
+    height: 44px;
+  }
+  .live-canvas [data-side="none"] .live-resize {
+    height: 38px;
+    width: 62px;
+  }
+  .live-canvas [data-side="none"] .live-resize::after {
+    inset: 15px 17px;
+  }
+}
+.live-canvas[data-drag="width"] button {
+  cursor: ew-resize !important;
+}
+.live-canvas[data-drag="height"] button {
+  cursor: ns-resize !important;
+}
+.live-canvas[data-drag="both"] [data-moving][data-side="right"] {
+  cursor: nwse-resize !important;
+}
+.live-canvas[data-drag="both"] [data-moving][data-side="left"] {
+  cursor: nesw-resize !important;
+}
+.live-canvas[data-drag="both"] [data-moving][data-side="none"] {
+  cursor: ns-resize !important;
+}
+.live-canvas[data-drag="move"] [data-moving] {
+  background: #00121b8c !important;
+  border-style: dashed !important;
+}
+.live-canvas[data-drag="move"] .live-edge::before {
+  opacity: 0;
+}
+.live-canvas .live-ghost:not([hidden]) {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  width: min(248px, calc(100vw - 14px));
+  padding: 10px 12px;
+  border: 1px solid #388096;
+  box-shadow:
+    0 10px 26px #0007,
+    inset 0 1px #e1fbff16;
+  border-radius: 14px;
+  background: #072333;
+  line-height: 1.35;
+  gap: 12px;
+}
+.live-ghost :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.live-ghost small {
+  color: #abd2e3;
+  font-size: 13px;
+}
+.live-map,
+.live-map span {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.live-map {
+  height: 40px;
+}
+.live-map > span {
+  flex-direction: column;
+}
+.live-map > span > span > span {
+  background: #2b596e;
+  border-radius: 2px;
+}
+.live-map > span > span > [data-current] {
+  background: #52eeff;
+  outline: 1px solid transparent;
+}
+.live-guide-x,
+.live-guide-y {
+  display: none;
+}
+.live-canvas[data-snap-x="true"] .live-guide-x,
+.live-canvas[data-snap-y="true"] .live-guide-y {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  background: #70f9d1;
+  box-shadow: 0 0 6px #68ffd881;
+}
+.live-canvas[data-snap-x="true"] .live-guide-x {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.live-canvas[data-snap-y="true"] .live-guide-y {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.live-canvas:is([data-snap-x="true"], [data-snap-y="true"]) .live-dimensions {
+  border-color: #70f9d1;
+  color: #90fada;
+}
+.live-canvas:is([data-snap-x="true"], [data-snap-y="true"]) .live-dimensions::before {
+  content: "✓ ";
+}
+@media (forced-colors: active) {
+  .live-canvas .live-edge::before,
+  .live-map > span > span > [data-current],
+  .live-canvas[data-snap-x="true"] .live-guide-x,
+  .live-canvas[data-snap-y="true"] .live-guide-y {
+    background: Highlight;
+  }
+  .live-canvas [data-drop]::after {
+    border-color: Highlight;
+  }
+  .live-canvas button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
   }
 }

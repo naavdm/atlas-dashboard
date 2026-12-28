@@ -1,0 +1,96 @@
+const { run, expect, assert, save, preload } = require("./harness.cjs");
+const { check } = require("./audit.cjs");
+
+run(
+  async ({ p, visit, button, label, get, ep, shot, restart, post }) => {
+    await p.addInitScript({ path: require.resolve("axe-core") });
+    const api = ep("calendars");
+    const link = (path) => "https://calendar.example.org/" + path + "?demo=opaque";
+    const dialog = p.locator(".cal-dialog");
+    const alert = dialog.locator("[role=alert]");
+    const status = p.locator(".cal-status");
+    const audits = {};
+    const inspect = async (step) => {
+      assert(await dialog.evaluate((el) => el.clientWidth >= el.scrollWidth - 1));
+      assert.doesNotMatch(await dialog.innerText(), /calendar\.example\.org|demo=opaque|Provider details/);
+      audits[step] = await check(p);
+      await shot(step);
+    };
+    await visit("/#calendar");
+    await button("Calendar settings").click();
+    await button("iCalendar").click();
+    await label("Subscription link").fill(link("original"));
+    await label("Calendar name").fill("Team");
+    await button("Connect").click();
+    await expect(button("Edit Team")).toBeVisible();
+    await button("Refresh Team").click();
+    await expect(alert).toContainText("denied access");
+    await expect(dialog).toContainText("Last success");
+    await expect(alert).toContainText("Last attempt");
+    const [first] = await get(api);
+    assert.equal(first.events[0].title, "First agenda");
+    assert.equal(first.failure, "access");
+    await p.setViewportSize({ width: 320, height: 714 });
+    await inspect("link-access");
+    await button("Change subscription link for Team").click();
+    await expect(label("Subscription link")).toHaveValue("");
+    await label("Subscription link").fill(link("expired"));
+    await button("Replace link").click();
+    await expect(alert).toContainText("couldn’t find this calendar");
+    assert.deepEqual(await get(api), [first]);
+    await inspect("link-rejected");
+    await label("Subscription link").fill(link("slow"));
+    await button("Replace link").click();
+    await expect(button("Refresh Team")).toBeEnabled();
+    await expect(alert).toHaveCount(0);
+    await button("Refresh Team").click();
+    await expect(alert).toContainText("limiting requests");
+    await expect(alert).toContainText("Try again after");
+    await expect(button("Refresh Team")).toBeDisabled();
+    const [delayed] = await get(api);
+    assert.equal(delayed.revision, 1);
+    assert.equal(delayed.events[0].title, "Second agenda");
+    assert(delayed.retryAt > Date.now());
+    await inspect("provider-wait");
+    await button("Close calendar settings").click();
+    await expect(button("Refresh calendars")).toBeDisabled();
+    await expect(status).toContainText("Refresh delayed");
+    await p.setViewportSize({ width: 1440, height: 940 });
+    await restart();
+    await visit("/#home");
+    await expect(status).toContainText("Refresh delayed");
+    await expect(button("Refresh calendars")).toBeDisabled();
+    assert.deepEqual(await post(api, { action: "refresh", id: delayed.id, expectedRevision: 1, force: true }), [delayed]);
+    await status.getByRole("button", { name: "Review" }).click();
+    await expect(alert).toContainText("Try again after");
+    await inspect("after-restart");
+    await button("Edit Team").click();
+    await button("Change subscription link").click();
+    await label("Subscription link").fill(link("renewed"));
+    await button("Replace link").click();
+    await expect(button("Refresh Team")).toBeEnabled();
+    await expect(alert).toHaveCount(0);
+    await button("Refresh Team").click();
+    await expect(alert).toContainText("temporarily unavailable");
+    await expect(button("Refresh Team")).toBeDisabled();
+    await expect(button("Refresh Team")).toBeEnabled({ timeout: 9500 });
+    await button("Refresh Team").click();
+    await expect(alert).toHaveCount(0);
+    await button("Close calendar settings").click();
+    await expect(status).toContainText("Updated");
+    await expect(p.locator(".cal-panel")).toContainText("Restored agenda");
+    const [fixed] = await get(api);
+    assert.equal(fixed.id, first.id);
+    assert.equal(fixed.revision, 2);
+    assert(!fixed.failed && !fixed.retryAt && !fixed.failure);
+    assert.doesNotMatch(JSON.stringify([first, delayed, fixed, await get(ep("portable"))]),
+      /calendar\.example\.org|demo=opaque|Provider details/);
+    save("audit.json", audits);
+    for (const result of Object.values(audits)) assert.deepEqual(result, []);
+    console.log("Subscription recovery, failed replacement, cooldown and restart passed.");
+  },
+  { env: { NODE_OPTIONS: preload("calendar-recovery.mjs") } },
+).catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

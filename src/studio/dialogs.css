@@ -1,0 +1,483 @@
+/* Shared dialog chrome. Leave the geometry of the preview canvas, navigation
+   drawer, setup wizard and privacy cover to their individual layouts. */
+dialog {
+  --dialog-title: var(--bright, var(--frost, #daf0fc));
+  --dialog-note: var(--muted, var(--mist, #9fbfd1));
+  --dialog-wash: color-mix(in srgb, var(--cyan, #40ddf5) 6%, transparent);
+  --dialog-rule: color-mix(in srgb, var(--dialog-note) 16%, transparent);
+  overscroll-behavior: contain;
+  scrollbar-color: #325569 transparent;
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: #000a12ae;
+}
+.aurora
+  dialog:is(.st-modal, .home-detail-dialog, .tw-dialog, .cal-dialog, .hl-editor, .hp-confirm, .ap-editor) {
+  background:
+    radial-gradient(ellipse at 2% 0, #15415a40, transparent 56%),
+    linear-gradient(145deg, #0b2030, #071724 85%);
+  box-shadow:
+    inset 0 1px #bdefff0d,
+    0 24px 72px #0009;
+  border-color: var(--dialog-rule);
+  color: var(--frost);
+  font-family: var(--text-ui);
+}
+dialog.st-modal {
+  --gap: clamp(14px, 1vw, 18px);
+  line-height: 1.5;
+}
+dialog.st-modal[data-wide="false"]:not(:has(> .az-wizard)) {
+  width: min(93vw, 548px);
+}
+dialog.st-modal > header,
+dialog.cal-dialog > header,
+dialog.tw-dialog > .tw-between:first-child,
+dialog.pr-dialog > .pr-head,
+dialog.home-detail-dialog > section > header,
+dialog.hp-confirm > h3 {
+  border-bottom: 1px solid var(--dialog-rule);
+  margin-bottom: clamp(12px, 1.8dvh, 18px);
+  padding-bottom: clamp(10px, 1.45dvh, 15px);
+}
+dialog:is(.st-modal, .cal-dialog, .pr-dialog, .tw-dialog, .home-detail-dialog)
+  :is(header, .tw-between, .pr-head, section)
+  > h2,
+dialog.hp-confirm > h3,
+dialog :is(.hl-header, .wl-head, .hw-top, .ap-heading, .hp-heading) h2 {
+  font-size: 1.32em;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--dialog-title);
+  text-wrap: balance;
+}
+dialog:is(.st-modal, .cal-dialog, .tw-dialog, .hl-editor, .home-detail-dialog, .ap-editor, .st-drawer)
+  button[aria-label^="Close"],
+dialog.hl-editor header button[aria-label^="Back to"],
+dialog.hp-preview .hp-shell header button.hp-back {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 6px;
+  border-radius: 11px;
+  background: var(--dialog-wash);
+  border-color: transparent;
+  color: var(--dialog-note);
+}
+dialog.st-modal .st-actions {
+  border-color: var(--dialog-rule);
+  padding-top: 12px;
+}
+dialog.st-modal .st-stack > p,
+dialog.home-detail-dialog > section > p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+dialog.st-modal .st-stack > small:not([role], [class]) {
+  color: var(--dialog-note);
+  line-height: 1.5;
+}
+dialog.st-modal .st-stack > label:not([class]),
+dialog.home-detail-dialog .home-deadline-form label {
+  font-weight: 500;
+  gap: 7px;
+}
+dialog.st-modal :is(.st-actions, .st-tools) .st-btn {
+  border-radius: 10px;
+}
+dialog.st-modal .st-stack > .st-row {
+  border-color: var(--dialog-rule);
+}
+dialog.st-modal :is(input, textarea, select):focus-visible {
+  outline-offset: 1px;
+}
+/* Native details keep keyboard and screen-reader semantics. Give headings a
+   consistent trailing disclosure, retaining custom controls with their own icon. */
+dialog :is(summary, .st-fold summary) {
+  list-style: none;
+}
+dialog summary::-webkit-details-marker {
+  display: none;
+}
+dialog
+  details:where(:not(.cal-agenda details))
+  > summary:where(:not(:has(> svg.lucide-chevron-down, > svg.lucide-chevron-right))) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding-block: 8px;
+  cursor: pointer;
+  color: var(--dialog-title);
+  font-weight: 500;
+}
+dialog
+  details:where(:not(.cal-agenda details))
+  > summary:where(:not(:has(> svg.lucide-chevron-down, > svg.lucide-chevron-right)))::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -3px 6px 0 auto;
+  border: solid var(--dialog-note);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+dialog details[open] > summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+dialog.st-modal details > summary:not(.st-btn) {
+  color: var(--dialog-title);
+}
+dialog.st-modal .dp-current > summary svg {
+  color: var(--cyan);
+  flex: none;
+}
+dialog.st-modal .dp-current > summary small {
+  margin-left: auto;
+}
+dialog.st-modal .dp-current > summary:has(small)::after {
+  margin-left: 3px;
+}
+dialog .dr-meter {
+  display: block;
+  height: 5px;
+  background: var(--dialog-rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+dialog .dr-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cyan);
+}
+dialog .qa-range .dr-meter {
+  margin: 8px auto;
+  width: 80%;
+}
+dialog .qa-rows li {
+  padding-block: 12px;
+}
+dialog .dr-review .dp-head {
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+dialog .dr-review .dp-head strong {
+  font-size: 1.08em;
+}
+dialog .dr-review .dp-current {
+  padding-inline: 4px;
+}
+dialog .dr-review .dp-current + .dp-current {
+  margin-top: -10px;
+  border-top: 1px solid var(--dialog-rule);
+}
+dialog.st-modal .dr-review .dp-current > summary {
+  min-height: 44px;
+}
+dialog .dr-review .dp-body {
+  gap: 10px;
+}
+dialog .dr-review .dp-current summary small {
+  white-space: nowrap;
+}
+dialog.st-modal .dr-review .dp-current .dr-meter + small {
+  margin-left: 0;
+}
+
+dialog .dr-review :is(.dr-carry, .dr-event) .dp-label {
+  line-height: 1.35;
+}
+dialog .dr-review .dr-carry .dp-label small {
+  margin-top: 2px;
+  line-height: 1.35;
+}
+dialog .dr-review .dp-current .dr-meter {
+  flex: 0 1 74px;
+  margin-left: auto;
+}
+
+dialog .dr-review .dp-current .dp-item {
+  padding-inline: 8px;
+  border: 0;
+  color: var(--dialog-note);
+}
+dialog .dr-review .dp-current[open] > div {
+  background: #01111c40;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+dialog .dr-review .dp-current .dp-item > svg {
+  color: #57dfc1;
+}
+dialog .dr-review .dr-carry,
+dialog .dr-review .dr-agenda {
+  gap: 5px;
+}
+dialog .dr-review .dr-carry > .dp-between strong,
+dialog .dr-review .dr-agenda strong {
+  font-size: 1.07em;
+  letter-spacing: -0.018em;
+}
+dialog .dr-review .dr-carry > small {
+  text-wrap: pretty;
+  margin-bottom: 4px;
+}
+dialog .dr-review .dr-carry .dp-item {
+  border: 0;
+  padding: 8px 10px;
+  gap: 11px;
+  border-radius: 10px;
+  margin-block: 2px;
+}
+dialog .dr-review .dr-carry .dr-reserved {
+  color: var(--dialog-note);
+}
+dialog .dr-review .dr-carry .dr-reserved svg {
+  color: var(--dialog-note);
+  margin-inline: 1px;
+}
+dialog .dr-review .dr-check {
+  position: relative;
+}
+dialog .dr-review .dr-check input {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+}
+dialog .dr-review .dr-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #769aac;
+  border-radius: 6px;
+}
+dialog .dr-review .dr-box svg {
+  visibility: hidden;
+}
+dialog .dr-review .dr-check:has(:checked) {
+  background: var(--dialog-wash);
+}
+dialog .dr-review .dr-check:has(:checked) .dp-label {
+  color: var(--dialog-title);
+}
+dialog .dr-review .dr-check input:checked + .dr-box {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+dialog .dr-review .dr-check input:checked + .dr-box svg {
+  visibility: visible;
+  color: #042539;
+  stroke-width: 3;
+}
+dialog .dr-review .dr-check:has(:focus-visible) {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+dialog .dr-review .dr-agenda {
+  background: color-mix(in srgb, var(--dialog-note) 5%, transparent);
+  padding: 14px;
+  border-radius: 14px;
+}
+dialog .dr-review .dr-event {
+  border-bottom: 0;
+  padding: 5px 0;
+  gap: 12px;
+}
+dialog .dr-review .dr-event > small {
+  font-size: 0.86em;
+}
+dialog .dr-review .dr-event .dp-label {
+  padding-left: 12px;
+  border-left: 2px solid var(--cyan);
+}
+@media (hover: hover) {
+  dialog.st-modal .dr-check:hover,
+  dialog.st-modal .dp-current summary:hover {
+    background: var(--dialog-wash);
+  }
+  dialog.st-modal .dp-current summary:hover {
+    border-radius: 8px;
+  }
+  dialog button[aria-label^="Close"]:enabled:hover {
+    color: var(--dialog-title);
+  }
+}
+@media (max-width: 430px) {
+  dialog .dr-review .dp-current .dr-meter {
+    flex-basis: 40px;
+  }
+  dialog .dr-review .dr-agenda {
+    padding: 10px;
+  }
+  dialog .dr-review .dr-event {
+    gap: 6px;
+  }
+  dialog .dr-review .dr-event > small {
+    width: 6.5em;
+  }
+}
+@media (max-width: 355px) {
+  dialog .dr-review .dp-current .dr-meter {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  dialog .dr-review .dr-check input {
+    opacity: 1;
+  }
+  dialog .dr-review .dr-check .dr-box {
+    visibility: hidden;
+  }
+}
+
+/* Keep the save action reachable on long editors. Avoid sticky layers on
+   short viewports or during delete confirmation. */
+@media (min-height: 560px) {
+  dialog.st-modal:has(> form.st-stack footer.st-actions) {
+    scroll-padding-block-end: 6rem;
+  }
+  dialog.st-modal > form.st-stack > footer.st-actions:last-child:not(:has(.st-tools)),
+  dialog.st-modal
+    > form.st-stack
+    > fieldset.st-write-scope
+    > footer.st-actions:last-child:not(:has(.st-tools)) {
+    position: sticky;
+    bottom: -1px;
+    background: var(--tile, #051825);
+    box-shadow:
+      0 26px 0 var(--tile, #051825),
+      0 -7px 14px #02101b26;
+    z-index: 1;
+    padding: 12px 4px 2px;
+  }
+}
+
+/* Special editors keep their canvas sizes. Match the shared modal header
+   and controls without changing the dashboard rendered inside the canvas. */
+.aurora dialog:is(.hp-preview, .hp-confirm, .home-detail-dialog) {
+  font: 500 var(--type-body) / 1.48 var(--text-ui);
+  letter-spacing: -0.012em;
+}
+.aurora dialog:is(.hp-preview, .hl-editor, .ap-editor)
+  :is(.hp-shell > header, .hl-header, .wl-head, .hw-top, .ap-heading) {
+  border-bottom-color: var(--dialog-rule);
+  background: linear-gradient(110deg, var(--dialog-wash), transparent 70%);
+}
+.aurora dialog:is(.hp-preview, .hl-editor, .ap-editor)
+  :is(.hp-heading, .hl-header, .wl-head, .hw-top, .ap-heading) h2 {
+  font-family: var(--text-ui);
+  letter-spacing: -0.025em;
+  color: var(--dialog-title);
+}
+dialog.home-detail-dialog > section > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+dialog.home-detail-dialog > section > header h2 {
+  margin: 0;
+  text-transform: none;
+}
+dialog.home-detail-dialog .home-deadline-form {
+  border-top: 1px solid var(--dialog-rule);
+  padding-top: 16px;
+  margin-bottom: 0;
+}
+dialog.home-detail-dialog .home-deadline-list {
+  scrollbar-width: thin;
+  scrollbar-color: #325569 transparent;
+}
+dialog.home-detail-dialog .home-deadline-list small {
+  margin-top: 3px;
+  color: var(--dialog-note);
+}
+dialog.home-detail-dialog .home-deadline-form button:disabled {
+  color: var(--dialog-note);
+  background: var(--dialog-wash);
+  border-color: var(--dialog-rule);
+  cursor: not-allowed;
+}
+dialog.hp-confirm {
+  width: min(420px, 94vw);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+dialog.hp-confirm p {
+  margin: 0 0 10px;
+  color: var(--dialog-note);
+}
+dialog.hp-confirm ul {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+dialog.hp-confirm li {
+  background: var(--dialog-wash);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--dialog-title);
+}
+dialog.hp-confirm .hp-exit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr));
+  gap: 10px;
+  align-items: stretch;
+  border-top: 1px solid var(--dialog-rule);
+  padding-top: 14px;
+}
+dialog.hp-confirm button {
+  min-height: 42px;
+  border-radius: 10px;
+  font: inherit;
+}
+dialog.hp-confirm button:first-child {
+  color: var(--dialog-title);
+  border-color: var(--cyan, #40ddf5);
+  background: var(--dialog-wash);
+}
+dialog.hp-confirm button:last-child:hover {
+  background: #48222a;
+}
+
+/* The viewport chooses a size within each content class. Short decisions
+   stay compact; multi-step work gets space for controls and context. */
+@media (min-width: 860px) {
+  dialog {
+    --dialog-form: clamp(640px, 42vw, 820px);
+    --dialog-work: clamp(800px, 55vw, 1080px);
+    --dialog-spread: clamp(990px, 64vw, 1344px);
+  }
+  dialog.st-modal[data-wide="false"]:not(:has(> .az-wizard, > .az-records)),
+  dialog.home-detail-dialog,
+  dialog.cal-dialog,
+  dialog.tw-dialog,
+  dialog.tw-dialog:has(.ws) {
+    width: min(93vw, var(--dialog-form));
+  }
+  dialog.st-modal[data-wide="true"]:not(:has(> .az-live)),
+  dialog.pr-dialog {
+    width: min(94vw, var(--dialog-work));
+  }
+  dialog.st-modal[data-wide][data-compact="true"] {
+    width: min(90vw, 548px);
+  }
+  dialog.st-modal[data-wide]:has(> .dp-plan .dp-columns[data-split="true"], > .wr, > .pci, > .mw-editor, > .pf-forecast, > .us-report) {
+    width: min(94vw, var(--dialog-spread));
+  }
+}

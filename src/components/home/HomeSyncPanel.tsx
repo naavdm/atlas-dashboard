@@ -20,7 +20,7 @@ export function HomeSyncPanel({ sync, back }: { sync: HomeSync; back: () => void
     theirs = candidate("atlas");
   const busy = status === "syncing" || status === "checking";
   const details = {
-    synced: "Your layout is saved to this computer.",
+    synced: document.documentElement.dataset.atlasHost ? "Your layout is saved to Atlas Host." : "Your layout is saved to this computer.",
     pending: "Your edits will sync shortly.",
     checking: "Checking your private workspace for updates…",
     syncing: "Saving your settings to Atlas…",

@@ -1,3 +1,4 @@
+import { clientHeaders } from "@shared/release";
 import { upgradeLayout } from "@shared/atlas-home-preferences";
 import {
   isHomeRevision,
@@ -60,9 +61,13 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
   let timer: number | undefined;
   let request: AbortController | undefined;
   let running = false,
+    covered = false,
     editing = false,
     again = false;
   let generation = 0;
+  // Only remember a token together with the exact decoded public response.
+  // Never send one restored from browser storage or after replacing a workspace.
+  let checked: { stamp: string; value: HomeRevision } | undefined;
   function set(patch: Partial<State>, persist = false) {
     state = { ...state, ...patch };
     if (persist) {
@@ -101,6 +106,7 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
   }
   async function sync(choice?: Decision, explicit = false) {
     if (!running || !companyId || state.status === "paused") return;
+    if (covered && state.status === "synced" && !explicit) return;
     if (request) {
       again = true;
       return;
@@ -125,30 +131,47 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
     }
     if (explicit || choice) set({ status: "checking" });
     try {
-      const response = await fetch(path, options);
+      const prior = checked;
+      const response = await fetch(path, {
+        ...options,
+        headers: { "X-Atlas-Watch": prior?.stamp ?? "initial" },
+      });
       if (epoch !== generation) return;
       if (!response.ok) {
         fail(response.status);
         return;
       }
-      const remote: unknown = await response.json();
+      const reply: unknown = await response.json();
       if (epoch !== generation) return;
+      let remote = reply;
+      let stamp = "";
+      if (reply && typeof reply === "object" && "stamp" in reply && typeof reply.stamp === "string") {
+        stamp = reply.stamp;
+        if ("unchanged" in reply && reply.unchanged === true && prior && prior.stamp === stamp) {
+          if (!choice && !explicit && state.status === "synced" && state.base === prior.value) return;
+          remote = prior.value;
+        } else if ("snapshot" in reply) remote = reply.snapshot;
+      }
       if (!isHomeRevision(remote)) {
         set({ status: "unavailable" });
         return;
       }
+      checked = /^[a-f0-9]{64}$/.test(stamp) ? { stamp, value: remote } : undefined;
       const { base, prefs, conflict } = state;
       const local = sharedHome(prefs, base);
       if (!isSharedHome(local)) {
         set({ status: "invalid" });
         return;
       }
-      const online = remote.preferences ?? initial;
+      // Older starters store explicit medium sizes and map keys in creation order.
+      // Compare all three versions in the same format so focus never saves a no-op.
+      const online = sharedHome(remote.preferences ?? initial, remote);
+      const original = sharedHome(base.preferences ?? initial, base);
       const decision = choice && conflict && equal(conflict.remote, remote) ? choice : undefined;
       const reset = remote.revision < base.revision;
       const { combined, conflicts } = reset
         ? { combined: decision === "atlas" ? online : local, conflicts: 1 }
-        : reconcile(base.preferences ?? initial, local, online, decision);
+        : reconcile(original, local, online, decision);
       if (conflicts && !decision) {
         set({ status: "conflict", conflict: { remote, count: conflicts } });
         return;
@@ -168,7 +191,7 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
         const result = await fetch(path, {
           ...options,
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { ...clientHeaders, "Content-Type": "application/json" },
           body: JSON.stringify({ expectedRevision: remote.revision, preferences: combined }),
         });
         if (epoch !== generation) return;
@@ -232,16 +255,17 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
     request = undefined;
     const next = read(key, initial);
     set({ ...next, epoch: state.epoch + Number(!equal(next.prefs, state.prefs)), conflict: undefined });
-    schedule(500);
+    if (!covered) schedule(500);
   }
   function start() {
     if (!companyId) return;
     running = true;
     const check = () => {
-      if (!document.hidden) schedule(100);
+      if (!covered && !document.hidden) schedule(100);
     };
     const interval = window.setInterval(check, 45000);
     window.addEventListener("online", check);
+    window.addEventListener("atlas:host-change", check);
     window.addEventListener("focus", check);
     window.addEventListener("storage", storage);
     document.addEventListener("visibilitychange", check);
@@ -254,6 +278,7 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
       window.clearTimeout(timer);
       window.clearInterval(interval);
       window.removeEventListener("online", check);
+      window.removeEventListener("atlas:host-change", check);
       window.removeEventListener("focus", check);
       window.removeEventListener("storage", storage);
       document.removeEventListener("visibilitychange", check);
@@ -268,6 +293,13 @@ export function createHomeSync(companyId: string, initial = emptyHome) {
     },
     snapshot: () => state,
     start,
+    // Preserve pending local saves. Only suspend background reads. A reveal
+    // picks up remote edits with the normal revision and conflict checks.
+    cover: (value: boolean) => {
+      if (covered === value) return;
+      covered = value;
+      if (!covered && !document.hidden) schedule(100);
+    },
     save,
     pause,
     resume,

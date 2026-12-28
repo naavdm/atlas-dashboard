@@ -4,6 +4,15 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
+  unicode-range: U+0180-02FF,U+0370-1FFF,U+2070-2081,U+2083-20AB,U+20AD-2121,U+2123-218F,U+219A-2211,U+2213-2247,U+2249-2263,U+2266-2317,U+2319-25CA,U+25CC-260F,U+2613-2704,U+2706-2712,U+2715-FEFE,U+FF00-FFFC,U+FFFE-10FFFF;
+}
+@font-face {
+  font-family: "Atlas Display";
+  src: url("/fonts/rajdhani/Rajdhani-SemiBold-latin-v1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-017F,U+0300-036F,U+2000-206F,U+2082,U+20AC,U+2122,U+2190-2199,U+2212,U+2248,U+2264-2265,U+2318,U+25CB,U+2610-2612,U+2705,U+2713-2714,U+FEFF,U+FFFD;
 }
 * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #18536a transparent; }
 :root {
@@ -90,7 +99,6 @@ dialog::backdrop { background: #000a10b0; }
 .home-detail-dialog section { padding: clamp(16px,5vw,26px); }
 .home-detail-dialog h2 { color: #3ae5ff; margin-bottom: 8px; }
 .home-detail-dialog p { margin-block: 8px; }
-.home-detail-dialog .dismiss { float: right; width: 36px; font-size: 25px; }
 .home-deadline-list { max-height: 32dvh; overflow-y: auto; margin: 14px 0; }
 .home-deadline-list li, .home-deadline-form { display: flex; gap: 8px; margin-bottom: 6px; }
 .home-deadline-list button, .home-deadline-form button, .home-deadline-form input {
@@ -113,7 +121,9 @@ dialog::backdrop { background: #000a10b0; }
   .wu-panel textarea { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  /* Even a tiny nonzero duration opts every element into transitions on
+     all inherited changes such as color and line height during startup. */
+  *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; }
 }
 .workday { display: flex; flex-direction: column; gap: 12px; }
 .workday > div { margin-block: auto; }

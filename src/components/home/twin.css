@@ -1,0 +1,132 @@
+.atlas-home-shell .home-personal-cell[data-widget=twin] { --base:265px;--weight:2.6 }
+.tw { display:flex;flex-direction:column;gap:7px;container:twin / inline-size }
+.tw-top,.tw-bottom,.tw-between,.tw-line,.tw-current,.tw-pinned>div,.tw-actions,.tw-dialog h2 {
+  display:flex;align-items:center;gap:7px;
+}
+.tw-top h2,.tw-current>div,.tw-pinned span,.tw-line>div { margin-right:auto }
+.tw button,.tw-dialog button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:6px;min-height:30px;
+  color:#90c7dc;transition:background .16s,color .16s,transform .15s;
+}
+.tw-top button,.tw-dialog button { min-width:32px;border:1px solid #144659;background:#051b27 }
+.tw button:hover,.tw-dialog button:enabled:hover,.tw-dialog [aria-pressed=true] { color:#43e9ff;background:#083043 }
+@media (prefers-reduced-motion:no-preference) {
+  .tw button:enabled:active,.tw-dialog button:enabled:active { transform:scale(.96);transition:transform .15s ease-out }
+}
+.tw-grid { display:grid;grid-template-columns:minmax(0,1fr) clamp(176px,37%,260px);flex:1;gap:8px }
+.tw-grid:not([data-view=both]) { grid-template-columns:1fr }
+.tw-stage { position:relative;min-height:240px;overflow:hidden;isolation:isolate;container-type:size;
+  background:radial-gradient(ellipse,#013a5360,transparent 71%) }
+/* Use the final height of the positioned stage. A cqh value can resolve to
+   zero in Chromium when this row only has a minimum height on mobile. */
+.tw-orbits { position:absolute;inset:0;margin:auto;aspect-ratio:1;height:min(82%,93cqw) }
+/* The outlines never move. Paint both once, then composite only the small
+   parts of each orbit that actually contain a moving highlight. */
+.tw-orbits::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(closest-side,
+    transparent calc(80% - 1.8px),#009ec434 calc(80% - .8px),#009ec434 79.92%,transparent 80%,
+    transparent calc(100% - 1.8px),#009ec434 calc(100% - .8px),#009ec434 99.9%,transparent 100%)
+}
+.tw-orbits i { position:absolute;inset:0;border-radius:50%;
+  animation:tw-turn 26s linear infinite }
+.tw-orbits i+i { inset:10%;animation-duration:18s;animation-direction:reverse }
+.tw-orbits i::before,.tw-orbits i::after {
+  content:"";position:absolute;
+  background:conic-gradient(transparent 0deg 157deg, #40cde868 172deg, #8aedffd6 180deg,
+    transparent 180deg 281deg, #29bdd865 334deg, #66edffca 360deg) no-repeat;
+  mask:radial-gradient(closest-side, transparent calc(100% - 1.8px),#000 calc(100% - .8px),#000 99.9%,transparent 100%) no-repeat
+}
+/* Scale the paint and mask back to the full circle in both regions. Mirror
+   the counter-rotating trails around the circle's midpoint, not each box. */
+.tw-orbits i::before {
+  inset:0 50% 50% 0;transform-origin:100% 100%;
+  background-size:200% 200%;mask-size:200% 200%
+}
+.tw-orbits i::after {
+  inset:87.5% 25% 0 50%;transform-origin:0 -300%;
+  background-size:400% 800%;mask-size:400% 800%;
+  background-position:66.66667% 100%;mask-position:66.66667% 100%
+}
+.tw-orbits i+i::before,.tw-orbits i+i::after { transform:scaleY(-1) }
+.tw-stage[data-motion=true] .tw-orbits i::before,
+.tw-stage[data-motion=true] .tw-orbits i::after { will-change:transform }
+.tw-stars i { position:absolute;width:2px;height:2px;background:#4adfff;border-radius:50%;opacity:.48;animation:tw-rise linear infinite }
+.tw-stage[data-motion=false] i { animation-play-state:paused }
+@keyframes tw-turn { to { transform:rotate(1turn) } }
+@keyframes tw-rise { 0% { opacity:0;transform:translate(0,55px) } 42% {opacity:.72} 100% {opacity:0;transform:translate(var(--drift),-80px)} }
+.home-twin-figure,.home-twin-layers,.home-twin-video,.home-twin-layers svg,.home-twin-video video {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+}
+/* Each 720×900 clip keeps all nonzero alpha within the central 60%.
+   Keep the same video size and center. Clip the transparent margins in
+   the wrapper to shrink the area that changes on each decoded frame. */
+@supports (width:1cqw) {
+  .home-twin-video { width:auto;aspect-ratio:48/100;max-width:60%;margin-inline:auto;overflow:hidden }
+  .home-twin-video video { left:calc(50% - 50cqw);width:100cqw }
+}
+.tw-status { display:flex;flex-direction:column;min-width:0;background:#02131eaa;border:1px solid #104459;
+  border-radius:9px;padding:8px clamp(9px,2.4cqw,16px) 5px;font-size:clamp(13px,var(--type-meta),16px) }
+.tw-status h3 { font-size:1.04em;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #103646;color:#25dbf3;padding:2px 0 7px }
+.tw-rows { flex:1;display:grid;grid-auto-rows:1fr }
+.tw-rows button { justify-content:flex-start;text-align:left;min-width:0;padding:5px 0;border-radius:0 }
+.tw-rows button+button { border-top:1px solid #103646 }
+.tw-measure { display:flex;align-items:center;gap:9px;width:100%;line-height:1.22;color:#8fb4c7 }
+.tw-measure>span { flex:1;min-width:0;overflow-wrap:anywhere }
+.tw-measure svg { color:#19dcff;background:#052836;border-radius:7px;padding:5px;box-sizing:content-box }
+.tw-measure strong { display:block;color:#bcdeeb;font-size:clamp(17px,3.8cqw,24px);font-variant-numeric:tabular-nums }
+.tw-measure strong small { font-size:.72em;color:#91a9b8;white-space:nowrap }
+.tw-measure i { display:block;height:3px;border-radius:3px;background:#113748;margin:4px 0 0 }
+.tw-measure i i { background:#23dffb }
+.tw-bottom,.tw-between { justify-content:space-between }
+.tw-bottom button { color:#7ca5bb;font-size:.96em;text-align:left }
+.tw-bottom button+button { min-width:30px }
+.tw-empty { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:12px 0 }
+.tw-empty>svg { color:#00defe }
+.tw-empty strong { font-size:1.17em;color:#bedce9 }
+.tw .tw-primary,.tw-dialog .tw-primary { border:1px solid #13cde8;background:linear-gradient(115deg,#075069,#052434);color:#c3f5ff;padding:6px 12px }
+.tw-dialog { position:fixed;width:min(480px,95vw);max-height:90dvh;padding:clamp(14px,4vw,24px);
+  background:linear-gradient(150deg,#082330,#04141f 45%);color:#a7c7d9;border:1px solid #185970;border-radius:14px;
+  box-shadow:0 24px 80px #000b;font-size:16px;overscroll-behavior:contain }
+.tw-dialog::backdrop { background:#010911b0 }
+.tw-dialog h2 { font-size:21px;color:#c4e6f4 }
+.tw-dialog h2 svg,.tw-dialog b { color:#3be7ff }
+.tw-dialog button { min-height:36px;padding:5px 9px }
+.tw-dialog fieldset { min-width:0 }
+.tw-tabs { display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;margin:17px 0;padding:3px;border:1px solid #184859;border-radius:8px }
+.tw-tabs button { font-size:15px;padding-inline:0;background:none;border-color:transparent }
+.tw-tabs button[aria-pressed=true] { border-color:#00bcd8 }
+.tw-label { display:grid;gap:6px;color:#b6d6e5 }
+.tw-label select { width:100%;min-width:0;padding:9px;border-radius:7px;background:#061e2b;color:#b8ddea;border:1px solid #205167 }
+.tw-dialog p,.tw-help { font-size:15px;color:#92b5c8;margin:10px 0 0 }
+.tw-help { display:flex;gap:9px;border-top:1px solid #184052;padding-top:14px;margin-top:18px }
+.tw-help svg { flex:none;color:#46d4ec }
+.tw-actions { flex-wrap:wrap;margin:15px 0 }
+.tw-current { padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #184052;flex-wrap:wrap }
+.tw-current p { margin:0 }
+.tw-pinned { margin:7px 0 15px }
+.tw-pinned>div,.tw-line { border-bottom:1px solid #173b4a;padding:5px 0 }
+.tw-line small { display:block;color:#77a0b7 }
+.tw-line b { white-space:nowrap;color:#c4e6f4 }
+.tw-options { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px }
+.tw .tw-error,.tw-dialog .tw-error { color:#ffbb83;font-size:14px }
+@container twin (max-width:395px) {
+  .tw-grid { grid-template-columns:1fr }
+  .tw-stage { min-height:220px }
+  .tw-rows { grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px }
+  .tw-rows button:nth-child(2) { border-top:none }
+  .tw-measure { gap:5px }
+  .tw-measure svg { width:17px;height:17px;padding:3px }
+  .tw-top { gap:4px }
+  .tw-top h2 { font-size:13px }
+  .tw-empty { gap:5px;padding:8px 0 }
+  .tw-empty>svg { display:none }
+}
+@container twin (max-width:275px) {
+  .tw-rows,.tw-options { grid-template-columns:1fr }
+  .tw-top { flex-wrap:wrap }
+}
+@media (pointer:coarse) {
+  .tw button,.tw-dialog button { min-height:40px;min-width:38px }
+}
+

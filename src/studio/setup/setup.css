@@ -1,0 +1,807 @@
+.studio.st-modal:has(> .az-wizard) {
+  padding: clamp(18px, 2.4vw, 32px);
+  max-height: min(94dvh, 1020px);
+  scrollbar-width: thin;
+  scrollbar-color: #255061 transparent;
+}
+.studio.st-modal:has(> .az-wizard) > header {
+  margin-bottom: 5px;
+}
+.studio.st-modal:has(> .az-wizard) > header h2 {
+  color: var(--cyan);
+  font:
+    600 14px/1.3 "Atlas Display",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+}
+.az-wizard,
+.az-stack,
+.az-groups,
+.az-stage,
+.az-inset,
+.az-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+.az-wizard {
+  gap: 20px;
+  align-items: start;
+}
+.az-progress,
+.az-footer,
+.az-between,
+.az-source,
+.az-exit,
+.az-trust,
+.az-upload {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.az-progress {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 18px;
+}
+.az-progress progress {
+  background: #163749;
+  appearance: none;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 4px;
+  border: none;
+  border-radius: 4px;
+  color: var(--cyan);
+  overflow: hidden;
+}
+.az-progress progress::-webkit-progress-bar {
+  background: #163749;
+}
+.az-progress progress::-webkit-progress-value {
+  background: linear-gradient(100deg, #49e9c2, var(--cyan));
+  border-radius: 4px;
+}
+.az-progress progress::-moz-progress-bar {
+  background: var(--cyan);
+  border-radius: 4px;
+}
+.az-wizard h3 {
+  font-size: 1.04em;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--bright);
+  letter-spacing: -0.012em;
+}
+.az-stage > h3:first-of-type {
+  font-size: clamp(20px, 3vw, 26px);
+  outline: none;
+  line-height: 1.25;
+  color: var(--bright);
+  letter-spacing: -0.036em;
+}
+.az-wizard p {
+  font-size: 0.97em;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.az-stage > h3 + p {
+  margin-top: -7px;
+  max-width: 62ch;
+  margin-bottom: 6px;
+}
+.az-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.az-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+.az-option,
+.az-plan {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  background: #1333469c;
+  border: 0;
+  border-radius: 13px;
+  padding: 17px 15px;
+  cursor: pointer;
+  color: var(--bright);
+}
+.az-option > svg,
+.az-plan > svg {
+  color: #71c5df;
+}
+.az-option strong,
+.az-plan strong {
+  font-weight: 600;
+  line-height: 1.45;
+  display: block;
+}
+.az-wizard .az-option small,
+.az-wizard .az-plan small,
+.az-wizard .az-source small,
+.az-wizard .az-item small {
+  display: block;
+  color: #9ebdce;
+  font-size: max(12px, 0.85em);
+  margin-top: 3px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.az-trio .az-option {
+  grid-template-columns: minmax(0, 1fr) 20px;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 11px;
+  padding: 16px;
+}
+.az-trio .az-option > span:first-of-type {
+  grid-row: 2;
+  grid-column: 1/-1;
+}
+.az-tick {
+  justify-self: end;
+  width: 18px;
+  height: 18px;
+  background: #102d40;
+  border: 1px solid #477186;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.az-option[aria-pressed="true"],
+.az-plan {
+  background: linear-gradient(123deg, #0d4658, #11364b);
+}
+.az-option[aria-pressed="true"] .az-tick {
+  background: #58ebfb;
+  border-color: transparent;
+  color: #042331;
+}
+.az-option[aria-pressed="true"] > svg,
+.az-plan > svg {
+  color: #51edfe;
+}
+.az-wizard .az-option[aria-pressed="true"] small,
+.az-wizard .az-plan small {
+  color: #b5d7e4;
+}
+.az-wizard :is(.az-footer, .az-exit, .az-source, .az-between) {
+  flex-wrap: wrap;
+}
+.az-footer {
+  gap: 12px;
+}
+.az-footer > .st-btn.primary {
+  margin-left: auto;
+}
+.az-wizard .az-footer button {
+  min-height: 40px;
+}
+.az-wizard .az-exit {
+  justify-content: center;
+  gap: 16px;
+  row-gap: 0;
+  margin: -12px 0 -7px;
+}
+.az-wizard .az-exit .az-later {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+.az-later span {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.az-wizard .az-exit button {
+  color: var(--muted);
+  font-size: max(12px, 0.87em);
+  min-height: 32px;
+}
+.az-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.az-wizard .az-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 37px;
+  padding: 8px 13px;
+  background: #16384ca6;
+  border: 0;
+  color: #b9d5e5;
+  border-radius: 10px;
+  font-size: max(13px, 0.94em);
+  cursor: pointer;
+}
+.az-wizard .az-chip[aria-pressed="true"] {
+  color: #87f4ff;
+  background: #0e4356;
+}
+.az-wizard :is(.az-chip, .az-option, .az-plan):enabled:hover {
+  box-shadow: inset 0 0 0 1px #71eaff59;
+  background-color: #17445c;
+}
+.az-wizard :is(.az-chip, .az-option, .az-plan):enabled:active {
+  transform: translateY(1px);
+}
+.az-wizard button:disabled {
+  cursor: default;
+}
+.az-wizard .az-chip:disabled {
+  opacity: 0.68;
+}
+.az-groups {
+  gap: 20px;
+}
+.az-groups section {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.az-wizard .az-source {
+  background: #05172788;
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.az-source strong,
+.az-item span {
+  color: var(--bright);
+  word-break: break-word;
+}
+.az-wizard .az-source .st-good {
+  color: #65dfb9;
+}
+.az-inset {
+  padding: 16px;
+  background: #04152188;
+  border-radius: 12px;
+}
+.az-wizard .az-policy,
+.az-wizard .az-item,
+.az-wizard .az-upload {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 0.95em;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.az-wizard .az-item {
+  align-items: flex-start;
+  text-overflow: ellipsis;
+}
+.az-wizard .az-item input {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.az-wizard .az-policy {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.az-wizard .az-policy select {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.az-wizard .az-upload {
+  position: relative;
+  overflow: hidden;
+  color: var(--cyan);
+  align-self: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 4px;
+}
+.az-wizard .az-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.az-upload:focus-within,
+.az-wizard button:focus-visible {
+  outline: 2px solid #70eeff;
+  outline-offset: 3px;
+}
+.az-trust {
+  color: var(--muted);
+  align-items: flex-start;
+  line-height: 1.52;
+}
+.az-trust svg {
+  flex-shrink: 0;
+  color: #78dccc;
+}
+.az-wizard textarea {
+  font:
+    400 13px/1.55 ui-monospace,
+    monospace;
+  max-height: 240px;
+  min-width: 0;
+  resize: vertical;
+  width: 100%;
+}
+.az-map {
+  display: flex;
+  gap: 7px;
+  align-items: stretch;
+  border-radius: 14px;
+  padding: 12px;
+  background: #05151fd4;
+}
+.az-map > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 7px;
+}
+.az-map > div[aria-label^="center"] {
+  flex: 1.35;
+}
+.az-map span {
+  min-height: 40px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  padding: 8px 5px;
+  color: #bfe4f4;
+  font-size: max(12px, 0.89em);
+  font-weight: 500;
+  background: #143449;
+  border-radius: 7px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.az-map span svg {
+  color: #72d7eb;
+  flex: none;
+}
+.az-map span[data-size="large"] {
+  min-height: 77px;
+  flex-grow: 1.65;
+}
+.az-map span[data-size="small"] {
+  min-height: 32px;
+  flex-grow: 0.6;
+}
+.az-map > div[aria-label^="center"] span {
+  background: #103c4c;
+}
+.az-wizard .az-success {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  place-items: center;
+  color: #8efce6;
+  background: #125449;
+}
+.studio.st-modal:has(> .az-live) {
+  width: min(97vw, 2100px);
+  max-height: 96dvh;
+}
+.az-grid.atlas-home-shell {
+  /* This portalled preview needs Home's container, including the phone
+     breakpoint. It sits outside #main-content. */
+  container: dashboard / inline-size;
+  display: block;
+  max-height: 65dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #225b73 transparent;
+  border-radius: 12px;
+  min-width: 0;
+  padding: 4px;
+  overscroll-behavior: contain;
+}
+.az-grid.atlas-home-shell > .atlas-home {
+  padding: 0;
+  min-height: 0;
+}
+.az-live > .st-btn {
+  justify-self: end;
+}
+/* Only the choices scroll. On a short landscape viewport or with an
+   on-screen keyboard, leave the entire dialog in normal document order. */
+@media (min-height: 536px) {
+  .studio.st-modal[open]:has(> .az-wizard) {
+    display: flex;
+    flex-direction: column;
+  }
+  .studio.st-modal:has(> .az-wizard) > header {
+    flex: none;
+  }
+  .az-wizard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .az-wizard > :not(.az-stage) {
+    flex: none;
+  }
+  .az-stage {
+    flex: 0 1 auto;
+    max-height: 710px;
+    min-height: min(168px, 30dvh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #315266 transparent;
+    margin: 0 -7px;
+    padding: 4px 7px;
+    scroll-padding-block: 8px;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 600px) {
+  .studio.st-modal:has(> .az-wizard) {
+    padding: 13px 15px 15px;
+  }
+  .az-wizard {
+    gap: 12px;
+  }
+  .az-wizard .az-stage {
+    gap: 12px;
+  }
+  .az-wizard .az-exit {
+    gap: 0 12px;
+    margin-block: -7px;
+  }
+  .az-options,
+  .az-trio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .az-wizard .az-option,
+  .az-wizard .az-plan {
+    padding: 12px;
+    grid-template-rows: auto;
+    grid-template-columns: 21px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+  }
+  .az-trio .az-option > span:first-of-type {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .az-wizard .az-chip,
+  .az-wizard .st-link,
+  .az-wizard .st-btn,
+  .az-wizard .az-exit button {
+    min-height: 42px;
+  }
+  .az-footer {
+    gap: 8px;
+  }
+  .az-wizard .az-footer button {
+    padding-inline: 9px;
+  }
+  .az-footer .st-tools {
+    margin-left: auto;
+  }
+  .az-wizard .az-upload {
+    min-height: 38px;
+  }
+  .az-map {
+    gap: 4px;
+    padding: 6px;
+  }
+  .az-map span {
+    font-size: 12px;
+  }
+  .az-map span svg {
+    display: none;
+  }
+  .az-map > div {
+    gap: 4px;
+  }
+  .az-wizard .az-policy select {
+    width: 100%;
+  }
+  .az-wizard textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .az-progress progress::-webkit-progress-value {
+    transition: width 240ms ease-out;
+  }
+  .az-wizard .az-stage {
+    animation: az-enter 0.25s cubic-bezier(0.15, 0.83, 0.3, 1);
+  }
+  .az-wizard :is(.az-option, .az-chip, .az-plan) {
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+}
+@keyframes az-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html:has([data-motion="still"]) .az-wizard * {
+  animation: none !important;
+  transition: none !important;
+}
+.studio .az-wizard label:is(.az-upload, .az-policy, .az-item) {
+  flex-direction: row;
+}
+@media (min-width: 1000px) {
+  .az-grid.atlas-home-shell > .atlas-home {
+    min-height: calc(65dvh - var(--panel-gap) * 2);
+  }
+}
+.az-match-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 28px);
+}
+@media (max-width: 760px) {
+  .az-match-review {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Local setup drafts use the same material and spacing as the review. */
+.studio.st-modal:has(.az-records) {
+  max-width: min(94vw, var(--dialog-work, 640px));
+}
+.az-record-group,
+.az-record-task,
+.az-record-line {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.az-record-group {
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(112deg, #12344980, #071a2885);
+  box-shadow: inset 0 1px #98e3ff0b;
+}
+.az-record-line {
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+  align-items: center;
+  gap: 10px;
+}
+.studio .az-record-line .st-icon {
+  width: 32px;
+  height: 34px;
+  background: transparent;
+}
+.studio .az-record-line .st-icon[aria-expanded="true"] {
+  background: #11465d;
+  color: var(--cyan);
+}
+.az-record-group > .st-link {
+  justify-self: start;
+}
+.az-records .st-tools {
+  justify-content: flex-start;
+}
+.az-records h3 {
+  font-weight: 600;
+  color: var(--bright);
+  font-size: 1.04em;
+}
+.az-pending {
+  border-radius: 14px;
+  background: #102e4085;
+  padding: clamp(14px, 1vw, 22px);
+}
+.az-pending h2,
+.az-pending-items,
+.az-pending-items > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.az-pending h2 > svg {
+  color: var(--cyan);
+}
+.az-pending-items {
+  flex-wrap: wrap;
+}
+.az-pending-items > div {
+  border-radius: 11px;
+  background: #07162099;
+  padding: 4px 6px 4px 12px;
+  min-width: 0;
+}
+.az-pending-items .st-link {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+.az-pending-items .st-icon {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 560px) {
+  .az-record-group {
+    padding: 12px;
+  }
+  .az-record-line {
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+  }
+  .az-record-line > input {
+    grid-column: 1/-1;
+  }
+  .studio .az-record-line .st-icon,
+  .az-pending-items .st-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .az-records .st-btn,
+  .az-records .st-link {
+    min-height: 42px;
+  }
+  .az-record-task + .az-record-task {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.az-client {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.az-client textarea {
+  resize: vertical;
+  font:
+    500 0.9em/1.5 ui-monospace,
+    monospace;
+  tab-size: 2;
+  min-height: 104px;
+}
+.az-client .st-link {
+  min-height: 32px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .az-wizard .az-stage:has(.az-options),
+  .az-wizard .az-stack:has(> .az-options) {
+    gap: 10px;
+  }
+  .az-stage:has(.az-options) > h3 + p {
+    margin-bottom: 2px;
+  }
+  .az-options,
+  .az-trio {
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .az-wizard .az-option {
+    min-height: 46px;
+    padding-block: clamp(5px, calc(5dvh - 30px), 12px);
+  }
+  .az-option strong,
+  .az-wizard .az-option small {
+    line-height: 1.28;
+  }
+  .az-wizard .az-option small {
+    margin-top: 1px;
+  }
+}
+@media (max-width: 600px) and (max-height: 679px) {
+  .az-wizard .az-option {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+  .az-options,
+  .az-trio {
+    gap: 4px;
+  }
+}
+.az-task-list {
+  margin: 0;
+  padding-inline-start: 1.65em;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 6px;
+}
+
+.az-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap-reverse;
+  gap: 8px 16px;
+}
+.az-preview-bar p {
+  margin: 0;
+  flex: 1 1 280px;
+  font-size: 14px;
+}
+.az-preview-source {
+  display: flex;
+  background: #041622;
+  border-radius: 11px;
+  padding: 3px;
+  gap: 3px;
+}
+.az-preview-source button {
+  flex: 1 0 auto;
+  padding: 0 14px;
+  min-height: 36px;
+  border-radius: 8px;
+  color: #a4c4d6;
+  font-size: 14px;
+  font-weight: 600;
+}
+.az-preview-source button:hover {
+  background: #103042;
+}
+.az-preview-source button[aria-pressed="true"] {
+  background: #103e51;
+  color: #82eaff;
+}
+.az-preview-source button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  .az-preview-source {
+    width: 100%;
+  }
+  .az-preview-source button {
+    min-height: 44px;
+    padding: 0 6px;
+  }
+}
+
+.az-wizard .az-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.az-reader .az-reading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.az-reading > div:first-child {
+  flex: 1 1 135px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.az-reader .az-reading + .az-reading {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.az-reading .st-tools {
+  flex-wrap: wrap;
+}

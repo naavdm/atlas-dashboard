@@ -1,0 +1,40 @@
+@media (width <= 560px) {
+  .studio .st-connected-time-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.st-rescue-days {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.st-rescue-days :is(th, td) {
+  text-align: right;
+  padding: 8px 0 8px 12px;
+}
+.st-rescue-days th:first-child {
+  text-align: left;
+  padding-left: 0;
+  width: 9em;
+}
+.st-rescue-days th:last-child {
+  width: 5em;
+}
+.st-rescue-days tbody th {
+  font-weight: inherit;
+}
+.st-rescue-days tbody tr {
+  border-top: 1px solid var(--line);
+}
+.st-rescue-hours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5em;
+  align-items: center;
+  gap: 8px;
+}
+@media (width <= 560px) {
+  .st-rescue-hours { display: block; }
+  .st-rescue-hours > span[aria-hidden] { display: none; }
+  .st-rescue-days th:is(:first-child, :last-child) { width: auto; }
+}

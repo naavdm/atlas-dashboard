@@ -28,7 +28,7 @@ VIAddVersionKey "LegalCopyright" "Atlas Dashboard contributors"
 !define MUI_BGCOLOR "03121E"
 !define MUI_TEXTCOLOR "C5E7F5"
 !define MUI_WELCOMEPAGE_TITLE "Welcome to Atlas"
-!define MUI_WELCOMEPAGE_TEXT "Your projects, tasks and focus time in one dashboard.$\r$\n$\r$\nAtlas will install for your Windows account and add a shortcut to your Start menu.$\r$\n$\r$\nOpen Atlas to pick your layout. Your work stays on this computer."
+!define MUI_WELCOMEPAGE_TEXT "Your projects, tasks and focus time in one dashboard.$\r$\n$\r$\nAtlas will install for your Windows account and add a shortcut to your Start menu.$\r$\n$\r$\nChoose a local workspace, host your own or connect to Atlas Host when you open the app."
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW StyleWelcome
 !insertmacro MUI_PAGE_WELCOME
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW StyleProgress
@@ -42,7 +42,11 @@ VIAddVersionKey "LegalCopyright" "Atlas Dashboard contributors"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "Add a desktop shortcut"
 !define MUI_FINISHPAGE_SHOWREADME_FUNCTION Shortcut
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW StyleFinish
+; Windows visual styles override the label colors on these two checkboxes.
+; Scope the MUI workaround to Finish so the native checkboxes keep keyboard focus.
+!define MUI_FORCECLASSICCONTROLS
 !insertmacro MUI_PAGE_FINISH
+!undef MUI_FORCECLASSICCONTROLS
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
@@ -84,6 +88,11 @@ Function StyleFinish
   SetCtlColors $mui.FinishPage.Title "77EAFF" "03121E"
   CreateFont $0 "Segoe UI" 14 600
   SendMessage $mui.FinishPage.Title ${WM_SETFONT} $0 0
+  CreateFont $1 "Segoe UI" 10 400
+  SendMessage $mui.FinishPage.Text ${WM_SETFONT} $1 0
+  CreateFont $2 "Segoe UI" 9 400
+  SendMessage $mui.FinishPage.Run ${WM_SETFONT} $2 0
+  SendMessage $mui.FinishPage.ShowReadme ${WM_SETFONT} $2 0
 FunctionEnd
 
 Function Shortcut
@@ -164,11 +173,21 @@ Section "Uninstall"
   SetShellVarContext current
   SetRegView 64
   StrCpy $INSTDIR "${BASE}"
+  ; A just-closed Windows process can hold the executable for a moment.
+  ; Wait at most three seconds before failing, without touching any other file.
+  StrCpy $1 12
+  tryRemoveExecutable:
   ClearErrors
   Delete "$INSTDIR\app\Atlas Dashboard.exe"
-  IfErrors 0 +3
-    MessageBox MB_ICONSTOP "Close Atlas before uninstalling." /SD IDOK
-    Abort
+  IfErrors 0 removedExecutable
+  StrCmp $1 0 stillOpen
+  Sleep 250
+  IntOp $1 $1 - 1
+  Goto tryRemoveExecutable
+  stillOpen:
+  MessageBox MB_ICONSTOP "Close Atlas before uninstalling." /SD IDOK
+  Abort
+  removedExecutable:
   !include "manifest.nsh"
   RMDir "$INSTDIR\app"
   ReadRegDWORD $0 HKCU "${KEY}" "Shortcut"

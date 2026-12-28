@@ -1,0 +1,116 @@
+.atlas-usage {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.atlas-usage section,
+.atlas-usage-body {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.atlas-usage section {
+  padding: 4px 0 10px;
+}
+.atlas-usage section p {
+  margin: 0;
+}
+.atlas-usage-today {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.atlas-usage-today > div {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 12px;
+  padding: 14px;
+}
+.atlas-usage-today strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+.atlas-usage-today progress {
+  width: 100%;
+  appearance: none;
+  accent-color: #47c4cc;
+  height: 6px;
+}
+.atlas-usage-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 21rem;
+  overflow: auto;
+}
+.atlas-usage li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 7px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.atlas-usage section {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-usage section small,
+.atlas-usage section span {
+  line-height: 1.45;
+}
+@media (max-width: 530px) {
+  .atlas-usage summary small {
+    display: none;
+  }
+}
+
+.st-fold.atlas-usage summary {
+  justify-content: flex-start;
+  gap: 8px;
+  font-weight: 600;
+}
+.st-fold.atlas-usage summary small {
+  font-weight: 400;
+}
+.atlas-usage summary svg:last-child {
+  margin-left: auto;
+}
+.st-fold.atlas-usage[open] summary svg:first-child {
+  rotate: none;
+}
+.atlas-usage section .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.atlas-usage-today > div {
+  min-width: 0;
+  background: color-mix(in srgb, #42d8dc 3%, transparent);
+}
+.atlas-usage-today progress {
+  align-self: end;
+  margin-top: auto;
+}
+.atlas-usage-today progress::-webkit-progress-bar {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  border-radius: 8px;
+}
+.atlas-usage-today progress::-webkit-progress-value {
+  background: #47c4cc;
+  border-radius: 8px;
+}
+@media (max-width: 930px) {
+  .atlas-usage-today {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 530px) {
+  .atlas-usage-today > div {
+    padding: 10px;
+  }
+  .atlas-usage li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

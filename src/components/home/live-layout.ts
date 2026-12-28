@@ -1,4 +1,5 @@
 import {
+  columns,
   locationOf,
   visible,
   moveWidget,
@@ -42,10 +43,14 @@ export function hideSelected(draft: Draft): Draft {
       widgetIds.find((w) => !next.hidden.includes(w))!,
   );
 }
-export function addOrSelect(draft: Draft, id: Widget, col: Column): Draft {
+// A quick add restores the saved position. Explicit placement is relative
+// to visible neighbors, so hidden widgets keep their relative order.
+export function addOrSelect(draft: Draft, id: Widget, col: Column, index?: number): Draft {
   if (!draft.layout.hidden.includes(id)) return { ...draft, id };
   const next = toggleWidget(draft.layout, id);
-  return change(draft, locationOf(next, id) === col ? next : moveWidget(next, id, col), id);
+  if (index === undefined && locationOf(next, id) === col) return change(draft, next, id);
+  const target = index === undefined ? undefined : visible(draft.layout, col)[index];
+  return change(draft, moveWidget(next, id, col, target), id);
 }
 export function place(draft: Draft, id: Widget, target: Widget, after: boolean) {
   const { layout } = draft,
@@ -56,4 +61,20 @@ export function place(draft: Draft, id: Widget, target: Widget, after: boolean) 
   if (id === target || (from >= 0 && from === list.indexOf(target) + (after ? 1 : -1)))
     return { ...draft, id };
   return change(draft, moveWidget(layout, id, col, target, after), id);
+}
+
+// Preserve the visible slot when moving across columns, including an empty lane.
+export function nudge(draft: Draft, id: Widget, direction: string): Draft {
+  const { layout } = draft;
+  const from = locationOf(layout, id);
+  const lane = visible(layout, from);
+  const index = lane.indexOf(id);
+  if (direction === "ArrowUp" || direction === "ArrowDown") {
+    const down = direction === "ArrowDown";
+    const target = lane[index + (down ? 1 : -1)];
+    return target ? place(draft, id, target, down) : { ...draft, id };
+  }
+  const to = columns[columns.indexOf(from) + (direction === "ArrowRight" ? 1 : -1)];
+  if (!to) return { ...draft, id };
+  return change(draft, moveWidget(layout, id, to, visible(layout, to)[index]), id);
 }

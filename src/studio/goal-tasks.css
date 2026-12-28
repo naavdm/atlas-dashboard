@@ -1,0 +1,40 @@
+.goal-picker > div:first-child {
+  display: grid;
+  gap: 5px;
+}
+.goal-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(41dvh, 26rem);
+  scrollbar-width: thin;
+}
+.goal-options label.st-check {
+  gap: 12px;
+  padding: 10px 6px;
+  border-radius: 6px;
+}
+.goal-options .st-check:is(:focus-within, [data-pending="true"]) {
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+}
+.goal-options label.st-check:has(input:disabled) {
+  cursor: default;
+}
+.goal-task-text {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.goal-child {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.goal-tasks .st-row > .st-good {
+  flex: none;
+}
+@media (hover: hover) {
+  .goal-options label.st-check:has(input:enabled):hover {
+    background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  }
+}

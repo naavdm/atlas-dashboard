@@ -22,3 +22,13 @@ html[data-atlas-launch="leaving"] .atlas-launch-content { transform: translateY(
 @media (prefers-reduced-motion: reduce) { .atlas-launch, .atlas-launch-content { transition: none; } .atlas-launch-content::before, .atlas-launch-line::after, html[data-atlas-launch="leaving"] #root { animation: none; } }
 
 .atlas-launch[hidden] { display: none; }
+
+/* The fixed, light SVG needs its own dark backing when the OS replaces page colors. */
+@media (forced-colors: active) {
+  .atlas-launch-logo, img[src$="/atlas/brand/atlas-wordmark.svg"] {
+    forced-color-adjust: none;
+    background: #04131e;
+    box-shadow: 0 0 0 3px #04131e;
+    border-radius: 2px;
+  }
+}

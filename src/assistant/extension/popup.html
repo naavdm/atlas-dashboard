@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Atlas · Browser</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 344px;
+        background: #0b1c28;
+        color: #ebf5f8;
+        padding: 22px;
+        font: 14px/1.5 system-ui;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      p {
+        color: #bfd1da;
+      }
+      button,
+      label {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+      }
+      button {
+        background: #75e8ec;
+        border-radius: 12px;
+        color: #0b1c28;
+        font-weight: 650;
+        border: 1px solid #335866;
+        padding: 12px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      #forget,
+      #disconnect {
+        background: #132836;
+        color: #ebf5f8;
+      }
+      #detail {
+        overflow-wrap: anywhere;
+        color: #75e8ec;
+      }
+      input {
+        accent-color: #75e8ec;
+      }
+      button[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Atlas · ChatGPT</h1>
+    <p id="detail">Checking the current chat…</p>
+    <p>
+      Choose only chats you own. Atlas can check the visible reply and reopen this chat when requested. Link
+      it to a project in Agent work on your computer.
+    </p>
+    <label><input type="checkbox" id="allow" /> Allow individually approved prompts</label>
+    <button id="pair" disabled>Offer this chat to Atlas</button>
+    <button id="forget" hidden>Disconnect this chat</button>
+    <button id="disconnect">Disconnect all chats</button>
+    <p role="status" id="result" aria-live="polite"></p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

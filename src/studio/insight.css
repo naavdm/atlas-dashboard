@@ -1,0 +1,199 @@
+.ix-timebar,
+.ix-switch,
+.ix-action,
+.ix-summary-today,
+.ix-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.ix-timebar {
+  justify-content: space-between;
+}
+.ix-timebar .ix-switch {
+  gap: 6px;
+}
+.ix-switch .st-icon {
+  width: 34px;
+  height: 34px;
+}
+.ix-switch .st-link {
+  font-variant-numeric: tabular-nums;
+}
+.ix-row {
+  gap: 8px;
+  justify-content: space-between;
+}
+.ix-row > span {
+  overflow-wrap: anywhere;
+  flex: 1 1 11rem;
+  text-align: start;
+}
+.ix-row small {
+  display: block;
+}
+.ix-summary-today {
+  font-size: 0.92em;
+  line-height: 1.55;
+  column-gap: 18px;
+  row-gap: 2px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.ix-summary-today > strong {
+  color: var(--cyan);
+}
+.ix-action {
+  flex: 1;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4px;
+}
+.ix-card {
+  overflow-wrap: anywhere;
+}
+.ix-card .ix-message {
+  font-weight: 550;
+  line-height: 1.48;
+}
+.ix-card .home-panel-heading {
+  flex-wrap: wrap;
+}
+.ix-card .home-panel-heading h2 {
+  min-width: 0;
+  white-space: normal;
+}
+.ix-card .ix-action button {
+  min-height: 32px;
+}
+.ix-card .ix-action .st-icon {
+  width: 32px;
+  height: 32px;
+}
+.ix-evidence {
+  overflow-wrap: anywhere;
+}
+.ix-evidence .ix-summary {
+  font-size: 1.14em;
+  line-height: 1.42;
+}
+.ix-evidence h3 {
+  font-size: 1em;
+  margin: 4px 0 0;
+}
+.ix-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ix-proof > .st-stack {
+  min-width: 0;
+}
+.ix-proof p {
+  margin: 0;
+  line-height: 1.55;
+}
+.ix-proof li small {
+  color: var(--dialog-note);
+}
+.ix-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--dialog-wash);
+}
+.ix-bars > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(auto, max-content);
+  gap: 7px 12px;
+}
+.ix-bars strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ix-track {
+  grid-column: 1/-1;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--dialog-rule);
+  overflow: hidden;
+}
+.ix-track i {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  border-radius: 4px;
+}
+.ix-bars > div:nth-child(even) i {
+  background: var(--mint, var(--cyan));
+}
+.ix-evidence .st-between button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ix-evidence .st-between button svg {
+  flex-shrink: 0;
+}
+@media (min-width: 900px) {
+  .ix-proof[data-chart="true"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 3vw, 54px);
+  }
+}
+.ix-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ix-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 3px 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--line, #1a3948);
+}
+.ix-list li b {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ix-list li small {
+  grid-column: 1/-1;
+}
+.ac-insight .ac-fact {
+  overflow-wrap: anywhere;
+}
+.ac-insight .ix-undo {
+  font-size: 0.85em;
+  color: var(--cyan);
+  text-align: left;
+}
+@media (max-width: 560px) {
+  .ix-timebar .ix-switch {
+    gap: 2px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .ix-timebar .ix-switch .st-link {
+    flex: 1 1 110px;
+    justify-content: center;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .ix-card .ix-action button,
+  .ix-switch .st-icon,
+  .ix-card .ix-action .st-icon {
+    min-height: 40px;
+  }
+  .ix-card .ix-action .st-icon,
+  .ix-switch .st-icon {
+    width: 40px;
+  }
+}

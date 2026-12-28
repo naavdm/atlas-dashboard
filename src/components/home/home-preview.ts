@@ -1,3 +1,4 @@
+import { mirrorDesign } from "../../studio/appearance";
 // CSS viewport sizes for layout testing.
 export const deviceSizes = {
   phone: [
@@ -68,11 +69,14 @@ export function reflectGrid(doc: Document, source: Element) {
 export async function renderPreview(
   doc: Document,
   source: HTMLElement,
-  templates: HTMLElement,
+  templates: HTMLElement | null,
   mobile: boolean,
+  wholePage = false,
 ) {
   const host = source.ownerDocument;
-  const win = doc.defaultView!;
+  // WebKit can suspend animation frames inside a hidden, script-free
+  // iframe. Wait for the visible host instead, before revealing the frame.
+  const win = host.defaultView!;
   const div = (classes: string, parent: HTMLElement) => {
     const el = doc.createElement("div");
     el.className = classes;
@@ -81,12 +85,17 @@ export async function renderPreview(
   };
   const home = source.querySelector<HTMLElement>(".atlas-home");
   const nav = source.querySelector<HTMLElement>(".home-switcher");
-  if (!home || !nav) throw Error("Home layout is unavailable");
-  doc.documentElement.className = host.documentElement.className;
+  if ((!home && !wholePage) || !nav) throw Error("Home layout is unavailable");
+  mirrorDesign(doc, host);
   doc.documentElement.lang = host.documentElement.lang;
   doc.documentElement.dataset.atlasMotion = "off";
   doc.body.className = host.body.className;
-  const styles = Array.from(host.head.querySelectorAll('style,link[rel="stylesheet"]')).map((style) => {
+  // The primary stylesheet follows the launch screen so it cannot block
+  // first paint. Only copy installed styles, never arbitrary widget content.
+  const sourceStyles = host.querySelectorAll(
+    'head style, head link[rel="stylesheet"], body > link#atlas-styles[rel="stylesheet"]',
+  );
+  const styles = Array.from(sourceStyles).map((style) => {
     const clone = doc.importNode(style, true) as HTMLStyleElement | HTMLLinkElement;
     const loaded =
       clone.tagName === "LINK"
@@ -100,31 +109,48 @@ export async function renderPreview(
   });
   const freeze = doc.createElement("style");
   freeze.textContent = `
- *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;cursor:default!important}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;cursor:default}
  .atlas-home-shell :is(input,textarea,select,button,a,summary){pointer-events:none!important}
  .atlas-home-shell .live-canvas button[data-live-id]{pointer-events:auto!important;cursor:grab!important}
  .live-canvas button .live-grip{cursor:grab!important}
+ .live-canvas .live-resize{width:44px;height:44px}
+ .live-canvas .live-resize::after{inset:15px 7px 7px 15px}
+ .live-canvas .live-grip{height:20px;width:50px}
+ .live-canvas button[data-live-id][aria-pressed=true]{border-width:3px}
  html[data-pan] *{cursor:grab!important} html[data-pan=active] *{cursor:grabbing!important}
  `;
   doc.head.append(freeze);
   const root = div("", doc.body);
   root.id = "root";
   const shell = div("atlas-home-shell atlas-local-shell", root);
-  const bar = copy(nav);
-  bar.querySelector(".home-toolbar-date")?.after(copy(templates.querySelector(".home-layout-trigger")!));
-  shell.append(bar);
-  const main = doc.createElement("main");
-  main.id = "main-content";
-  shell.append(main);
-  const view = copy(home);
-  view.dataset.homeMotion = "off";
-  view.querySelector(".home-grid")?.removeAttribute("inert");
-  main.append(view);
+  for (const key of ["density", "contrast", "motion"])
+    if (source.dataset[key]) shell.dataset[key] = source.dataset[key];
+  if (templates) {
+    const bar = copy(nav);
+    bar.querySelector(".home-toolbar-date")?.after(copy(templates.querySelector(".home-layout-trigger")!));
+    shell.append(bar);
+  }
+  if (wholePage) {
+    shell.dataset.side = source.dataset.side;
+    shell.append(copy(nav), copy(source.querySelector(".st-shell")!));
+    shell.querySelectorAll("input[type=password],input[type=file]").forEach((el) => el.remove());
+    shell
+      .querySelectorAll("a,button,input,textarea,select,summary,[contenteditable]")
+      .forEach((el) => el.setAttribute("inert", ""));
+  } else if (home) {
+    const main = doc.createElement("main");
+    main.id = "main-content";
+    shell.append(main);
+    const view = copy(home);
+    view.dataset.homeMotion = "off";
+    view.querySelector(".home-grid")?.removeAttribute("inert");
+    main.append(view);
+  }
   doc.addEventListener("click", (event) => event.preventDefault(), true);
   doc.addEventListener("submit", (event) => event.preventDefault(), true);
   await Promise.all(styles);
   if (!doc.defaultView) return;
-  void main.offsetHeight;
+  void shell.offsetHeight;
   await doc.fonts.ready;
   if (!doc.defaultView) return;
   await new Promise<void>((resolve) => win.requestAnimationFrame(() => resolve()));

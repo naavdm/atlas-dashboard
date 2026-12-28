@@ -1,0 +1,402 @@
+.wr {
+  --wr-plan: #94aff2;
+  --wr-space: clamp(16px, 1.5vw, 28px);
+  display: grid;
+  gap: var(--gap);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--dialog-note);
+}
+.wr strong,
+.wr h3,
+.wr h4 {
+  color: var(--dialog-title);
+  font-weight: 600;
+}
+.wr h3,
+.wr h4,
+.wr p {
+  margin: 0;
+}
+.wr h3,
+.wr-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wr h3 {
+  font-size: 1.08em;
+  letter-spacing: -0.02em;
+}
+.wr h3 svg {
+  color: var(--cyan);
+}
+.wr small {
+  font-size: 0.87em;
+  color: var(--dialog-note);
+}
+.wr-between {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wr-between > :last-child {
+  flex: none;
+}
+.wr-range {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wr-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--dialog-wash);
+  padding: 16px 0;
+  border-radius: 14px;
+}
+.wr-stats > div {
+  display: grid;
+  align-content: start;
+  padding: 0 var(--wr-space);
+}
+.wr-stats > div + div {
+  border-left: 1px solid var(--dialog-rule);
+}
+.wr-stats strong {
+  font-size: 1.52em;
+  letter-spacing: -0.03em;
+}
+.wr-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--wr-space);
+}
+.wr-detail {
+  border-left: 1px solid var(--dialog-rule);
+  padding-left: var(--wr-space);
+}
+.wr-detail h3 {
+  margin-bottom: 14px;
+}
+.wr-detail h4 {
+  margin-top: 18px;
+}
+.wr-detail > .wr-between {
+  margin-bottom: 7px;
+}
+.wr ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.wr li {
+  padding: 10px 0;
+  border-top: 1px solid var(--dialog-rule);
+}
+.wr-meter {
+  background: var(--dialog-rule);
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 5px;
+  margin: 6px 0;
+}
+.wr-meter i {
+  background: var(--cyan);
+}
+.wr-meter i + i {
+  background: #ffc579;
+}
+.wr-key i {
+  height: 9px;
+  width: 9px;
+  border-radius: 3px;
+  background: var(--wr-plan);
+}
+.wr-key i + i {
+  background: var(--cyan);
+  margin-left: 7px;
+}
+.wr-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0 22px;
+}
+.wr-chart button {
+  border: 0;
+  border-radius: 10px;
+  display: grid;
+  grid-template-rows: auto clamp(82px, 12vh, 154px) auto auto;
+  align-content: end;
+  gap: 5px;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--dialog-title);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92em;
+  justify-items: center;
+}
+.wr-chart button[aria-pressed="true"] {
+  background: var(--dialog-wash);
+  box-shadow: inset 0 -2px var(--cyan);
+}
+.wr-chart button[aria-pressed="true"] strong {
+  color: var(--cyan);
+}
+.wr-chart button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+.wr-bars {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid var(--dialog-rule);
+  align-items: end;
+  justify-content: center;
+  gap: 4px;
+}
+.wr-bars i {
+  width: 23%;
+  max-width: 22px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(var(--wr-plan), #526fb5);
+}
+.wr-bars i + i {
+  background: linear-gradient(var(--cyan), color-mix(in srgb, var(--cyan) 45%, transparent));
+}
+.wr-foot {
+  border-top: 1px solid var(--dialog-rule);
+  padding-top: 12px;
+}
+@media (hover: hover) {
+  .wr-chart button:hover {
+    background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wr-chart button {
+    transition:
+      background-color 0.15s,
+      transform 0.15s;
+  }
+  .wr-chart button:active {
+    transform: scale(0.96);
+  }
+}
+@media (max-width: 980px) {
+  .wr-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wr-detail {
+    border: 0;
+    padding: 0;
+  }
+  .wr-stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .wr-chart {
+    display: flex;
+    flex-direction: column;
+  }
+  .wr-chart button {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    padding: 7px;
+  }
+  .wr-chart strong {
+    order: -1;
+  }
+  .wr-bars {
+    display: none;
+  }
+}
+.wr-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.wr-breakdown strong {
+  display: block;
+}
+.wr-chart button > span:first-child {
+  color: var(--cyan);
+}
+.wr-chart .wr-budget {
+  color: var(--wr-plan);
+}
+@media (min-width: 981px) and (max-height: 1000px) {
+  dialog.st-modal:has(> .wr) {
+    padding-block: 16px;
+  }
+  dialog.st-modal:has(> .wr) > header {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+  .wr {
+    gap: 12px;
+  }
+  .wr-stats {
+    padding-block: 10px;
+  }
+  .wr-chart {
+    margin: 6px 0 12px;
+  }
+  .wr-chart button {
+    grid-template-rows: auto clamp(68px, 10vh, 96px) auto auto;
+    gap: 3px;
+    padding-block: 5px;
+  }
+  .wr li {
+    padding: 7px 0;
+  }
+  .wr-meter {
+    margin: 4px 0;
+  }
+  .wr-foot {
+    padding-top: 4px;
+  }
+}
+
+/* Outside-plan inspection uses the weekly dialog's existing width and palette. */
+.wr :where(.wo-trigger, .wo-days button, .wo-group, .wo-entry) {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.wr .wo-trigger {
+  margin: -6px -12px;
+  padding: 6px 12px;
+  gap: 0;
+}
+.wr .wo-trigger small,
+.wr .wo-entry .wr-between > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan);
+}
+.wo-days {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  border-radius: 14px;
+  padding: 6px;
+  background: var(--dialog-wash);
+}
+.wr .wo-days button {
+  padding: 9px clamp(6px, 0.7vw, 14px);
+  font-size: 0.91em;
+}
+.wo-days button:disabled {
+  cursor: default;
+  opacity: 0.76;
+}
+.wo-days button strong {
+  font-size: 1.13em;
+}
+.wo-days button:first-child {
+  align-content: center;
+  color: var(--cyan);
+}
+.wo-days button:first-child strong {
+  font-size: 1.45em;
+}
+.wo-days .wr-meter {
+  height: 4px;
+  margin: 6px 0 2px;
+}
+.wo-columns {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+.wo-columns h3 {
+  margin: 0;
+}
+.wo-columns ul {
+  margin-top: 12px;
+}
+.wo-columns li {
+  padding: 3px 0;
+}
+.wr .wo-group,
+.wr .wo-entry {
+  width: 100%;
+  padding: 8px 10px;
+}
+.wo-group .wr-meter {
+  height: 5px;
+  margin: 6px 0 2px;
+}
+.wo-group .wr-between > span {
+  color: var(--cyan);
+}
+.wr .wo-days button[aria-pressed="true"],
+.wr .wo-group[aria-pressed="true"] {
+  background: var(--dialog-wash);
+  box-shadow: inset 0 -2px var(--cyan);
+}
+.wr .wo-group[aria-pressed="true"] {
+  box-shadow: inset 2px 0 var(--cyan);
+}
+.wr :is(.wo-trigger, .wo-days button, .wo-group, .wo-entry):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .wr :is(.wo-trigger, .wo-days button:enabled, .wo-group, .wo-entry):hover {
+    background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wr :is(.wo-trigger, .wo-days button, .wo-group, .wo-entry) {
+    transition:
+      background-color 0.15s,
+      transform 0.15s ease-out;
+  }
+  .wr :is(.wo-trigger, .wo-days button:enabled, .wo-group, .wo-entry):active {
+    transform: scale(0.96);
+  }
+}
+@media (max-width: 980px) {
+  .wo-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wo-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .wo-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 981px) {
+  .wo-columns {
+    min-height: clamp(310px, 44vh, 446px);
+  }
+  .wo-columns section {
+    min-width: 0;
+  }
+}
+@media (forced-colors: active) {
+  .wr :is(.wo-days button, .wo-group)[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

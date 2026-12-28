@@ -1,21 +1,246 @@
-.atlas-home-shell .home-personal-cell[data-widget="quota"] { --base: 256px; --weight: 1.4; }
-.aq, .aq-connect { display: flex; flex-direction: column; gap: 7px; overflow-wrap: anywhere; }
-.aq { container: quota / inline-size; font-size: var(--type-meta); }
-.aq .home-panel-heading { margin-bottom: 4px; flex-wrap: wrap; }
-.aq small { color: #85abc1; font-size: max(12px, .92em); }
-.aq-value { line-height: 1.12; color: #9dc3d6; }
-.aq-value strong { font-size: clamp(29px, 11cqi, 42px); color: #d7f4ff; margin-right: 4px; }
-.aq-meter { height: 5px; background: #123242; border-radius: 6px; margin: 3px 0; }
-.aq-meter span { display: block; height: 100%; background: #20d9ef; border-radius: inherit; }
-.aq-trend { margin-block: auto; }
-.aq-trend svg { display: block; width: min(100%, 520px); margin: 4px auto; cursor: crosshair; }
-.aq-connect { margin-block: auto; align-items: flex-start; }
-.aq-connect strong { color: #c9e6f4; font-size: 1.2em; }
-.aq-connect code { padding: 6px 9px; color: #69e5ff; background: #062836; border-radius: 5px; font-size: .92em; }
-.aq footer, .aq-tabs, .aq button { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.aq footer { justify-content: space-between; border-top: 1px solid #103143; margin-top: auto; padding-top: 3px; }
-.aq button { color: #92b9ca; min-height: 30px; }
-.aq-tabs button { border: 1px solid #164052; padding-inline: 11px; border-radius: 6px; }
-.aq-tabs button[aria-pressed=true] { border-color: #10cce1; color: #50edff; background: #073141; }
-.aq button:hover { color: #54deff; }
-.aq select { min-height: 32px; border: 1px solid #18506a; border-radius: 6px; background: #041a27; color: #87ddf4; padding-inline: 8px; max-width: 100%; }
+.atlas-home-shell .home-personal-cell[data-widget="quota"] {
+  --base: 256px;
+  --weight: 1.4;
+}
+.aq,
+.aq-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.aq {
+  container: quota / inline-size;
+  font-size: var(--type-meta);
+}
+.aq .home-panel-heading {
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.aq small {
+  color: #85abc1;
+  font-size: max(12px, 0.92em);
+}
+.aq-value {
+  line-height: 1.12;
+  color: #9dc3d6;
+}
+.aq-value strong {
+  font-size: clamp(29px, 11cqi, 42px);
+  color: #d7f4ff;
+  margin-right: 4px;
+}
+.aq-meter {
+  height: 5px;
+  background: #123242;
+  border-radius: 6px;
+  margin: 3px 0;
+}
+.aq-meter span {
+  display: block;
+  height: 100%;
+  background: #20d9ef;
+  border-radius: inherit;
+}
+.aq-trend {
+  margin-block: auto;
+}
+.aq-trend svg {
+  display: block;
+  width: min(100%, 520px);
+  margin: 4px auto;
+  cursor: crosshair;
+}
+.aq-connect {
+  margin-block: auto;
+  align-items: flex-start;
+}
+.aq-connect strong {
+  color: #c9e6f4;
+  font-size: 1.2em;
+}
+.aq-connect code {
+  padding: 6px 9px;
+  color: #69e5ff;
+  background: #062836;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+.aq footer,
+.aq-tabs,
+.aq button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.aq footer {
+  justify-content: space-between;
+  border-top: 1px solid #103143;
+  margin-top: auto;
+  padding-top: 3px;
+}
+.aq button {
+  color: #92b9ca;
+  min-height: 30px;
+}
+.aq-tabs button {
+  border: 1px solid #164052;
+  padding-inline: 11px;
+  border-radius: 6px;
+}
+.aq-tabs button[aria-pressed="true"] {
+  border-color: #10cce1;
+  color: #50edff;
+  background: #073141;
+}
+.aq button:hover {
+  color: #54deff;
+}
+.aq select {
+  min-height: 32px;
+  border: 1px solid #18506a;
+  border-radius: 6px;
+  background: #041a27;
+  color: #87ddf4;
+  padding-inline: 8px;
+  max-width: 100%;
+}
+.aq-pace {
+  border-top: 1px solid #123443;
+  padding-top: 8px;
+  line-height: 1.55;
+}
+.aq-pace strong {
+  color: #a4cfe1;
+  font-weight: 500;
+}
+.aq-reading,
+.aq-dates,
+.aq-ticks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+.aq-ticks,
+.aq-value-detail {
+  width: min(100%, 520px);
+  margin: auto;
+  line-height: 1.45;
+}
+.aq-ticks time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@container quota (max-width:340px) {
+  .aq-ticks:has(time:nth-child(5)) time:nth-child(even) {
+    display: none;
+  }
+}
+@container quota (max-width:250px) {
+  .aq-ticks time:not(:first-child):not(:last-child) {
+    display: none;
+  }
+}
+
+.aq-value-detail,
+.aq-reset-info {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.aq-reset-info {
+  margin-top: 5px;
+  line-height: 1.45;
+}
+/* Inspect a reset without moving the chart under the pointer. The compact
+   Home view uses a single-line readout and keeps its full accessible text. */
+@container quota (max-width: 500px) {
+  .aq-trend[data-explain="true"] :is(.aq-ticks, .aq-value-detail) {
+    align-content: start;
+    min-height: 2.9em;
+  }
+}
+.aq-tabs button small {
+  font-variant-numeric: tabular-nums;
+}
+.aq-trend svg:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.qa-body {
+  overflow-wrap: anywhere;
+}
+.qa-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+}
+.qa-range strong {
+  display: block;
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.qa-range > small {
+  grid-column: 1 / -1;
+}
+.qa-summary, .qa-rows li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.qa-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.qa-rows li {
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.qa-rows li > div {
+  min-width: 0;
+  flex: 1 1 190px;
+}
+.qa-rows li small {
+  display: block;
+  margin-top: 3px;
+}
+.qa-rows li span {
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.qa-rows .qa-notice {
+  flex-basis: 100%;
+}
+.qa-rows .qa-link {
+  flex-basis: 100%;
+  justify-content: flex-start;
+  min-height: 34px;
+  gap: 6px;
+}
+.qa-editor {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 10px;
+  padding: 12px;
+  margin-top: 6px;
+  background: color-mix(in srgb, var(--cyan) 6%, transparent);
+  border-radius: 12px;
+}
+.qa-editor input,
+.qa-editor select {
+  min-width: 0;
+  width: 100%;
+}

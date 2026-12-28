@@ -1,0 +1,716 @@
+/* Only named designs set data-look. Keep native Aurora and Ion rules intact. */
+html[data-look] {
+  --aqua: var(--look-accent);
+  --text-ui: var(--look-font);
+  --display-ui: var(--look-heading);
+  --ap-ink: color-mix(in srgb, var(--look-bg), black 48%);
+  --ap-tile: color-mix(in srgb, var(--look-bg), #8baace 10%);
+  --ap-soft: color-mix(in srgb, var(--look-bg), var(--aqua) 11%);
+  --ap-chrome: color-mix(in srgb, var(--look-bg), #779ab8 5%);
+  --ap-line: color-mix(in srgb, var(--aqua) 20%, var(--look-bg));
+  --primary: linear-gradient(115deg, color-mix(in srgb, var(--aqua), white 16%), var(--aqua));
+  --look-layer: var(--ap-tile);
+  --look-backdrop: none;
+  font-family: var(--text-ui);
+  background: var(--look-bg);
+  &[data-finish="soft"] {
+    --look-layer: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--aqua) 8%, var(--ap-tile)),
+      var(--ap-tile) 78%
+    );
+  }
+  &[data-finish="ink"] {
+    --look-layer: var(--ap-ink);
+  }
+  &[data-texture="glow"] {
+    --look-backdrop: radial-gradient(
+      ellipse 75% 72% at 20% 0%,
+      color-mix(in srgb, var(--aqua) 17%, transparent),
+      transparent
+    );
+  }
+  &[data-texture="grid"] {
+    --look-backdrop:
+      linear-gradient(color-mix(in srgb, var(--aqua) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--aqua) 8%, transparent) 1px, transparent 1px);
+  }
+  & .atlas-local-shell {
+    --panel-gap: clamp(7px, calc(1.35dvh * var(--look-step)), 24px);
+    --panel-pad: clamp(8px, calc(min(1.1vw, 1.8dvh) * var(--look-step)), 26px);
+    background-color: var(--look-bg);
+    background-image: var(--look-backdrop);
+  }
+  & :is(.atlas-local-shell, body > dialog) {
+    --ap-base: clamp(14px, min(11.25px + 0.21vw, 1.94dvh), 17px);
+    --type-body: max(13px, calc(var(--ap-base) * var(--look-scale)));
+    --type-meta: max(12px, calc(var(--type-body) - 2px));
+    font-family: var(--look-font);
+    font-size: var(--type-body);
+  }
+  & .atlas-local-shell[data-density="large"],
+  & body:has(.atlas-local-shell[data-density="large"]) > dialog {
+    --ap-base: clamp(18px, 1.3vw, 23px);
+  }
+  & .atlas-local-shell[data-density="compact"],
+  & body:has(.atlas-local-shell[data-density="compact"]) > dialog {
+    --ap-base: var(--studio-compact);
+  }
+  &[data-texture="grid"] .atlas-local-shell {
+    background-size: 28px 28px;
+  }
+  & .studio {
+    --cyan: var(--aqua);
+    --surface: var(--ap-tile);
+    --line: var(--ap-line);
+    --gap: clamp(10px, calc(1.4vw * var(--look-step)), 34px);
+  }
+  & :is(.atlas-local-header, .st-nav) {
+    background: var(--ap-chrome);
+    border-color: var(--ap-line);
+  }
+  & .st-nav a[aria-current="page"] {
+    background: var(--ap-soft);
+    color: var(--aqua);
+    box-shadow: inset 2px 0 var(--aqua);
+  }
+  &
+    :is(
+      .st-nav a[aria-current="page"] svg,
+      .home-footer span:first-child,
+      .st-title h1 svg,
+      .st-link,
+      .home-panel .home-panel-heading .ac-open
+    ) {
+    color: var(--aqua);
+  }
+  & :is(.home-icon-button, .st-icon, .st-btn):not(.primary, .danger, [data-review="true"]) {
+    background: var(--ap-soft);
+    border-color: transparent;
+  }
+  & .atlas-local-shell .st-btn.primary:not(.danger) {
+    background: var(--primary);
+    color: #051522;
+  }
+  &
+    :is(
+      .st-title h1,
+      .st-section,
+      .tw-status h3,
+      .home-panel h2,
+      .tw-measure strong,
+      .home-gauge-reading strong,
+      .st-stat strong
+    ) {
+    font-family: var(--look-heading);
+  }
+  &[data-titles="natural"] .home-panel h2 {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  &
+    .atlas-local-shell
+    :is(.home-panel, .overview-band, .portfolio-list):not(
+      .home-personal-cell[data-personalize*="surface:"] *
+    ) {
+    background: var(--look-layer);
+    border-color: transparent;
+  }
+  &[data-edges="true"]
+    .atlas-local-shell
+    :is(.home-panel, .overview-band, .portfolio-list):not(
+      .home-personal-cell[data-personalize~="surface:clear"] *
+    ) {
+    border-color: var(--ap-line);
+    box-shadow: inset 0 0 0 1px var(--ap-line);
+  }
+  &
+    .atlas-local-shell
+    :is(.home-panel, .overview-band, .portfolio-list):not(
+      .home-personal-cell[data-personalize*="corner:"] *
+    ) {
+    border-radius: var(--look-radius);
+  }
+  & .home-personal-cell:not([data-personalize*="accent:"]) {
+    --hw-hue: var(--aqua);
+  }
+  & .atlas-local-shell .home-panel {
+    --wash: var(--hw-hue, var(--aqua));
+    &
+      :is(
+        h2,
+        h2 button,
+        h2 svg,
+        h2 a,
+        h2 button svg,
+        .tw-status h3,
+        .tw-measure svg,
+        .wu-center time,
+        .ac-open
+      ) {
+      color: var(--wash);
+    }
+    & .home-gauge-progress:not(.home-deadline-late *) {
+      stroke: var(--wash);
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--wash) 32%, transparent));
+    }
+    & .aq-trend polyline {
+      stroke: var(--wash);
+    }
+    & .aq-trend stop {
+      stop-color: var(--wash);
+    }
+    & .aq-trend circle {
+      fill: var(--wash);
+    }
+    & :is(.cal-agenda h3, .cal-empty svg, .pr-empty > svg, .pr-progress .pr-between strong) {
+      color: var(--wash);
+    }
+    & :is(.pr-bar span, .tw-measure > span > i > i, .aq-meter > span, .task-track span) {
+      background: var(--wash);
+    }
+    & :is(.task-add, .ac-arrows button, .pr-tools .pr-primary, .cal-primary) {
+      color: var(--wash);
+      background: var(--ap-soft);
+    }
+  }
+  & .atlas-local-shell :is(.st-segments, .task-views, .cal-views, .aq-tabs, .tw-status, .pr-card) {
+    background: color-mix(in srgb, var(--look-bg), black 26%);
+  }
+  & .atlas-local-shell :is(.st-segments, .task-views, .cal-views, .aq-tabs) button[aria-pressed="true"] {
+    color: var(--wash, var(--aqua));
+    background: color-mix(in srgb, var(--wash, var(--aqua)) 16%, var(--look-bg));
+    border-color: transparent;
+  }
+  & .atlas-local-shell[data-contrast="true"] .home-panel {
+    border-color: #9bbfce;
+  }
+  &:not(.aurora) .st-page .home-panel {
+    font-family: var(--look-font);
+  }
+}
+html[data-look="technical"] .atlas-local-shell {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html[data-look]:not([data-look="technical"]) .atlas-local-shell {
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+@media (max-width: 410px) {
+  .atlas-local-header .home-toolbar {
+    gap: 3px;
+  }
+  .atlas-local-header .home-toolbar .home-icon-button {
+    width: 36px;
+  }
+  .atlas-local-brand img {
+    max-width: 64px;
+  }
+}
+@media (max-width: 352px) {
+  .atlas-local-header .home-toolbar .home-icon-button {
+    width: 33px;
+  }
+  .atlas-local-brand img {
+    max-width: 42px;
+  }
+}
+.studio .ap-saved {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studio .ap-saved select {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+dialog.ap-editor {
+  color-scheme: dark;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(1660px, 96vw);
+  height: min(1050px, 93dvh);
+  max-width: 100vw;
+  max-height: 100dvh;
+  background: #081a28;
+  color: #dcedfb;
+  border: 1px solid #264153;
+  border-radius: 22px;
+  box-shadow: 0 30px 100px #0009;
+  overflow: hidden;
+  font:
+    500 14px/1.45 "Atlas Inter",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+  --ap-rule: #a0dfff1b;
+  &::backdrop {
+    background: #010a12c9;
+  }
+  & .ap-layout {
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 420px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  & .ap-layout[data-large="true"] {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  &
+    :is(
+      button,
+      .ap-heading,
+      .ap-actions,
+      .ap-bar,
+      .ap-heading span,
+      .ap-select,
+      .ap-check,
+      .ap-colors div,
+      .ap-colors label,
+      .ap-choice div,
+      .ap-choice label,
+      .ap-delete div,
+      form:not([hidden])
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+  & button {
+    font: inherit;
+    background: #a4d5fb0c;
+    min-height: 38px;
+    min-width: 38px;
+    justify-content: center;
+    border-radius: 11px;
+    padding: 7px 10px;
+    color: #c2dcec;
+    border: 1px solid transparent;
+  }
+  & button:disabled {
+    opacity: 0.42;
+  }
+  & .ap-heading {
+    grid-column: 1/-1;
+    border-bottom: 1px solid var(--ap-rule);
+    padding: 13px 20px;
+    gap: 13px;
+  }
+  & .ap-heading span {
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+    background: #36e4ff10;
+    border-radius: 12px;
+    color: #76e9fd;
+  }
+  & .ap-heading span svg {
+    width: 21px;
+    height: 21px;
+  }
+  & h2 {
+    font:
+      600 19px/1.3 "Atlas Inter",
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.025em;
+  }
+  & .ap-actions {
+    margin-left: auto;
+    gap: 3px;
+  }
+  & .ap-actions button {
+    background: transparent;
+  }
+  & .ap-canvas {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    background:
+      radial-gradient(#91dfff18 1px, transparent 1px) center/18px 18px,
+      #04121e;
+  }
+  & .ap-bar {
+    padding: 14px 20px;
+    gap: 7px;
+    color: #accadb;
+    font-size: 13px;
+  }
+  & .ap-bar strong {
+    font-weight: 500;
+    margin-right: auto;
+  }
+  & .ap-bar strong:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #76efd2;
+    box-shadow: 0 0 9px #57fcd776;
+    margin-right: 8px;
+    border-radius: 50%;
+    vertical-align: 2px;
+  }
+  & .ap-bar small {
+    font: inherit;
+    color: #92b1c6;
+  }
+  & .ap-bar button[aria-pressed="true"] {
+    color: #8cecff;
+    background: #2cdefb20;
+  }
+  & .ap-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    min-width: 0;
+    flex: 1;
+    margin: 0 20px 20px;
+    overflow: hidden;
+  }
+  & .ap-stage > span {
+    position: absolute;
+  }
+  & .ap-screen {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 16px 38px #0004,
+      0 0 0 1px #7696a640;
+    border-radius: 9px;
+  }
+  & iframe {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    transform-origin: top left;
+  }
+  & .ap-controls {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding: 14px;
+    min-height: 0;
+    min-width: 0;
+    padding: 20px 24px 24px;
+    border-left: 1px solid var(--ap-rule);
+    scrollbar-width: thin;
+  }
+  & h3 {
+    margin: 22px 0 13px;
+    border-top: 1px solid var(--ap-rule);
+    padding-top: 18px;
+    font:
+      600 12px/1.4 "Atlas Inter",
+      system-ui,
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #93b7cd;
+  }
+  & .ap-select label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+  }
+  & :is(select, input[name="themeName"]) {
+    color: #def0fd;
+    background: #04131f;
+    border: 1px solid #587b91;
+    border-radius: 10px;
+    padding: 9px 10px;
+    font: inherit;
+    min-width: 0;
+  }
+  & select {
+    max-width: 58%;
+  }
+  & fieldset {
+    min-width: 0;
+    margin-top: 16px;
+  }
+  & legend {
+    padding: 0;
+    margin-bottom: 8px;
+  }
+  & .ap-colors div {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  & .ap-colors button {
+    min-width: 24px;
+    width: 30px;
+    min-height: 0;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    color: #0b1c2a;
+    border-color: #7893a9;
+  }
+  & .ap-colors:nth-of-type(2) button {
+    color: white;
+  }
+  & .ap-colors button[aria-pressed="true"] {
+    outline: 2px solid #d5f3ff;
+    outline-offset: 2px;
+  }
+  & .ap-colors label {
+    position: relative;
+    cursor: pointer;
+    background: #01101c70;
+    padding: 8px;
+    gap: 4px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: #c0dae8;
+  }
+  & .ap-colors label svg {
+    width: 13px;
+  }
+  & .ap-colors input,
+  .ap-choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & .ap-controls p {
+    font-size: 12px;
+    color: #9ebed2;
+    margin: 10px 0 0;
+    line-height: 1.55;
+  }
+  & .ap-choice div {
+    padding: 4px;
+    background: #01101c94;
+    gap: 3px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+  & .ap-choice label {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 35px;
+    cursor: pointer;
+    justify-content: center;
+    font-size: 13px;
+    color: #a6c4d6;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+  }
+  & .ap-choice label:has(:checked) {
+    background: #123d50;
+    color: #90f0ff;
+    border-color: #42829a;
+  }
+  & .ap-range {
+    display: grid;
+    margin-top: 19px;
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+  }
+  & .ap-range span {
+    color: #8ceaff;
+    font-variant-numeric: tabular-nums;
+  }
+  & .ap-range input {
+    grid-column: 1/-1;
+    cursor: pointer;
+    width: 100%;
+    margin: 0;
+    min-height: 26px;
+  }
+  & input {
+    accent-color: #66e8f9;
+  }
+  & .ap-check {
+    cursor: pointer;
+    min-height: 41px;
+    margin-top: 8px;
+  }
+  & .ap-check input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+  }
+  & .ap-delete {
+    margin-top: 8px;
+    color: #ffd2c6;
+    overflow-wrap: anywhere;
+  }
+  & .ap-delete div {
+    margin-top: 5px;
+  }
+  & form {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--ap-rule);
+    padding: 14px 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & form label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-right: auto;
+    min-width: 0;
+  }
+  & form input {
+    width: min(245px, 27vw);
+  }
+  & form .ap-save {
+    background: linear-gradient(115deg, #69effd, #38dafa);
+    color: #042331;
+    font-weight: 600;
+    min-width: 133px;
+  }
+  & #ap-error {
+    flex-basis: 100%;
+    color: #ffb4ad;
+    font-size: 13px;
+  }
+  & #ap-error:empty {
+    display: none;
+  }
+  & button:focus-visible,
+  & :is(.ap-colors, .ap-choice) label:has(input:focus-visible),
+  & :is(select, input[name="themeName"]):focus-visible {
+    outline: 2px solid #8cecff;
+    outline-offset: 3px;
+  }
+  & .ap-colors button:focus-visible {
+    outline: 3px double white;
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    & button:enabled:not(.ap-save):hover,
+    & .ap-choice label:not(:has(:checked)):hover {
+      background-color: #a1e5ff16;
+      color: #e8f9ff;
+    }
+    & .ap-save:hover {
+      background: #88edff;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & button {
+      transition:
+        transform 0.15s ease-out,
+        background-color 0.14s ease-out;
+    }
+    & button:enabled:active {
+      transform: scale(0.96);
+    }
+  }
+  @media (max-width: 800px) and (min-height: 510px), (max-width: 540px) {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    & .ap-layout {
+      grid-template-columns: 100%;
+      grid-template-rows: auto minmax(140px, 37dvh) minmax(0, 1fr) auto;
+    }
+    & .ap-controls {
+      border-left: 0;
+      border-top: 1px solid var(--ap-rule);
+      padding: 14px 18px;
+    }
+    & .ap-stage {
+      margin: 0 10px 10px;
+    }
+    & .ap-bar,
+    & .ap-heading {
+      padding: 7px 12px;
+      gap: 4px;
+    }
+    & .ap-heading span {
+      display: none;
+    }
+    & h2 {
+      font-size: 17px;
+    }
+    & .ap-bar small {
+      display: none;
+    }
+    & .ap-bar button {
+      font-size: 12px;
+      min-height: 34px;
+    }
+    & form {
+      padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+      justify-content: flex-end;
+    }
+    & form label {
+      flex: 1 1 100%;
+      font-size: 13px;
+    }
+    & form input {
+      flex: 1;
+      width: auto;
+      font-size: 16px !important;
+    }
+    & .ap-colors button {
+      width: clamp(24px, 7vw, 27px);
+      height: 27px;
+    }
+    & select {
+      font-size: 16px;
+    }
+  }
+  @media (max-height: 500px) {
+    & .ap-layout {
+      grid-template-columns: minmax(0, 1fr) min(48vw, 335px);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    & .ap-heading,
+    & form,
+    & .ap-bar {
+      padding: 4px 8px;
+    }
+    & .ap-bar small,
+    & .ap-heading span {
+      display: none;
+    }
+    & .ap-controls {
+      padding: 10px;
+    }
+    & .ap-colors div {
+      flex-wrap: wrap;
+    }
+    & .ap-stage {
+      margin: 0 5px 5px;
+    }
+    & form label {
+      font-size: 0;
+      flex: 1;
+    }
+    & form input {
+      width: 100%;
+    }
+  }
+}

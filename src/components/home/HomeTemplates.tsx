@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import {
   ArrowLeft,
@@ -26,7 +25,20 @@ import {
 import { homeTemplates, exportLayout, importLayout, maxLayoutBytes, sameLayout } from "./home-templates";
 import { catalog } from "./WidgetLibrary";
 
-const shortLabels: Record<Widget, string> = { projects:"Projects", todos:"To-dos", custom:"My widget", quota:"Quota", year:"Year", deadline:"Deadline", clock:"Clock", focus:"Focus", note:"Note" };
+const shortLabels: Record<Widget, string> = {
+  ...widgets,
+  calendar: "Calendar",
+  twin: "Digital Twin",
+  projects: "Projects",
+  todos: "To-dos",
+  custom: "My widget",
+  quota: "Quota",
+  year: "Year",
+  deadline: "Deadline",
+  clock: "Clock",
+  focus: "Focus",
+  note: "Note",
+};
 function Blueprint({ layout }: { layout: Layout }) {
   const lanes = columns.filter((col) => visible(layout, col).length);
   function card(w: Widget) {

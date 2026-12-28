@@ -1,3 +1,5 @@
+import { beginResize, paintGeometry } from "./home-resize";
+import { beginGesture, type Axis, type Gesture } from "./home-gesture";
 import { reflectGrid } from "./home-preview";
 import * as React from "react";
 import {
@@ -11,17 +13,15 @@ import {
   Undo2,
   Redo2,
   Settings2,
-  Move,
   ChevronDown,
+  RotateCcw,
 } from "lucide-react";
 import {
-  isGauge,
   columns,
   locationOf,
   visible,
   moveWidget,
   resizeWidget,
-  setWidgetChoices,
   sizes,
   widgets,
   widgetIds,
@@ -29,7 +29,7 @@ import {
   type Widget,
 } from "./home-layout";
 import { sameLayout } from "./home-templates";
-import { type Draft, change, hideSelected, step, addOrSelect, place } from "./live-layout";
+import { type Draft, change, hideSelected, step, addOrSelect, nudge, place } from "./live-layout";
 import { WidgetLibrary } from "./WidgetLibrary";
 import { WidgetSettings } from "./WidgetSettings";
 import "./live-home.css";
@@ -43,16 +43,106 @@ export type LiveControls = {
   // A device editor controls the layer in the preview document.
   previewDocument?: Document;
   saved?: boolean;
+  compact?: boolean;
+  undoCompact?: (redo: boolean) => Widget | undefined;
   panel: "settings" | "library" | "preview" | null;
   open: (view: LiveControls["panel"]) => void;
 };
-function reveal(id: Widget, doc = document) {
-  requestAnimationFrame(() =>
-    doc
-      .querySelector<HTMLElement>('[data-live-id="' + id + '"]')
-      ?.scrollIntoView({ block: "nearest", inline: "nearest" }),
+function reveal(id: Widget, doc = document, focus = false) {
+  requestAnimationFrame(() => {
+    const target = doc.querySelector<HTMLElement>('[data-live-id="' + id + '"]');
+    target?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (focus) target?.focus({ preventScroll: true });
+  });
+}
+const button = (label: string, icon: React.ReactNode, onClick: () => void, disabled = false) => (
+  <button type="button" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
+    {icon}
+  </button>
+);
+
+export function LiveOptions({
+  draft,
+  show,
+  open,
+}: Pick<LiveControls, "draft" | "open"> & { show: (next: Draft) => void }) {
+  const { layout, id } = draft;
+  const col = locationOf(layout, id),
+    lane = visible(layout, col),
+    index = lane.indexOf(id);
+  return (
+    <div className="live-options">
+      {layout.geometry &&
+        button("Reset custom sizes", <RotateCcw />, () => {
+          const { geometry, ...base } = layout;
+          show(change(draft, base));
+        })}
+      <div className="live-group" role="group" aria-label="Widget size">
+        {sizes.map((s) => (
+          <button
+            type="button"
+            key={s}
+            onClick={() => show(change(draft, resizeWidget(layout, id, s)))}
+            aria-pressed={
+              !layout.geometry?.heights[id] &&
+              !layout.geometry?.dials[id] &&
+              (layout.sizes[id] || "medium") === s
+            }
+            aria-label={s + " size"}
+            title={s + " size"}
+          >
+            {s[0].toUpperCase()}
+          </button>
+        ))}
+      </div>
+      <div className="live-group">
+        <label className="live-column">
+          <select
+            aria-label="Widget column"
+            value={col}
+            onChange={(e) => show(change(draft, moveWidget(layout, id, e.target.value as Column)))}
+          >
+            {columns.map((c) => (
+              <option key={c} value={c}>
+                {c[0].toUpperCase() + c.slice(1)}
+              </option>
+            ))}
+          </select>
+          <ChevronDown />
+        </label>
+        {button(
+          "Move earlier",
+          <ArrowUp />,
+          () => show(place(draft, id, lane[index - 1], false)),
+          index === 0,
+        )}
+        {button(
+          "Move later",
+          <ArrowDown />,
+          () => show(place(draft, id, lane[index + 1], true)),
+          index === lane.length - 1,
+        )}
+      </div>
+      <button
+        type="button"
+        title="Widget settings"
+        aria-label="Widget settings"
+        className="hw-open"
+        onClick={() => open("settings")}
+      >
+        <Settings2 />
+        <span>Settings</span>
+      </button>
+      {button(
+        "Hide widget",
+        <EyeOff />,
+        () => show(hideSelected(draft)),
+        layout.hidden.length === widgetIds.length - 1,
+      )}
+    </div>
   );
 }
+
 export function LiveToolbar({
   draft,
   update,
@@ -64,19 +154,11 @@ export function LiveToolbar({
   saved,
 }: LiveControls) {
   const { layout, id } = draft;
-  const col = locationOf(layout, id),
-    lane = visible(layout, col),
-    index = lane.indexOf(id);
   const dirty = !sameLayout(draft.initial, layout);
   function show(next: Draft) {
     update(next);
     reveal(next.id, previewDocument);
   }
-  const button = (label: string, icon: React.ReactNode, onClick: () => void, disabled = false) => (
-    <button type="button" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
-      {icon}
-    </button>
-  );
   return (
     <div
       className="live-toolbar"
@@ -86,7 +168,8 @@ export function LiveToolbar({
       <div className="live-actions">
         <div className="live-label" aria-live="polite">
           <small>
-            {profile} · {dirty ? "Unsaved" : saved ? "Saved" : "Editing"}
+            <span className={profile === "Home" ? "live-default-name" : undefined}>{profile} · </span>
+            {dirty ? "Unsaved" : saved ? "Saved" : "Editing"}
           </small>
           <strong>{widgets[id]}</strong>
         </div>
@@ -124,65 +207,7 @@ export function LiveToolbar({
           Save
         </button>
       </div>
-      <div className="live-options">
-        <div className="live-group" role="group" aria-label="Widget size">
-          {sizes.map((s) => (
-            <button
-              type="button"
-              key={s}
-              onClick={() => show(change(draft, resizeWidget(layout, id, s)))}
-              aria-pressed={(layout.sizes[id] || "medium") === s}
-              aria-label={s + " size"}
-              title={s + " size"}
-            >
-              {s[0].toUpperCase()}
-            </button>
-          ))}
-        </div>
-        <div className="live-group">
-          <label className="live-column">
-            <select
-              aria-label="Widget column"
-              value={col}
-              onChange={(e) => show(change(draft, moveWidget(layout, id, e.target.value as Column)))}
-            >
-              {columns.map((c) => (
-                <option key={c} value={c}>
-                  {c[0].toUpperCase() + c.slice(1)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown />
-          </label>
-          {button(
-            "Move earlier",
-            <ArrowUp />,
-            () => show(place(draft, id, lane[index - 1], false)),
-            index === 0,
-          )}
-          {button(
-            "Move later",
-            <ArrowDown />,
-            () => show(place(draft, id, lane[index + 1], true)),
-            index === lane.length - 1,
-          )}
-        </div>
-        <button
-          type="button"
-          title="Widget settings"
-          aria-label="Widget settings"
-          onClick={() => open("settings")}
-        >
-          <Settings2 />
-          <span>Settings</span>
-        </button>
-        {button(
-          "Hide widget",
-          <EyeOff />,
-          () => show(hideSelected(draft)),
-          layout.hidden.length === widgetIds.length - 1,
-        )}
-      </div>
+      <LiveOptions draft={draft} show={show} open={open} />
       {stale && (
         <div role="alert" className="live-stale">
           {previewDocument
@@ -205,7 +230,7 @@ export function LiveDialog({ draft, update, panel, open, previewDocument }: Live
   function apply(next: Draft) {
     update(next);
     back();
-    reveal(next.id, previewDocument);
+    reveal(next.id, previewDocument, true);
   }
   return (
     <dialog
@@ -224,38 +249,57 @@ export function LiveDialog({ draft, update, panel, open, previewDocument }: Live
         <WidgetLibrary
           layout={draft.layout}
           back={back}
-          choose={(id, col) => apply(addOrSelect(draft, id, col))}
+          choose={(id, col, index) => apply(addOrSelect(draft, id, col, index))}
         />
       ) : (
         <WidgetSettings
           id={draft.id}
-          initial={draft.layout.settings?.[draft.id]}
+          layout={draft.layout}
           back={back}
-          apply={(choices) => apply(change(draft, setWidgetChoices(draft.layout, draft.id, choices)))}
+          apply={(next) => apply(change(draft, next))}
         />
       )}
     </dialog>
   );
 }
 
-type Drag = {
-  pointer: number;
-  id: Widget;
-  x: number;
-  y: number;
-  active: boolean;
-  drop?: { target: Widget; after: boolean };
-};
 export function LiveCanvas(props: LiveControls & { sourceGrid?: Element }) {
   const { draft, update, panel, close, open, previewDocument, sourceGrid } = props;
   const doc = previewDocument ?? document;
   const win = doc.defaultView!;
   const { layout, id } = draft;
   const layer = React.useRef<HTMLDivElement>(null);
-  const drag = React.useRef<Drag | null>(null);
-  const ghost = React.useRef<HTMLDivElement>(null);
-  const scroll = React.useRef<number>(0);
-  React.useEffect(() => () => cancelAnimationFrame(scroll.current), []);
+  const drag = React.useRef<Gesture | null>(null);
+  const feedback = React.useRef<HTMLOutputElement>(null);
+  const guideX = React.useRef<HTMLSpanElement>(null);
+  const guideY = React.useRef<HTMLSpanElement>(null);
+  const announcement = React.useRef<HTMLSpanElement>(null);
+  const previous = React.useRef(new Map<string, { x: number; y: number }>());
+  const order = React.useRef("");
+  function stop() {
+    const current = drag.current;
+    drag.current = null;
+    current?.end();
+  }
+  React.useLayoutEffect(() => {
+    function modifier(e: KeyboardEvent) {
+      if (e.key === "Alt" && drag.current?.resize) {
+        e.preventDefault();
+        drag.current.precision(e.altKey);
+      }
+    }
+    win.addEventListener("keydown", modifier);
+    win.addEventListener("keyup", modifier);
+    win.addEventListener("blur", stop);
+    win.addEventListener("resize", stop);
+    return () => {
+      win.removeEventListener("keydown", modifier);
+      win.removeEventListener("keyup", modifier);
+      win.removeEventListener("blur", stop);
+      win.removeEventListener("resize", stop);
+      stop();
+    };
+  }, [win, layout, panel]);
   // Showing Deadline can briefly remount the Home loading screen. Refresh the
   // snapshot once the actual widgets are ready, without watching live data.
   const [readyVersion, refresh] = React.useReducer((n) => n + 1, 0);
@@ -276,25 +320,80 @@ export function LiveCanvas(props: LiveControls & { sourceGrid?: Element }) {
     const root = layer.current!;
     if (sourceGrid) reflectGrid(doc, sourceGrid);
     const grid = root.parentElement!.querySelector<HTMLElement>(":scope > .home-grid")!;
+    // A portal's layout effect can run before Home attaches the new grid ref.
+    // Always use this draft's measurements, even when the clone predates that ref.
+    if (sourceGrid) paintGeometry(grid, layout.geometry);
     const cells = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-live-id]")).map((button) => {
       const w = button.dataset.liveId as Widget;
-      const panel =
-        grid.querySelector<HTMLElement>('[data-widget="' + w + '"]');
+      const panel = grid.querySelector<HTMLElement>('[data-widget="' + w + '"]');
       return { button, panel };
     });
+    const signature = columns.map((c) => visible(layout, c).join(",")).join("|");
+    let animate =
+      !!order.current &&
+      order.current !== signature &&
+      doc.documentElement.classList.contains("aurora") &&
+      !grid.closest('[data-motion="low"],[data-motion="still"]') &&
+      win.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    order.current = signature;
     function measure() {
       const box = root.getBoundingClientRect();
-      for (const { button, panel } of cells) {
-        const rect = panel?.getBoundingClientRect();
-        button.hidden = !rect || !rect.width || !rect.height;
-        if (rect)
-          Object.assign(button.style, {
-            left: rect.left - box.left + "px",
-            top: rect.top - box.top + "px",
-            width: rect.width + "px",
-            height: rect.height + "px",
-          });
+      const wide = grid.parentElement!.parentElement!.clientWidth >= 990;
+      // Finish every layout read before changing any handle position.
+      const bounds = cells.map(({ button, panel }) => {
+        if (!panel) return;
+        const rect = panel.getBoundingClientRect();
+        const lane = panel.closest<HTMLElement>(".home-personal-lane")!;
+        const unit = panel.parentElement === lane ? lane : panel;
+        const sameRow = (candidate: Element | null) =>
+          candidate && (candidate as HTMLElement).offsetTop === unit.offsetTop;
+        const side =
+          unit !== lane || wide
+            ? sameRow(unit.nextElementSibling)
+              ? "right"
+              : sameRow(unit.previousElementSibling)
+                ? "left"
+                : "none"
+            : "none";
+        return { button, panel, rect, side, x: rect.left - box.left, y: rect.top - box.top };
+      });
+      for (const [index, entry] of bounds.entries()) {
+        const { button } = cells[index];
+        const hidden = !entry || !entry.rect.width || !entry.rect.height;
+        if (button.hidden !== hidden) button.hidden = hidden;
+        if (!entry || hidden) continue;
+        const { panel, rect, side, x, y } = entry;
+        const key = button.dataset.liveId!;
+        if (button.dataset.side !== side) button.dataset.side = side;
+        if (drag.current?.resize && drag.current.id === key && feedback.current) {
+          feedback.current.hidden = false;
+          feedback.current.textContent = Math.round(rect.width) + " × " + Math.round(rect.height);
+          feedback.current.style.left = x + rect.width / 2 + "px";
+          feedback.current.style.top = y + rect.height / 2 + "px";
+          guideX.current!.style.left = (side === "left" ? x : x + rect.width) + "px";
+          guideY.current!.style.top = y + rect.height + "px";
+        }
+        const from = previous.current.get(key);
+        if (animate && from && (Math.abs(x - from.x) > 1 || Math.abs(y - from.y) > 1)) {
+          // Move only the inner surface. Hit targets and measured positions stay stable.
+          const scale = Math.min(1, 28 / Math.hypot(x - from.x, y - from.y));
+          panel.firstElementChild?.animate(
+            [
+              { translate: (from.x - x) * scale + "px " + (from.y - y) * scale + "px", opacity: 0.78 },
+              { translate: "0px 0px", opacity: 1 },
+            ],
+            { duration: 165, easing: "cubic-bezier(.2,0,0,1)" },
+          );
+        }
+        previous.current.set(key, { x, y });
+        Object.assign(button.style, {
+          left: x + "px",
+          top: y + "px",
+          width: rect.width + "px",
+          height: rect.height + "px",
+        });
       }
+      animate = false;
     }
     const observer = new ResizeObserver(measure);
     observer.observe(grid);
@@ -306,19 +405,58 @@ export function LiveCanvas(props: LiveControls & { sourceGrid?: Element }) {
       win.removeEventListener("resize", measure);
     };
   }, [layout, panel === "preview", sourceGrid, doc, win, readyVersion]);
+  // The compact toolbar operates outside the iframe. A column change, undo
+  // or rotation can otherwise leave its active card completely off screen.
+  React.useLayoutEffect(() => {
+    if (panel || (previewDocument && !props.compact)) return;
+    let frame = 0;
+    function checkSelection() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (drag.current) return;
+        const target = layer.current?.querySelector<HTMLElement>("[aria-pressed=true]");
+        const viewport = target?.closest("#main-content")?.getBoundingClientRect();
+        if (!target || target.hidden || !viewport) return;
+        const box = target.getBoundingClientRect();
+        if (box.bottom < viewport.top + 32 || box.top > viewport.bottom - 32) {
+          // Leave room to pull the bottom handle. For a taller widget,
+          // reveal its title and top grip instead.
+          const block = box.height + 48 <= viewport.height ? "center" : "start";
+          target.scrollIntoView({ block, inline: "nearest" });
+        }
+      });
+    }
+    checkSelection();
+    win.addEventListener("resize", checkSelection);
+    return () => {
+      win.removeEventListener("resize", checkSelection);
+      cancelAnimationFrame(frame);
+    };
+  }, [layout, id, panel, previewDocument, props.compact, win, readyVersion]);
   React.useEffect(() => {
     function keys(e: KeyboardEvent) {
       if (panel || e.defaultPrevented || (!previewDocument && document.querySelector("dialog[open]"))) return;
-      if (!previewDocument && e.key === "Escape") {
+      if (drag.current && (e.key === "Escape" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z"))) {
         e.preventDefault();
-        if (drag.current) stop();
-        else close(false);
+        stop();
+        return;
+      }
+      if (e.key === "Escape" && (!previewDocument || props.compact)) {
+        e.preventDefault();
+        close(false);
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
+        const focusedCard = layer.current?.contains(doc.activeElement);
+        if (props.compact) {
+          const restored = props.undoCompact?.(e.shiftKey);
+          if (restored) reveal(restored, doc, focusedCard);
+          return;
+        }
         const next = step(draft, e.shiftKey ? "future" : "past");
+        if (next === draft) return;
         update(next);
-        reveal(next.id, previewDocument);
+        reveal(next.id, doc, focusedCard);
       }
     }
     function warn(e: BeforeUnloadEvent) {
@@ -327,12 +465,12 @@ export function LiveCanvas(props: LiveControls & { sourceGrid?: Element }) {
         e.returnValue = true;
       }
     }
-    window.addEventListener("keydown", keys);
-    if (previewDocument) win.addEventListener("keydown", keys);
+    if (!props.compact) window.addEventListener("keydown", keys);
+    if (previewDocument) win.addEventListener("keydown", keys, true);
     else window.addEventListener("beforeunload", warn);
     return () => {
       window.removeEventListener("keydown", keys);
-      if (previewDocument) win.removeEventListener("keydown", keys);
+      if (previewDocument) win.removeEventListener("keydown", keys, true);
       else window.removeEventListener("beforeunload", warn);
     };
   }, [props]);
@@ -340,69 +478,22 @@ export function LiveCanvas(props: LiveControls & { sourceGrid?: Element }) {
     if (!previewDocument)
       layer.current?.querySelector<HTMLButtonElement>("[aria-pressed=true]")?.focus({ preventScroll: true });
   }, []);
-  function stop() {
-    cancelAnimationFrame(scroll.current);
-    drag.current = null;
-    if (ghost.current) ghost.current.hidden = true;
-    layer.current?.querySelectorAll("[data-drop]").forEach((el) => el.removeAttribute("data-drop"));
-    layer.current?.removeAttribute("data-drag");
-  }
-  function move(e: React.PointerEvent<HTMLButtonElement>) {
-    const d = drag.current;
-    if (!d || d.pointer !== e.pointerId) return;
-    if (!d.active && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
-    d.active = true;
-    cancelAnimationFrame(scroll.current);
-    const { clientX, clientY } = e;
-    const root = layer.current!;
-    let scroller = root.parentElement;
-    while (
-      scroller &&
-      (!/(auto|scroll)/.test(win.getComputedStyle(scroller).overflowY) ||
-        scroller.scrollHeight <= scroller.clientHeight)
-    )
-      scroller = scroller.parentElement;
-    const container = scroller ?? doc.scrollingElement;
-    function track() {
-      if (!drag.current || !root.isConnected) return;
-      const rect = scroller?.getBoundingClientRect();
-      const top = Math.max(
-        rect?.top ?? 0,
-        doc.querySelector(".live-toolbar")?.getBoundingClientRect().bottom ?? 0,
-      );
-      const bottom = Math.min(rect?.bottom ?? win.innerHeight, win.innerHeight);
-      const amount = clientY < top + 40 ? -10 : clientY > bottom - 60 ? 10 : 0;
-      if (container && amount) {
-        const old = container.scrollTop;
-        container.scrollTop += amount;
-        if (old !== container.scrollTop) scroll.current = requestAnimationFrame(track);
-      }
-      markDrop(root, clientX, clientY, drag.current);
-    }
-    track();
-  }
-  function markDrop(root: HTMLDivElement, x: number, y: number, d: Drag) {
-    const box = root.getBoundingClientRect(),
-      floating = ghost.current!;
-    root.dataset.drag = "true";
-    floating.hidden = false;
-    floating.style.transform =
-      "translate(" +
-      (Math.max(4, Math.min(win.innerWidth - floating.offsetWidth - 4, x - floating.offsetWidth / 2)) -
-        box.left) +
-      "px," +
-      (Math.max(0, y - 48) - box.top) +
-      "px)";
-    const hit = doc.elementFromPoint(x, y)?.closest<HTMLElement>("[data-live-id]");
-    const target = hit?.dataset.liveId as Widget | undefined;
-    root.querySelector("[data-drop]")?.removeAttribute("data-drop");
-    d.drop = undefined;
-    if (!hit || !target || target === d.id) return;
-    const rect = hit.getBoundingClientRect();
-    const horizontal = isGauge(target);
-    const after = horizontal ? x > rect.left + rect.width / 2 : y > rect.top + rect.height / 2;
-    hit.dataset.drop = horizontal ? (after ? "right" : "left") : after ? "bottom" : "top";
-    d.drop = { target, after };
+  function apply(next: Draft, resized: boolean, keyboard = false) {
+    update(next);
+    if (!resized || keyboard) reveal(next.id, previewDocument);
+    if (next.layout === layout) return;
+    requestAnimationFrame(() => {
+      if (!announcement.current) return;
+      const button = layer.current?.querySelector<HTMLElement>('[data-live-id="' + next.id + '"]');
+      const column = locationOf(next.layout, next.id);
+      const lane = visible(next.layout, column);
+      const result =
+        resized && button
+          ? button.offsetWidth + " by " + button.offsetHeight + " pixels"
+          : column + " column, position " + (lane.indexOf(next.id) + 1) + " of " + lane.length;
+      announcement.current.textContent = widgets[next.id] + ", " + result;
+      if (keyboard) button?.focus({ preventScroll: true });
+    });
   }
   return (
     <>
@@ -415,41 +506,79 @@ export function LiveCanvas(props: LiveControls & { sourceGrid?: Element }) {
             data-live-id={w}
             aria-label={"Edit " + widgets[w]}
             aria-pressed={id === w}
-            aria-description="Drag to move. Use the toolbar to resize or change columns. Double-click for settings."
+            aria-description="Drag or use arrows to move. Pull an edge or use Shift and arrows to resize. Hold Alt for precision. Escape cancels a drag."
+            onKeyDown={(e) => {
+              if (drag.current || e.metaKey || e.ctrlKey || !e.key.startsWith("Arrow")) return;
+              e.preventDefault();
+              if (!e.shiftKey) {
+                apply(nudge(draft, w, e.key), false, true);
+                return;
+              }
+              const grid = layer.current!.parentElement!.querySelector<HTMLElement>(":scope > .home-grid")!;
+              const r = beginResize(grid, w, layout);
+              const x = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+              const y = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+              const amount = e.altKey ? 1 : 16;
+              apply(change(draft, r.calculate(amount * x * r.side, amount * y), w), true, true);
+            }}
             onClick={() => {
               if (id !== w) update({ ...draft, id: w });
             }}
-            onDoubleClick={() => open("settings")}
+            onDoubleClick={(e) => {
+              if (!(e.target as Element).closest("[data-axis]")) open("settings");
+            }}
             onPointerDown={(e) => {
-              if (e.button !== 0 || !e.isPrimary) return;
-              if (e.pointerType === "touch" && !(e.target as HTMLElement).closest(".live-grip")) return;
-              drag.current = { id: w, pointer: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+              if (e.button !== 0 || !e.isPrimary || drag.current) return;
+              const target = e.target as HTMLElement;
+              const axis = target.closest<HTMLElement>("[data-axis]")?.dataset.axis as Axis | undefined;
+              if (e.pointerType === "touch" && !axis && !target.closest(".live-grip")) return;
+              const root = layer.current!;
+              const grid = root.parentElement!.querySelector<HTMLElement>(":scope > .home-grid")!;
+              drag.current = beginGesture(root, grid, draft, w, e.nativeEvent, axis);
               e.currentTarget.setPointerCapture(e.pointerId);
               if (w !== id) update({ ...draft, id: w });
             }}
-            onPointerMove={move}
+            onPointerMove={(e) => {
+              if (drag.current?.pointer === e.pointerId) drag.current.move(e.nativeEvent);
+            }}
             onPointerUp={(e) => {
               const d = drag.current;
               if (d?.pointer !== e.pointerId) return;
-              stop();
-              if (d.drop) {
-                const next = place(draft, d.id, d.drop.target, d.drop.after);
-                update(next);
-                reveal(next.id, previewDocument);
-              }
+              drag.current = null;
+              const next = d.end(e.nativeEvent);
+              if (next) apply(next, d.resize);
             }}
-            onLostPointerCapture={stop}
-            onPointerCancel={stop}
+            onLostPointerCapture={(e) => {
+              if (drag.current?.pointer === e.pointerId) stop();
+            }}
+            onPointerCancel={(e) => {
+              if (drag.current?.pointer === e.pointerId) stop();
+            }}
           >
             <span className="live-grip" aria-hidden>
               <GripHorizontal size={17} />
             </span>
+            <span className="live-edge" data-axis="width" title="Adjust shared width" aria-hidden />
+            <span className="live-edge" data-axis="height" title="Adjust height" aria-hidden />
+            <span
+              className="live-resize"
+              data-axis="both"
+              title="Drag to resize · Hold Alt for precision"
+              aria-hidden
+            />
           </button>
         ))}
-        <div className="live-ghost" ref={ghost} hidden>
-          <Move size={15} />
-          {widgets[id]}
+        <span ref={guideX} aria-hidden className="live-guide-x" />
+        <span ref={guideY} aria-hidden className="live-guide-y" />
+        <output ref={feedback} className="live-dimensions" aria-hidden hidden />
+        <div className="live-ghost" aria-hidden hidden>
+          <span className="live-map" />
+          <span>
+            <strong>{widgets[id]}</strong>
+            <small />
+          </span>
         </div>
+        <span ref={announcement} role="status" className="sr-only" />
       </div>
     </>
   );

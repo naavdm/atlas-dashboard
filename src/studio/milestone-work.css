@@ -1,0 +1,310 @@
+.mw-step {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.mw-step + .mw-step {
+  border-top: 1px solid color-mix(in srgb, var(--muted) 15%, transparent);
+}
+.mw-line,
+.mw-detail,
+.mw-settings,
+.mw-item,
+.mw-columns h3,
+.mw-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mw-line {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.mw-name {
+  flex: 1 1 155px;
+  min-width: 0;
+}
+.mw-line .st-link {
+  flex: none;
+}
+.mw-detail {
+  padding-inline-start: 27px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mw-detail small {
+  font-variant-numeric: tabular-nums;
+}
+.mw-meter {
+  display: block;
+  background: color-mix(in srgb, var(--muted) 16%, transparent);
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mw-meter i {
+  display: block;
+  background: var(--cyan);
+  height: 100%;
+  border-radius: inherit;
+}
+.mw-detail .mw-meter {
+  flex: 1 1 70px;
+}
+dialog.st-modal fieldset.mw-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 1.8dvh, 22px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mw-editor :is(h3, p) {
+  margin: 0;
+}
+.mw-editor :is(.mw-blank, small:not(.st-warn)) {
+  color: var(--dialog-note);
+}
+.mw-summary {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, 1fr);
+  align-items: center;
+  background: linear-gradient(112deg, color-mix(in srgb, var(--cyan) 11%, transparent), var(--dialog-wash));
+  border-radius: 12px;
+  padding: 17px 0;
+}
+.mw-summary > div {
+  display: grid;
+  gap: 4px;
+  padding-inline: clamp(16px, 1.6vw, 30px);
+}
+.mw-summary > div + div {
+  border-inline-start: 1px solid var(--dialog-rule);
+}
+.mw-summary strong {
+  font-size: clamp(23px, 1.6vw, 32px);
+  line-height: 1.22;
+  color: var(--dialog-title);
+}
+.mw-summary strong.st-warn,
+.mw-editor small.st-warn {
+  color: var(--amber, #ffcd77);
+}
+.mw-summary strong span {
+  font-size: 0.64em;
+  color: var(--dialog-note);
+}
+.mw-summary .mw-progress {
+  gap: 9px;
+}
+.mw-progress .st-between {
+  align-items: baseline;
+}
+.mw-progress strong,
+.mw-done {
+  color: var(--cyan);
+}
+.mw-settings,
+.mw-columns h3 {
+  justify-content: space-between;
+}
+.mw-settings {
+  flex-wrap: wrap;
+}
+.mw-settings > div {
+  flex: 1 1 270px;
+}
+.studio .mw-settings label {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  color: var(--dialog-note);
+  font-size: 0.92em;
+  max-width: 100%;
+}
+.studio.st-modal .mw-settings label select {
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
+}
+.mw-editor :is(.mw-settings, .mw-item, .st-actions) small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.mw-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.1vw, 38px);
+  border-top: 1px solid var(--dialog-rule);
+  padding-top: 16px;
+}
+.mw-columns > section {
+  min-width: 0;
+}
+.mw-columns h3 {
+  font-size: 1.04em;
+  color: var(--dialog-title);
+  margin-bottom: 10px;
+  gap: 9px;
+}
+.mw-columns h3 svg {
+  color: var(--cyan);
+}
+.mw-columns h3 small {
+  margin-inline-start: auto;
+  font-weight: 450;
+}
+.mw-scroll {
+  max-height: clamp(160px, 32dvh, 412px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #325569 transparent;
+  padding: 3px;
+}
+.mw-columns section:first-child .mw-scroll {
+  max-height: clamp(205px, calc(32dvh + 47px), 459px);
+}
+.mw-item {
+  width: 100%;
+  padding: 11px 5px;
+  text-align: start;
+  min-height: 54px;
+}
+.mw-item + :is(.mw-item) {
+  border-top: 1px solid var(--dialog-rule);
+}
+.mw-item > :is(span, div) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mw-item svg {
+  flex: none;
+}
+.mw-item .st-link {
+  justify-content: start;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  padding: 0;
+  min-height: 0;
+}
+.mw-item .st-icon {
+  flex: none;
+}
+.studio button.mw-add {
+  background: transparent;
+  color: var(--dialog-title);
+  border: 0;
+  border-bottom: 1px solid var(--dialog-rule);
+  box-shadow: none;
+  border-radius: 0;
+  font: inherit;
+  white-space: normal;
+  cursor: pointer;
+}
+.studio button.mw-add:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.mw-add:enabled svg {
+  color: var(--cyan);
+}
+.mw-search {
+  position: relative;
+  color: var(--dialog-note);
+  margin-bottom: 4px;
+}
+.mw-search svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  pointer-events: none;
+}
+dialog.studio.st-modal .mw-search input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  padding-inline-start: 36px;
+}
+.mw-editor .mw-blank {
+  padding: 24px 12px;
+  text-align: center;
+  background: var(--dialog-wash);
+  border-radius: 10px;
+}
+.mw-editor .st-actions {
+  padding-top: 14px;
+  border-top: 1px solid var(--dialog-rule);
+  margin: 0;
+}
+.mw-editor .st-actions > div {
+  flex: 1 1 230px;
+}
+@media (hover: hover) {
+  .studio button.mw-add:enabled:hover {
+    background-color: var(--dialog-wash);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio button.mw-add {
+    transition:
+      transform 150ms ease-out,
+      background-color 120ms ease-out;
+  }
+  .studio button.mw-add:enabled:active {
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio button.mw-add {
+    transition: opacity 120ms ease-out;
+  }
+  .studio button.mw-add:enabled:active {
+    opacity: 0.8;
+  }
+}
+@media (max-height: 800px) and (min-width: 860px) {
+  .mw-summary {
+    padding: 11px 0;
+  }
+  dialog.st-modal:has(> .mw-editor) {
+    padding: 14px 20px;
+    max-height: 94dvh;
+  }
+  .mw-columns {
+    padding-top: 11px;
+  }
+  .mw-scroll {
+    max-height: 26dvh;
+  }
+  .mw-columns section:first-child .mw-scroll {
+    max-height: calc(26dvh + 47px);
+  }
+}
+@media (max-width: 859px) {
+  .mw-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mw-summary {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 15px;
+  }
+  .mw-summary > div:nth-child(3) {
+    border: 0;
+  }
+  .mw-summary > div {
+    padding-inline: 10px;
+  }
+  .studio .mw-settings label {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mw-progress .st-between {
+    flex-direction: column-reverse;
+    gap: 0;
+  }
+  .mw-editor .st-actions {
+    flex-wrap: wrap;
+  }
+}

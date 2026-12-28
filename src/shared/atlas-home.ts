@@ -16,3 +16,15 @@ export const homeDeadlineCommandSchema = z.discriminatedUnion('action', [
 export type HomeDeadline = z.infer<typeof homeDeadlineSchema>;
 export type HomeDeadlinesState = z.infer<typeof homeDeadlinesSchema>;
 export type HomeDeadlineCommand = z.infer<typeof homeDeadlineCommandSchema>;
+
+export const workZone = z
+  .string()
+  .max(100)
+  .refine((zone) => {
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: zone });
+      return true;
+    } catch {
+      return false;
+    }
+  });

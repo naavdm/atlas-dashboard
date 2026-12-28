@@ -1,0 +1,24 @@
+.project-repository {
+  overflow-wrap: anywhere;
+}
+.project-repository > summary {
+  gap: 12px;
+  min-height: 44px;
+}
+.project-repository > summary > svg {
+  flex: none;
+}
+.project-repo-summary {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.project-repo-summary .st-between {
+  align-items: baseline;
+}
+.project-detail [id^="repo-options-"]:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: 2px;
+}

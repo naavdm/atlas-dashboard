@@ -1,0 +1,306 @@
+.st-task-tools {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.st-bulk {
+  align-items: end;
+  padding-block: 10px;
+}
+.st-task {
+  gap: 9px;
+  min-height: 54px;
+}
+.st-box {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 34px;
+}
+.st-box span {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #3888a6;
+  background: #03131f;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+}
+.st-box[aria-checked="true"] span {
+  background: #1cdbd3;
+  color: #042133;
+}
+.st-task-content {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  min-height: 38px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.st-task-content small {
+  max-width: 37%;
+  text-align: right;
+}
+.st-task[data-done="true"] strong {
+  text-decoration: line-through;
+  color: #85a6b8;
+}
+.st-task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  color: #8ab0c2;
+  font-size: var(--type-meta);
+}
+.st-task-meta > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.st-task-meta [data-priority="high"] {
+  color: #ffcb80;
+}
+.st-task-meta [data-priority="urgent"] {
+  color: #ff928f;
+}
+.st-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.st-kanban section {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  min-height: 140px;
+}
+.st-kanban-card {
+  padding: 0 10px;
+  background: #07212e;
+  border: 1px solid #174254;
+  border-radius: 8px;
+  margin-top: 8px;
+  cursor: grab;
+}
+.st-kanban-card .st-task-content {
+  display: grid;
+  gap: 6px;
+}
+.st-kanban-card .st-task-content small {
+  text-align: left;
+  max-width: 100%;
+}
+.st-kanban-card .st-chevron {
+  display: none;
+}
+.st-options {
+  max-height: 200px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@container studio (max-width:890px) {
+  .st-kanban {
+    grid-template-columns: 1fr;
+  }
+  .st-task-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container studio (max-width:550px) {
+  .st-task-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-task-content {
+    display: grid;
+    gap: 4px;
+  }
+  .st-task-content small {
+    text-align: left;
+    max-width: 100%;
+  }
+  .st-chevron {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  .st-task-content:hover strong {
+    color: #71e6ff;
+  }
+  .st-box:enabled:hover span {
+    border-color: #24defb;
+  }
+}
+@container studio (min-width:891px) {
+  .st-task-tools[data-tags="true"] {
+    grid-template-columns: 1.75fr repeat(4, minmax(0, 1fr));
+  }
+}
+.st-task-groups section {
+  padding-block: 14px;
+}
+.st-task-groups[data-timeline="true"] section {
+  position: relative;
+  padding-left: 22px;
+  border-left: 1px solid #185872;
+  margin-left: 5px;
+}
+.st-task-groups[data-timeline="true"] section:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 20px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #20c6e8;
+  box-shadow: 0 0 9px #1ce2fe66;
+}
+
+/* Keep everyday views close. All other views remain available in the picker. */
+.st-quick-views,
+.st-quick-views button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.st-quick-views {
+  flex-wrap: wrap;
+}
+.st-quick-views button {
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+.st-quick-views button span {
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+}
+.studio .st-task-tabs .st-quick-views select {
+  width: auto;
+  min-height: 36px;
+  border-color: transparent;
+  color: var(--muted);
+}
+.studio .st-quick-views :is([aria-pressed="true"], [data-current="true"]) {
+  border-color: #128098;
+  background: #073041;
+  color: var(--cyan);
+}
+@media (hover: hover) {
+  .st-quick-views button:hover {
+    background: #0a2533;
+    color: var(--bright);
+  }
+  .task-list-panel .st-task:hover {
+    background: #0c324532;
+  }
+}
+.st-task-tabs {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.st-task-tabs .st-task-mobile-view {
+  display: none;
+}
+.studio .task-list-panel .st-task-tools[data-filters] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.st-task-tools[data-filters="false"] > label {
+  display: none;
+}
+.st-task-tools .st-search {
+  min-width: 0;
+}
+.st-task-tools .st-search > input {
+  min-width: 0;
+}
+.studio .task-list-panel .st-task-tools .st-filter-toggle {
+  min-height: 40px;
+}
+.studio .task-list-panel .st-task-tools[data-filters="true"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+}
+.st-task-tools[data-filters="true"] .st-search {
+  grid-column: 1/-2;
+}
+.studio .task-extra {
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+}
+.task-extra summary {
+  color: var(--cyan);
+  cursor: pointer;
+  padding: 6px 0;
+}
+.task-extra[open] .st-fields {
+  margin: 10px 0;
+}
+.studio .task-due {
+  background: #083445;
+  padding: 2px 9px;
+  border-radius: 5px;
+  width: fit-content;
+}
+.studio .task-list-panel .st-task-content strong {
+  font-size: 1.04em;
+}
+.studio .task-list-panel .st-task-meta {
+  margin-top: 3px;
+}
+@container studio (max-width:890px) {
+  .st-quick-views {
+    display: none;
+  }
+  .st-task-tabs .st-task-mobile-view {
+    display: block;
+    width: auto;
+    flex: 1;
+    min-width: 110px;
+  }
+  .studio .task-list-panel .st-task-tools[data-filters="true"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .st-task-tools[data-filters="true"] > label {
+    grid-column: 1/-1;
+  }
+}
+@container studio (max-width:550px) {
+  .st-title:has(+ .task-list-panel) {
+    gap: 8px;
+  }
+  .st-title:has(+ .task-list-panel) .st-tools {
+    gap: 5px;
+  }
+  .st-title:has(+ .task-list-panel) .st-icon {
+    min-width: 32px;
+    width: 32px;
+  }
+  .studio .task-list-panel {
+    padding: 11px;
+    gap: 8px;
+  }
+  .st-task-tabs {
+    padding-bottom: 8px;
+  }
+  .studio .task-list-panel .st-task-tools .st-filter-toggle {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .studio .task-list-panel .st-task {
+    align-items: start;
+    gap: 6px;
+  }
+  .studio .task-list-panel .st-task .st-box {
+    min-height: 28px;
+    min-width: 28px;
+  }
+}

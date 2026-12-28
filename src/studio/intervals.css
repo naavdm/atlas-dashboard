@@ -1,0 +1,89 @@
+.interval-top,
+.interval-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.interval-top > label,
+.interval-scope > label {
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 232px;
+}
+.interval-top .st-source-note {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.interval-top select,
+.interval-scope > label :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.interval-scope > .st-tools {
+  align-self: end;
+  min-height: 40px;
+  gap: 16px;
+}
+.studio .interval-point[aria-pressed="true"] {
+  color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+}
+@container studio (min-width:756px) {
+  .interval-view {
+    grid-template-rows: auto 1fr;
+    column-gap: calc(var(--gap) * 2);
+  }
+  .interval-view > .interval-details {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@container studio (max-width:755px) {
+  .interval-details {
+    border-block: 1px solid var(--line);
+    padding-block: 14px;
+  }
+  .interval-top > label,
+  .interval-scope > label {
+    flex-grow: 1;
+  }
+}
+.interval-rows .grow {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.interval-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.interval-key {
+  color: var(--muted);
+  font-weight: normal;
+  max-width: min(100%, 12ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interval-rows > button > strong,
+.interval-point > strong {
+  max-width: 42%;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.interval-track {
+  display: block;
+  background: var(--line);
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 3px;
+}
+.interval-track > span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  border-radius: inherit;
+}

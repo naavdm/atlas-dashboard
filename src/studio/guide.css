@@ -1,0 +1,107 @@
+.st-guide,
+.st-guide article,
+.st-guide-list {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.st-guide {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.st-guide article {
+  color: #b6d4e4;
+}
+.st-guide-path {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px;
+}
+.st-guide-list {
+  gap: 0;
+  margin: 0;
+}
+.st-guide-list > div {
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 14px;
+  border-top: 1px solid var(--line);
+}
+.st-guide .st-guide-list dt {
+  color: var(--bright);
+}
+.st-guide .st-guide-list dd,
+.st-guide p {
+  margin: 0;
+}
+.st-guide :is(ul, ol) {
+  padding-left: 1.35em;
+  margin: 0;
+}
+.st-guide li + li,
+.st-guide dd p + p {
+  margin-top: 8px;
+}
+.st-guide li::marker {
+  color: var(--cyan);
+}
+.st-guide .st-link {
+  max-width: 100%;
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: #347186;
+  text-underline-offset: 3px;
+}
+.st-guide :is(a, button).st-link svg {
+  vertical-align: middle;
+}
+.st-guide article h3 {
+  font-size: 1.35em;
+}
+.st-guide-hit {
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  background: #041824;
+  border-radius: 7px;
+}
+.st-guide-hit span {
+  color: #81c7dc;
+  font-size: var(--type-meta);
+}
+.st-guide-hit svg {
+  grid-area: 1/2/3/3;
+  align-self: center;
+}
+.st-guide-hit:hover {
+  border-color: #3a8097;
+}
+.st-guide code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.86em;
+  color: #9be0f5;
+}
+.st-guide pre {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 0;
+  background: #020e16;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .st-guide-path,
+  .st-guide-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .st-guide .st-btn {
+    padding-inline: 8px;
+  }
+}

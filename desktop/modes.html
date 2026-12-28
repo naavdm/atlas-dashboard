@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Atlas Dashboard</title>
+<link rel="stylesheet" href="modes.css">
+<script src="setup.js" defer></script>
+</head>
+<body>
+<header><img alt="" src="dist/web/atlas/icon.svg">Atlas Dashboard</header>
+<main>
+<section>
+<aside aria-hidden="true"><img src="dist/web/atlas/brand/atlas-wordmark.svg" alt=""></aside>
+<article>
+<div class="top"><button id="back" class="link" hidden>← All modes</button><button id="cancel" class="link" hidden>Cancel</button></div>
+<div id="chooser">
+<small>WORKSPACE SETUP</small>
+<h1>Where will you work?</h1>
+<p>Choose how Atlas saves and shares your work. You can change this later in the Atlas menu.</p>
+<div class="cards">
+<button class="card" id="standalone"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span><b>Standalone</b>Keep your workspace on this computer. Works offline.</span></button>
+<button class="card" id="host"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2M6 17.5h2"/></svg><span><b>Host a workspace</b>Share a separate workspace with your approved devices.</span></button>
+<button class="card" id="connect"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span><b>Connect to a host</b>Open your shared workspace from another computer.</span></button>
+</div>
+<p class="hint">Hosting and connecting use Tailscale. Local workspaces stay separate.</p>
+</div>
+<div id="join" hidden>
+<small>CONNECTED MODE</small>
+<div id="finder">
+<h1>Choose your Atlas Host</h1>
+<p>Find a shared workspace on your Tailscale account. Your local workspace stays on this computer.</p>
+<div class="found"><span id="summary" role="status"></span><button class="link" id="scan">Refresh</button></div>
+<div id="hosts"></div>
+<details id="manual"><summary>Use a private address</summary>
+<label for="url">Atlas Host address</label>
+<input id="url" type="url" autocomplete="off" placeholder="https://computer.example.ts.net:8461/" maxlength="240" spellcheck="false">
+<button class="primary" id="open">Connect to workspace</button>
+</details>
+<p class="hint" id="approval"></p>
+</div>
+<div id="pairing" hidden>
+<h1 id="pair-title"></h1>
+<p id="pair-detail"></p>
+<div id="digits" hidden></div>
+<p class="hint" id="pair-help"></p>
+<button class="primary" id="pair-action"></button>
+</div>
+</div>
+<div id="share" hidden>
+<small>ATLAS HOST</small>
+<h1 id="hostTitle">Host on this computer</h1>
+<p id="shareInfo">Keep Atlas and Tailscale open so other devices can reach this workspace. Closing the app stops sharing.</p>
+<div id="ready" hidden>
+<label for="port">Private address</label>
+<div class="address"><span id="domain"></span><input id="port" type="number" min="1024" max="65535" value="8461" aria-label="HTTPS port"></div>
+<label>Allow full workspace access</label>
+<div id="devices"></div>
+<p class="hint">Only approve devices you trust. Your standalone data stays separate.</p>
+<button class="primary" id="start">Start hosting</button>
+</div>
+<button id="retry" hidden class="primary">Check Tailscale again</button>
+</div>
+<p id="status" role="status" hidden></p>
+</article>
+</section>
+</main>
+</body></html>

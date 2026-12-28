@@ -1,0 +1,217 @@
+.dr-time {
+  border-block: 1px solid var(--dialog-rule);
+  padding: 5px 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dr-time .dp-between {
+  gap: 2px 8px;
+}
+.dr-time .dp-between strong,
+.dr-time .st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+.dr-time .dp-between svg {
+  color: var(--cyan);
+}
+.dr-time-bar {
+  display: flex;
+  height: 6px;
+  gap: 2px;
+  margin: 4px 0 7px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.dr-time-bar i {
+  border-radius: 2px;
+}
+dialog.st-modal .dr-time details > summary {
+  gap: 9px;
+  min-height: 38px;
+  padding: 5px 6px;
+  margin-inline: -4px;
+  border-radius: 9px;
+  font-size: 0.94em;
+}
+dialog.st-modal .dr-time details > summary::after {
+  margin-left: 4px;
+}
+.dr-time summary i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+.dr-time :is(summary, li) > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.dr-time :is(summary, li) > small {
+  font-size: 0.94em;
+  white-space: nowrap;
+}
+.dr-time ul {
+  padding: 4px 12px;
+  margin: 0 0 6px 12px;
+  list-style: none;
+  background: var(--dialog-wash);
+  border-radius: 10px;
+}
+.dr-time li {
+  display: flex;
+  align-items: baseline;
+  padding-block: 7px;
+  gap: 8px;
+  font-size: 0.9em;
+}
+.dr-time li + li {
+  border-top: 1px solid var(--dialog-rule);
+}
+.dr-time + .dp-current {
+  margin-top: -10px;
+}
+
+dialog.st-modal .dr-time details > summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  dialog.st-modal .dr-time details > summary:hover {
+    background: var(--dialog-wash);
+  }
+}
+.dr-time .dr-select {
+  background: var(--dialog-wash);
+  padding: 4px 10px 8px;
+  border-radius: 12px;
+}
+.dr-time .dr-select .dr-check {
+  gap: 10px;
+  padding: 8px;
+  font-size: 0.92em;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.dr-time .dr-select .dr-check > small {
+  white-space: nowrap;
+}
+.dr-time .dr-select .dp-label,
+.dr-receipt span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dr-receipt {
+  font-size: 0.92em;
+  padding: 4px 10px;
+  background: var(--dialog-wash);
+  border-radius: 10px;
+}
+.dr-destination :is(label, select, .dp-head div) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.dr-destination .dp-head small {
+  display: block;
+  color: var(--dialog-note);
+}
+.dr-destination .st-actions {
+  justify-content: space-between;
+}
+
+.dr-comparison {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+dialog.st-modal .dr-comparison > summary {
+  border-radius: 10px;
+  padding: 6px 5px;
+}
+.dr-comparison summary svg {
+  flex: none;
+  color: var(--cyan);
+}
+.dr-comparison summary > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.dr-comparison summary > .st-warn {
+  font-size: 0.88em;
+}
+.dr-comparison summary small {
+  font-weight: 400;
+}
+.dr-comparison summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .dr-comparison summary:hover {
+    background: var(--dialog-wash);
+  }
+}
+.dr-breakdown {
+  background: var(--dialog-wash);
+  border-radius: 12px;
+  padding: 4px 14px 12px;
+  margin-top: 6px;
+  font-size: 0.94em;
+}
+.dr-breakdown ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.dr-breakdown li {
+  padding-block: 10px;
+}
+.dr-breakdown li + li,
+.dr-breakdown ul + .dp-between {
+  border-top: 1px solid var(--dialog-rule);
+}
+.dr-breakdown .dp-between {
+  gap: 2px 8px;
+}
+.dr-breakdown .dp-between > span:first-child {
+  flex: 1 1 45%;
+  color: var(--dialog-title);
+}
+.dr-breakdown > .dp-between {
+  padding-top: 6px;
+}
+.dr-breakdown > small {
+  margin-top: 6px;
+}
+.dr-estimate-bar {
+  display: flex;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--dialog-rule);
+  overflow: hidden;
+  margin-block: 6px;
+}
+.dr-estimate-bar > div {
+  background: var(--cyan);
+}
+.dr-estimate-bar .dr-over {
+  flex: 1;
+  background: #ffd184;
+}
+.dr-breakdown .dr-missing {
+  border-top: 1px solid var(--dialog-rule);
+}
+.dr-breakdown .dr-missing summary > span:first-child {
+  flex: 1;
+}
+.dr-breakdown .dr-missing summary > span:last-child {
+  white-space: nowrap;
+}
+.dr-breakdown .dr-missing > summary::after {
+  margin-left: 2px;
+}
+.dr-breakdown .dr-missing li {
+  padding: 5px 8px;
+}

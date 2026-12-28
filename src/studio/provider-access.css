@@ -1,0 +1,52 @@
+.st-access {
+  gap: 12px;
+}
+.st-access-list {
+  display: grid;
+  gap: 8px;
+}
+.studio .st-access-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: start;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cyan) 5%, transparent);
+  padding: 14px;
+  gap: 12px;
+  color: inherit;
+  min-height: 48px;
+}
+.studio .st-access-choice:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--cyan) 11%, transparent);
+}
+.st-access-choice svg {
+  color: var(--cyan);
+}
+.st-access-choice :is(strong, small) {
+  display: block;
+}
+.st-access-choice small {
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.st-access-choice .st-access-note {
+  color: var(--bright);
+}
+.studio .st-access-back {
+  align-self: flex-start;
+  align-items: center;
+  text-align: start;
+  padding-inline-start: 0;
+}
+@media (max-width: 440px), (max-height: 720px) {
+  .studio .st-access-choice {
+    gap: 8px;
+    padding: 11px 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-access-choice {
+    transition: background-color 140ms ease;
+  }
+}

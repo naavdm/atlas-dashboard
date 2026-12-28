@@ -1,0 +1,89 @@
+.tw-dialog:has(.ws) { width:min(524px,calc(100vw - 20px));max-height:calc(100dvh - 26px);padding:clamp(14px,4vw,23px) }
+.tw-dialog .ws { font-size:16px }
+.tw-dialog .ws button { transition:background-color .15s,color .15s,transform .15s ease-out }
+.ws-status,.ws-steps,.ws-heading,.ws-summary,.ws-finish,.ws-android summary,.ws-android a { display:flex;align-items:center;gap:10px }
+.ws-status { border-bottom:1px solid #163847;padding-bottom:13px }
+.ws-status>div { flex:1 }
+.ws-status strong,.ws-methods strong { display:block;color:#b9dbe9 }
+.ws small { display:block;color:#88b1c6;font-size:14px;line-height:1.26 }
+.ws-mark { width:28px;height:28px;flex:none }
+.tw-dialog .ws-status button { font-size:14px }
+.ws-confirm { padding:0 0 12px;border-bottom:1px solid #163847 }
+.ws-confirm button { margin:9px 6px 0 0 }
+.ws-confirm button:last-child { color:#ffb19b;border-color:#805146 }
+.ws-steps { padding:0;gap:7px;list-style:none;margin:17px 0 19px;font-size:14px }
+.ws-steps li { display:flex;align-items:center;gap:6px;color:#7193a6 }
+.ws-steps li:not(:last-child) { flex:1 }
+.ws-steps li:not(:last-child)::after { content:"";height:1px;background:#1a4354;flex:1;margin-left:2px }
+.ws-steps span { display:grid;place-items:center;width:22px;height:22px;flex:none;font-variant-numeric:tabular-nums;border:1px solid #244659;border-radius:50% }
+.ws-steps [data-reached=true] { color:#24d9ed }
+.ws-steps [data-reached=true] span { border-color:#158496;background:#073549 }
+.ws-steps [aria-current=step] span { background:#35e4fa;color:#022133;border-color:transparent }
+.ws-heading { min-height:32px }
+.ws-heading h3 { font-size:21px;line-height:1.16;color:#c6e8f5;flex:1;outline:none }
+.tw-dialog .ws-heading button { padding:5px;width:34px;min-height:34px }
+.ws-providers { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 }
+.tw-dialog .ws-providers button { padding:12px 4px;gap:9px;min-height:90px;flex-direction:column;text-align:center;
+  line-height:1.15;font-size:15px;letter-spacing:.008em;color:#aed3e3;border-color:#184256;
+  background:linear-gradient(145deg,#0c30418a,transparent 70%) #061c29;border-radius:9px }
+.ws-providers .ws-mark { width:31px;height:31px }
+.tw-dialog .ws-providers button:enabled:hover,.tw-dialog .ws-methods button:enabled:hover { color:#c6f4ff;background-color:#08394a;border-color:#1ac6db }
+.tw-dialog .ws-methods { display:grid;gap:8px;margin-block:15px 10px }
+.tw-dialog .ws-methods button { justify-content:flex-start;text-align:left;gap:12px;padding:12px;border-radius:9px;line-height:1.2 }
+.ws-methods button span { flex:1;overflow-wrap:anywhere }
+.ws-methods small { margin-top:4px }
+.ws-methods button svg { width:17px;height:17px;color:#79a6b8;flex:none }
+.ws-methods button svg:first-child { width:21px;height:21px;color:#2cdcf0 }
+.tw-dialog .ws-demo { width:100%;margin-top:5px;color:#57dff2;border:none;background:none }
+.ws-android { border-bottom:1px solid #163847;padding-bottom:6px }
+.ws-android summary { cursor:pointer;min-height:38px;list-style:none;color:#aed3e3 }
+.ws-android summary svg:last-child { margin-left:auto }
+.ws-android[open] summary svg:last-child { transform:rotate(180deg) }
+.ws-android ol { color:#99bbcd;font-size:15px;margin:4px 0 8px;padding-left:22px }
+.ws-android li+li { margin-top:6px }
+.ws-android a { color:#60e5ed;font-size:15px;padding-block:8px }
+.ws-summary { margin-top:10px;font-size:15px;color:#5ee1c2 }
+.ws-readings { display:flex;flex-direction:column;gap:5px;max-height:clamp(140px,40dvh,350px);overflow-y:auto;
+  padding:4px;margin:11px -4px 13px;scrollbar-gutter:stable }
+.tw-dialog .ws-readings button { padding:7px 12px;gap:10px;justify-content:flex-start;text-align:left;border-radius:7px;line-height:1.2 }
+.ws-readings button>span { width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #387286;border-radius:6px;font-size:14px }
+.ws-readings button>strong { margin-left:auto;font-size:17px;color:#b4d7e5;text-align:right }
+.ws-readings [aria-pressed=true] span { color:#012333;background:#48e4f8;border-color:transparent }
+.tw-dialog .ws-readings [aria-pressed=true] { border-color:#13728a }
+.ws-finish { justify-content:space-between;font-size:15px;border-top:1px solid #163847;padding-top:14px }
+.ws-finish button { min-height:40px }
+.tw-dialog .tw-error { position:sticky;bottom:0;background:#241e1a;border:1px solid #73533e;padding:9px;border-radius:7px }
+@media(max-width:440px){
+  .tw-dialog .ws-providers button { font-size:14px;min-height:85px;padding:8px 4px }
+  .ws-providers { gap:6px }
+  .ws-steps { gap:4px;font-size:13px }
+  .ws-steps li { gap:4px }
+  .ws-steps span { width:19px;height:19px }
+  .ws-heading h3 { font-size:19px }
+  .ws-status { gap:6px;flex-wrap:wrap }
+  .ws-status .ws-mark { width:21px;height:21px }
+  .ws-status .ws-mark+div { min-width:105px }
+  .tw-dialog .ws-status button { padding:6px;min-width:30px }
+  .ws-readings button>strong { font-size:15px }
+  .tw-dialog .ws-readings button { padding:7px;gap:7px }
+}
+@media (max-width:350px) {
+  .ws-status .ws-mark { display:none }
+  .tw-dialog .ws-providers button {font-size:13px}
+  .ws-steps li:not(:last-child)::after { margin-left:0 }
+  .tw-dialog .ws-steps li {flex:1;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+  .tw-dialog .ws-steps li:not(:last-child)::after {display:none}
+}
+@media (pointer:coarse) {
+  .tw-dialog .ws button,.tw-dialog .ws-android summary { min-height:44px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tw-dialog[open] .ws-heading { animation:ws-in .22s cubic-bezier(.2,0,0,1) }
+}
+@keyframes ws-in { from {opacity:0;transform:translateY(4px)} }
+.ws .ws-permission{margin:8px 0 16px}
+.ws .ws-permission p, .ws .ws-private small{line-height:1.55}
+.ws .ws-private{margin:14px 0;padding:12px 14px;background:#0619258c;border-radius:12px}
+.ws .ws-private label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:36px;color:#c5e1ed}
+.ws .ws-private input{accent-color:var(--cyan);height:18px;width:18px;flex-shrink:0}
+.ws .ws-private small,.ws .ws-permission small{font-size:13px;color:#9ebccd}

@@ -1,0 +1,58 @@
+const { run, expect, assert } = require("./harness.cjs");
+run(async ({ p, visit, button, label, shot, get, ep, ready, restart }) => {
+  const combo = (name) => p.getByRole("combobox", { name, exact: true });
+  const nav = (name) => p.getByRole("link", { name, exact: true }).click();
+  await visit("/#projects");
+  await button("New project").click();
+  await label("Project name").fill("Orbit");
+  await combo("Progress method").selectOption("agent");
+  for (const [i, title] of ["Build", "Verify"].entries()) {
+    await button("Add milestone").click();
+    await label("Milestone " + (i + 1)).fill(title);
+  }
+  await button("Save project").click();
+  await p.getByRole("checkbox", { name: /Build/ }).click();
+  await expect(p.getByRole("checkbox", { name: /Build/ })).toBeChecked();
+  await nav("Goals");
+  await button("New goal").click();
+  await label("Goal title").fill("Ready to release");
+  await combo("How to measure").selectOption("project");
+  await combo("Tracked project").selectOption("Orbit");
+  await label("Target").fill("80");
+  await button("Save goal").click();
+  await expect(p.getByText("Awaiting project evidence")).toBeVisible();
+  await button("Open Orbit").click();
+  await button("Edit project").click();
+  await label("Project name").fill("Orbit II");
+  await combo("Progress method").selectOption("weighted");
+  await label("Weight 1").fill("2");
+  await label("Weight 2").fill("3");
+  await button("Save project").click();
+  await p.getByText("40%", { exact: true }).first().waitFor();
+  await nav("Goals");
+  await p.getByText("Ready to release", { exact: true }).click();
+  await p.getByText("50%", { exact: true }).first().waitFor();
+  await restart();
+  await p.reload();
+  await ready();
+  await button("Open Orbit II").waitFor();
+  await expect(p.getByText("50%", { exact: true }).first()).toBeVisible();
+  await shot("tracked");
+  const g = (await get(ep("planner"))).goals[0].data;
+  assert.equal(g.source, "project");
+  assert.equal(g.project, "Orbit II");
+  await button("All goals").click();
+  await button("New goal").click();
+  await label("Goal title").fill("Focused week");
+  await combo("How to measure").selectOption("focus");
+  await p.getByLabel("Count from").fill("2026-03-10");
+  await label("Target date").fill("2026-03-09");
+  assert(!(await label("Target date").evaluate((e) => e.checkValidity())));
+  await label("Target date").fill("2026-03-18");
+  await button("Save goal").click();
+  await expect(p.getByText(/Includes saved time for all projects. Overlapping minutes count once. Starting/)).toBeVisible();
+  console.log("Evidence gaps, weighted project goal, rename, restart and date window passed");
+}).catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

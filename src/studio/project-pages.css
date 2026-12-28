@@ -1,0 +1,50 @@
+.project-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  grid-column: 1 / -1;
+  justify-content: center;
+  scroll-margin-top: 12px;
+}
+.project-pages button,
+.project-pages select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 7px;
+  min-height: 34px;
+  color: inherit;
+  font: inherit;
+  font-size: var(--type-meta);
+  background: transparent;
+}
+.project-pages button {
+  min-width: 34px;
+  border: 0;
+}
+.project-pages button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+.project-pages button[aria-disabled="false"]:hover {
+  background: #32c5ed15;
+  color: var(--accent, #65e5ff);
+}
+.pr-cards .project-pages select {
+  min-width: 0;
+  width: auto;
+  border: 1px solid #18506a;
+  color-scheme: dark;
+}
+@media (pointer: coarse) {
+  .project-pages :is(button, select) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .pr-cards .project-pages select {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,203 @@
+.studio .usage-controls {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.studio .usage-controls .st-search {
+  margin-left: auto;
+}
+.studio .usage-controls .usage-date-picker {
+  display: none;
+}
+.studio .usage-controls .usage-extra {
+  width: auto;
+}
+.studio .usage-extra[data-active="true"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.usage-quota-jump strong {
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.usage-quota-detail {
+  scroll-margin-top: 24px;
+}
+.usage-values > button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.usage-trend-summary,
+.usage-reference,
+.usage-chart-note {
+  display: grid;
+  gap: 5px;
+}
+.usage-reference {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--panel-raised, #092330);
+}
+.usage-trend-summary strong {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(23px, 1.9vw, 34px);
+}
+.usage-change {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--cyan);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+}
+.st-chart-interact[data-interactive] {
+  cursor: pointer;
+}
+.usage-values {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.usage-values > button {
+  text-align: left;
+  display: grid;
+  align-content: start;
+  font-variant-numeric: tabular-nums;
+  border-radius: 8px;
+  padding: 10px 12px;
+  gap: 6px;
+}
+.usage-values > button small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.usage-values > button:not(:disabled):is(:hover, :focus-visible),
+.usage-values > button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+  color: var(--cyan);
+}
+.usage-record-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  scroll-margin-top: 24px;
+}
+.studio .usage-clock-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+@container studio (max-width:860px) {
+  .usage-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container studio (max-width:630px) {
+  .studio .usage-controls .st-segments,
+  .studio .usage-controls .usage-extra {
+    display: none;
+  }
+  .studio .usage-controls .usage-date-picker {
+    display: block;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 152px;
+  }
+  .studio .usage-controls .st-search {
+    max-width: 100%;
+    margin-left: 0;
+  }
+  .usage-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container studio (max-width:510px) {
+  .studio .usage-controls .st-search {
+    flex-basis: 100%;
+  }
+}
+.session-link-view .sl-assignment {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.session-link-view .sl-assignment .st-tools {
+  margin-top: 3px;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.session-link-view .sl-assignment button {
+  min-height: 34px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .session-link-view .sl-assignment button {
+    min-height: 42px;
+  }
+}
+/* Keep Apply in reach when the field list grows. In short landscape
+   windows let the entire dialog scroll instead of nesting a tiny list. */
+@media (min-height: 530px) {
+  .studio.st-modal[open]:has(> .usage-filter-form) {
+    display: flex;
+    flex-direction: column;
+  }
+  .st-modal:has(> .usage-filter-form) > header,
+  .usage-filter-form > :not(.usage-filter-fields) {
+    flex: none;
+  }
+  .usage-filter-form {
+    min-height: 0;
+  }
+  .usage-filter-fields {
+    min-height: 120px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 5px 8px;
+    margin: -5px -8px;
+    scroll-padding-block: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .usage-filter-fields > * {
+    flex-shrink: 0;
+  }
+}
+
+.usage-counter-dates {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.usage-counter-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding: 7px 0;
+  gap: 6px;
+}
+.usage-counter-day strong {
+  color: var(--cyan);
+}
+.usage-counter-day span {
+  grid-column: 1 / -1;
+  background: #153849;
+  height: 4px;
+  border-radius: 4px;
+}
+.usage-counter-day i {
+  display: block;
+  background: var(--cyan);
+  border-radius: inherit;
+  height: 100%;
+}

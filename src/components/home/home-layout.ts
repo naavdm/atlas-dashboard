@@ -1,15 +1,21 @@
-import { upgradeLayout } from "@shared/atlas-home-preferences";
+import { upgradeLayout, validGeometry, type HomeGeometry } from "@shared/atlas-home-preferences";
 import { starterHome } from "@shared/atlas-setup";
 import {
   type WidgetSettings,
   defaultSetting,
   validSettings,
-  settingChoices,
+  appearance,
+  contentControls,
+  controlValue,
   homeProfiles,
   homeColumns,
   homeWidgetIds,
 } from "@shared/atlas-home-preferences";
+import { cards, cardMap } from "@shared/cards";
 export const widgets = {
+  ...cardMap((id) => cards[id].title),
+  calendar: "Calendar",
+  twin: "Digital Twin",
   projects: "Projects",
   todos: "To-dos",
   custom: "My widget",
@@ -26,6 +32,7 @@ export type Column = (typeof columns)[number];
 export const sizes = ["small", "medium", "large"] as const;
 export type Size = (typeof sizes)[number];
 export type Layout = {
+  geometry?: HomeGeometry;
   settings?: WidgetSettings;
   lanes: Record<Column, Widget[]>;
   hidden: Widget[];
@@ -37,7 +44,13 @@ export function setWidgetChoices(layout: Layout, id: Widget, choices: string[]):
   const { settings, ...grid } = layout;
   const next = { ...settings, [id]: choices };
   if (!validSettings(next)) return layout;
-  next[id] = settingChoices[id].filter((key) => choices.includes(key));
+  next[id] = [
+    choices[0],
+    ...[...contentControls(id), ...appearance].flatMap((key) => {
+      const value = controlValue(choices, key);
+      return value === "default" ? [] : [key + ":" + value];
+    }),
+  ];
   if (next[id].join() === defaultSetting(id).join()) delete next[id];
   return Object.keys(next).length ? { ...grid, settings: next } : grid;
 }
@@ -56,7 +69,21 @@ export function resizeWidget(layout: Layout, id: Widget, size: Size): Layout {
   const next = { ...layout.sizes };
   if (size === "medium") delete next[id];
   else next[id] = size;
-  return { ...layout, sizes: next };
+  const result = { ...layout, sizes: next };
+  if (layout.geometry) {
+    const { tracks, heights, dials } = layout.geometry;
+    const geometry = { tracks, heights: { ...heights }, dials: { ...dials } };
+    // A group of gauges shares a single height, saved for each member so
+    // that moving one keeps its size. A preset resets the whole visible row.
+    const group = isGauge(id)
+      ? grouped(visible(layout, locationOf(layout, id))).find((ids) => ids.includes(id))
+      : undefined;
+    for (const widget of group ?? [id]) delete geometry.heights[widget];
+    delete geometry.dials[id];
+    if (Object.values(geometry).some((map) => Object.keys(map).length)) result.geometry = geometry;
+    else delete result.geometry;
+  }
+  return result;
 }
 // Keep hidden widgets in their original lanes so Show restores their place.
 export function moveWidget(layout: Layout, id: Widget, to: Column, target?: Widget, after = false): Layout {
@@ -83,6 +110,7 @@ export function decodeLayout(input: unknown): Layout {
   const hidden = widgetIds.filter((id) => raw.hidden.includes(id));
   if (hidden.length === ids.length) return standard;
   let result: Layout = { lanes, hidden, sizes: {} };
+  if (validGeometry(raw.geometry)) result.geometry = raw.geometry;
   if (validSettings(raw.settings)) {
     for (const id of widgetIds) if (raw.settings[id]) result = setWidgetChoices(result, id, raw.settings[id]);
   }
@@ -146,7 +174,7 @@ export function readPreferences(key: string): Preferences {
   }
 }
 export function isGauge(id: Widget) {
-  return id === "year" || id === "deadline";
+  return id === "year" || id === "deadline" || id === "automationGauge" || id === "goalGauge";
 }
 export function grouped(ids: Widget[]) {
   const groups: Widget[][] = [];

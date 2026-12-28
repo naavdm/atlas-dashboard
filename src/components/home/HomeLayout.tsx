@@ -1,21 +1,19 @@
-
+import { MiniHome } from "./MiniHome";
+import { paintGeometry } from "./home-resize";
+import { starterHome } from "@shared/atlas-setup";
 import { HomePreview } from "./HomePreview";
 import { commitDevice } from "./device-drafts";
-import { LiveToolbar, LiveCanvas, type LiveControls } from "./LiveHome";
-import { startDraft, type Draft } from "./live-layout";
+import { LiveOptions, LiveToolbar, LiveCanvas, type LiveControls } from "./LiveHome";
+import { addOrSelect, startDraft, type Draft, type Frame } from "./live-layout";
 import { WidgetSettings } from "./WidgetSettings";
 import { WidgetOptions } from "./widget-options";
 
 import * as React from "react";
 import {
   Move,
-  Settings2,
-  ArrowDown,
-  ArrowUp,
   Cloud,
   ChevronDown,
-  EyeOff,
-  GripVertical,
+  Redo2,
   LayoutDashboard,
   PanelsTopLeft,
   Monitor,
@@ -30,18 +28,12 @@ import {
   columns,
   grouped,
   isGauge,
-  setWidgetChoices,
   locationOf,
-  moveWidget,
-  resizeWidget,
-  sizes,
   standard,
   storageKey,
-  toggleWidget,
   visible,
   widgetIds,
   widgets,
-  type Column,
   type Layout,
   type Preferences,
   type ScreenRules,
@@ -69,11 +61,12 @@ import { localStarter, createHomeSync, statusLabels, type HomeSync } from "./hom
 import { HomeSyncPanel } from "./HomeSyncPanel";
 import "./home-sync.css";
 
-export function useHomeLayout(companyId: string | null | undefined) {
+export function useHomeLayout(companyId: string | null | undefined, covered = false) {
   const key = companyId ? storageKey(companyId) : "";
   const sync = React.useMemo(() => createHomeSync(companyId || "", localStarter), [companyId]);
   const state = React.useSyncExternalStore(sync.subscribe, sync.snapshot, sync.snapshot);
   React.useEffect(sync.start, [sync]);
+  React.useLayoutEffect(() => sync.cover(covered), [sync, covered]);
   const prefs = state.prefs;
   const [editing, setEditing] = React.useState<{ key: string; size: Dimensions } | null>(null);
   const [session, setSession] = React.useState<{ key: string; profile: Profile | null; draft: Draft } | null>(
@@ -118,13 +111,29 @@ export function useHomeLayout(companyId: string | null | undefined) {
         }
       : null;
   return {
+    profile, sync,
+    placeCard: (id: Widget) => {
+      const size = dimensions();
+      const profile = activeProfile(prefs.screens, size);
+      const layout = forProfile(prefs, profile).layout;
+      const initial =
+        visible(layout, locationOf(layout, id))[0] ?? columns.flatMap((c) => visible(layout, c))[0] ?? id;
+      setSession({
+        key,
+        profile,
+        draft: addOrSelect(startDraft(layout, initial), id, locationOf(layout, id)),
+      });
+      setPanel(null);
+      setEditing({ key, size });
+    },
     ready: state.status !== "checking" || state.epoch > 0,
     layout: live && panel === "preview" && deviceView ? deviceView : (live?.draft.layout ?? effective.layout),
     live: !!live,
+    editing: opened,
     extras: {
       clock: <LocalClock />,
-      note: <QuickNote key={key} scope={key} />,
-      focus: <FocusTimer key={key} scope={key} />,
+      note: <QuickNote onHome key={key} scope={key} />,
+      focus: <FocusTimer onHome key={key} scope={key} />,
     },
     button: live ? (
       <LiveToolbar {...live} />
@@ -194,51 +203,67 @@ export function useHomeLayout(companyId: string | null | undefined) {
 }
 
 type WidgetNodes = Record<Widget, React.ReactNode>;
+const developerHome = starterHome("developer").layout;
 
 export function renderHomeGrid(layout: Layout, ready: boolean, nodes: WidgetNodes, live = false) {
   const lanes = columns.filter((c) => visible(layout, c).length);
+  // Only compact the unmodified Developer arrangement on short screens.
+  // Custom lanes and owner-selected sizes retain their natural height.
+  const developer = columns.every((c) => {
+    const ids = visible(layout, c);
+    const base = developerHome.lanes[c].filter((id) => !developerHome.hidden.includes(id));
+    return (
+      ids.length === base.length &&
+      ids.every(
+        (id, i) => id === base[i] && (layout.sizes[id] ?? "medium") === (developerHome.sizes[id] ?? "medium"),
+      )
+    );
+  });
   return (
     <WidgetOptions.Provider value={layout.settings ?? {}}>
       <div
         className="home-grid home-personal-grid"
+        ref={(grid) => {
+          if (grid) paintGeometry(grid, layout.geometry);
+        }}
         data-home-ready={ready}
         inert={!ready || live || undefined}
         aria-hidden={!ready || undefined}
         data-lanes={lanes.length}
+        data-developer={developer || undefined}
       >
         {lanes.map((col) => (
-            <div className="home-personal-lane" key={col} data-column={col}>
-              {grouped(visible(layout, col)).map((group) => {
-                const first = group[0];
-                function cell(id: Widget) {
-                  return (
-                    <div
-                      key={id}
-                      className="home-personal-cell"
-                      data-widget={id}
-                      data-size={layout.sizes[id] || "medium"}
-                    >
-                      {nodes[id]}
-                    </div>
-                  );
-                }
-                return isGauge(first) ? (
-                  <div className="home-personal-dials" key={first} data-count={group.length}>
-                    {group.map(cell)}
+          <div className="home-personal-lane" key={col} data-column={col}>
+            {grouped(visible(layout, col)).map((group) => {
+              const first = group[0];
+              function cell(id: Widget) {
+                return (
+                  <div
+                    key={id}
+                    className="home-personal-cell"
+                    data-widget={id}
+                    data-personalize={layout.settings?.[id]?.slice(1).join(" ") || undefined}
+                    data-size={layout.sizes[id] || "medium"}
+                  >
+                    {nodes[id]}
                   </div>
-                ) : (
-                  cell(first)
                 );
-              })}
-            </div>
-          ))}
+              }
+              return isGauge(first) ? (
+                <div className="home-personal-dials" key={first} data-count={group.length}>
+                  {group.map(cell)}
+                </div>
+              ) : (
+                cell(first)
+              );
+            })}
+          </div>
+        ))}
       </div>
     </WidgetOptions.Provider>
   );
 }
 
-type Drop = { col: Column; target?: Widget; after?: boolean };
-type Drag = { id: Widget; x: number; y: number; pointer: number };
 function Editor({
   launch,
   sync,
@@ -262,10 +287,17 @@ function Editor({
 }) {
   const { layout, templates } = prefs;
   const dialog = React.useRef<HTMLDialogElement>(null);
-  const [id, select] = React.useState<Widget>(
-    () => visible(layout, "center")[0] || widgetIds.find((w) => !layout.hidden.includes(w))!,
-  );
-  const [history, setHistory] = React.useState<Layout[]>([]);
+  const [id, select] = React.useState<Widget>(() => {
+    // On a stacked phone layout, the right lane is displayed first.
+    const stacked = (document.getElementById("main-content")?.clientWidth ?? window.innerWidth) < 580;
+    return (
+      (stacked ? visible(layout, "right")[0] : undefined) ??
+      visible(layout, "center")[0] ??
+      columns.flatMap((c) => visible(layout, c))[0]
+    );
+  });
+  const [history, setHistory] = React.useState<Frame[]>([]);
+  const [future, setFuture] = React.useState<Frame[]>([]);
   const [message, setMessage] = React.useState("");
   const [action, setAction] = React.useState<"save" | "reset" | "delete" | null>(null);
   const [view, setView] = React.useState<"settings" | "editor" | "gallery" | "library" | "screens" | "sync">(
@@ -275,129 +307,78 @@ function Editor({
   const screensButton = React.useRef<HTMLButtonElement>(null);
   const galleryButton = React.useRef<HTMLButtonElement>(null);
   const library = view === "library";
-  const settingsButton = React.useRef<HTMLButtonElement>(null);
+
   const libraryButton = React.useRef<HTMLButtonElement>(null);
+  const focusWidget = React.useRef<Widget | undefined>(undefined);
   function backToEditor(focus?: Widget) {
+    focusWidget.current = focus;
     setView("editor");
     requestAnimationFrame(() => {
-      const tile = focus && dialog.current?.querySelector<HTMLButtonElement>('[data-tile="' + focus + '"]');
-      (
-        tile ||
-        (view === "settings"
-          ? settingsButton.current
-          : view === "sync"
-            ? syncButton.current
-            : view === "screens"
-              ? screensButton.current
-              : view === "gallery"
-                ? galleryButton.current
-                : libraryButton.current)
+      if (focus) return;
+      (view === "settings"
+        ? dialog.current?.querySelector<HTMLButtonElement>(".hw-open")
+        : view === "sync"
+          ? syncButton.current
+          : view === "screens"
+            ? screensButton.current
+            : view === "gallery"
+              ? galleryButton.current
+              : libraryButton.current
       )?.focus();
     });
   }
   const [name, setName] = React.useState("");
-  const [drop, setDrop] = React.useState<Drop | null>(null);
-  const drag = React.useRef<Drag | null>(null);
-  const preview = React.useRef<HTMLDivElement>(null);
-  const col = locationOf(layout, id);
-  const list = visible(layout, col),
-    index = list.indexOf(id);
-  const size = layout.sizes[id] || "medium";
   const current = templates.find((t) => sameLayout(t.layout, layout));
   const baseline = standard;
   const defaultName = "Overview";
   const isDefault = sameLayout(layout, standard);
   const builtIn = homeTemplates.find((t) => sameLayout(t.layout, layout));
-  const hidden = layout.hidden.includes(id);
+
   const count = widgetIds.length - layout.hidden.length;
   const exists = templates.some((t) => t.name.toLowerCase() === name.trim().toLowerCase());
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const d = dialog.current!;
     d.showModal();
     return () => d.close();
   }, []);
   function update(next: Layout, note: string, focus: Widget = id) {
     if (sameLayout(next, layout)) return;
-    setHistory((prev) => [...prev.slice(-29), layout]);
+    setFuture([]);
+    setHistory((prev) => [...prev.slice(-29), { layout, id }]);
     save({ ...prefs, layout: next });
     select(next.hidden.includes(focus) ? widgetIds.find((w) => !next.hidden.includes(w))! : focus);
     setMessage(note);
     setAction(null);
   }
-  function move(w: Widget, d: Drop) {
-    update(moveWidget(layout, w, d.col, d.target, d.after), widgets[w] + " moved to " + d.col, w);
+  function undo(redo = false) {
+    const next = (redo ? future : history).at(-1);
+    if (!next) return;
+    setHistory(redo ? [...history, { layout, id }] : history.slice(0, -1));
+    setFuture(redo ? future.slice(0, -1) : [...future, { layout, id }]);
+    save({ ...prefs, layout: next.layout });
+    select(next.id);
+    setMessage(redo ? "Change redone" : "Change undone");
+    return next.id;
   }
-  function dropAt(e: React.PointerEvent): Drop | null {
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    const lane = el?.closest<HTMLElement>("[data-drop-lane]");
-    if (!lane || !dialog.current?.contains(lane)) return null;
-    const target = el?.closest<HTMLElement>("[data-tile]");
-    return {
-      col: lane.dataset.dropLane as Column,
-      target: target?.dataset.tile as Widget | undefined,
-      after: !!target && e.clientY > target.getBoundingClientRect().top + target.offsetHeight / 2,
-    };
-  }
-  function cancelDrag() {
-    drag.current = null;
-    setDrop(null);
-    if (preview.current) preview.current.hidden = true;
-  }
-  function pointerMove(e: React.PointerEvent) {
-    const from = drag.current;
-    if (!from || from.pointer !== e.pointerId) return;
-    const ghost = preview.current!;
-    if (ghost.hidden && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 5) return;
-    ghost.hidden = false;
-    ghost.textContent = widgets[from.id];
-    ghost.style.transform =
-      "translate(" + Math.min(e.clientX + 10, window.innerWidth - 176) + "px," + (e.clientY + 10) + "px)";
-    setDrop(dropAt(e));
-  }
-  function pointerUp(e: React.PointerEvent) {
-    const from = drag.current;
-    if (!from || from.pointer !== e.pointerId) return;
-    const target = dropAt(e);
-    if (!preview.current?.hidden && target) move(from.id, target);
-    cancelDrag();
-  }
-  const tile = (w: Widget) => {
-    const hint = drop?.target === w && drag.current?.id !== w ? (drop.after ? "after" : "before") : undefined;
-    return (
-      <button
-        type="button"
-        className="hl-tile"
-        key={w}
-        data-tile={w}
-        aria-pressed={id === w}
-        aria-label={widgets[w]}
-        data-drop={hint}
-        data-size={layout.sizes[w] || "medium"}
-        onClick={() => select(w)}
-        onPointerDown={(e) => {
-          if (e.button !== 0 || !e.isPrimary) return;
-          if (e.pointerType === "touch" && !(e.target as Element).closest(".hl-grip")) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drag.current = { id: w, x: e.clientX, y: e.clientY, pointer: e.pointerId };
-          select(w);
-        }}
-        onPointerMove={pointerMove}
-        onPointerUp={pointerUp}
-        onPointerCancel={cancelDrag}
-        onLostPointerCapture={cancelDrag}
-      >
-        <span className="hl-grip">
-          <GripVertical size={16} />
-        </span>
-        <span>{widgets[w]}</span>
-        <small>{(layout.sizes[w] || "medium")[0].toUpperCase()}</small>
-      </button>
-    );
+  const controls: LiveControls = {
+    draft: startDraft(layout, id),
+    profile: "Home",
+    stale: false,
+    update(next) {
+      if (sameLayout(layout, next.layout)) select(next.id);
+      else update(next.layout, widgets[next.id] + " updated", next.id);
+    },
+    close,
+    undoCompact: undo,
+    panel: null,
+    open(panel) {
+      if (panel === "settings" || panel === "library") setView(panel);
+    },
   };
-  const hiddenStandard = layout.hidden.filter((w) => !baseline.hidden.includes(w));
   return (
     <dialog
       className="hl-editor"
+      data-mini={view === "editor"}
       ref={dialog}
       aria-labelledby={
         view === "settings"
@@ -412,6 +393,18 @@ function Editor({
                   ? "ht-heading"
                   : "hl-heading"
       }
+      onKeyDown={(e) => {
+        if (
+          view === "editor" &&
+          !action &&
+          (e.ctrlKey || e.metaKey) &&
+          e.key.toLowerCase() === "z" &&
+          !e.defaultPrevented
+        ) {
+          e.preventDefault();
+          undo(e.shiftKey);
+        }
+      }}
       onCancel={(e) => {
         e.preventDefault();
         if (view !== "editor") backToEditor();
@@ -426,11 +419,10 @@ function Editor({
         <WidgetLibrary
           layout={layout}
           back={() => backToEditor()}
-          choose={(w, c) => {
-            if (layout.hidden.includes(w)) {
-              const next = toggleWidget(layout, w);
-              update(locationOf(next, w) === c ? next : moveWidget(next, w, c), widgets[w] + " added", w);
-            } else select(w);
+          choose={(w, c, index) => {
+            const next = addOrSelect(controls.draft, w, c, index);
+            if (next.layout !== layout) update(next.layout, widgets[w] + " added", w);
+            else select(w);
             backToEditor(w);
           }}
         />
@@ -439,10 +431,10 @@ function Editor({
         <WidgetSettings
           key={id}
           id={id}
-          initial={layout.settings?.[id]}
+          layout={layout}
           back={() => backToEditor()}
-          apply={(choices) => {
-            update(setWidgetChoices(layout, id, choices), widgets[id] + " settings saved");
+          apply={(next, count) => {
+            update(next, count > 1 ? "Style applied to " + count + " widgets" : "Widget settings saved");
             backToEditor();
           }}
         />
@@ -455,7 +447,10 @@ function Editor({
           apply={(rules, screen) => {
             const nextId = activeProfile(rules, screen);
             const next = nextId ? rules.layouts[nextId] : manual.layout;
-            if (!sameLayout(layout, next) || profile !== nextId) setHistory([]);
+            if (!sameLayout(layout, next) || profile !== nextId) {
+              setHistory([]);
+              setFuture([]);
+            }
             if (next.hidden.includes(id)) select(widgetIds.find((w) => !next.hidden.includes(w))!);
             configure(rules, screen);
             backToEditor();
@@ -516,7 +511,8 @@ function Editor({
               <X size={18} />
             </button>
           </header>
-          <div className="hl-scroll">
+          <details className="mini-presets">
+            <summary>Layouts &amp; templates</summary>
             <div className="hl-presets">
               <div className="hl-select">
                 <select
@@ -585,116 +581,15 @@ function Editor({
                 Templates
               </button>
             </div>
-            <div className="hl-board">
-              {columns.map((c) => (
-                <section
-                  key={c}
-                  className="hl-lane"
-                  data-drop-lane={c}
-                  data-over={drop?.col === c && !drop.target}
-                >
-                  <h3>{c}</h3>
-                  {visible(layout, c).map(tile)}
-                  {!visible(layout, c).length && <p>Drop here</p>}
-                </section>
-              ))}
-            </div>
-            {hiddenStandard.length > 0 && (
-              <div className="hl-library">
-                <h3>Hidden</h3>
-                {hiddenStandard.map((w) => (
-                  <button
-                    type="button"
-                    key={w}
-                    aria-label={"Show " + widgets[w]}
-                    onClick={() => update(toggleWidget(layout, w), widgets[w] + " shown", w)}
-                  >
-                    <Plus size={14} />
-                    {widgets[w]}
-                  </button>
-                ))}
-              </div>
-            )}
+          </details>
+          <div className="mini-help">
+            <span>Drag the top grip to move · Pull an edge to resize</span>
+            <span>Arrows to move · Shift to resize</span>
           </div>
-          <div className="hl-tools">
-            <div className="hl-selection">
-              <strong>{widgets[id]}</strong>
-              <button
-                type="button"
-                className="hw-open"
-                ref={settingsButton}
-                onClick={() => setView("settings")}
-              >
-                <Settings2 size={15} />
-                Settings
-              </button>
-              <button
-                type="button"
-                disabled={count === 1 && !hidden}
-                title={count === 1 ? "Keep one widget visible" : undefined}
-                onClick={() =>
-                  update(toggleWidget(layout, id), widgets[id] + (hidden ? " shown" : " hidden"))
-                }
-              >
-                {hidden ? <Plus size={15} /> : <EyeOff size={15} />}
-                {hidden ? "Show" : "Hide"}
-              </button>
-            </div>
-            <div className="hl-options">
-              <div>
-                <h3>Size</h3>
-                <div className="hl-group">
-                  {sizes.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      aria-pressed={s === size}
-                      onClick={() => update(resizeWidget(layout, id, s), widgets[id] + " set to " + s)}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h3>Column</h3>
-                <div className="hl-group">
-                  {columns.map((c) => (
-                    <button
-                      type="button"
-                      key={c}
-                      aria-pressed={c === col}
-                      onClick={() => {
-                        if (c !== col) move(id, { col: c });
-                      }}
-                    >
-                      {c}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h3>Move</h3>
-                <div className="hl-group">
-                  <button
-                    type="button"
-                    disabled={index <= 0}
-                    aria-label="Move up"
-                    onClick={() => move(id, { col, target: list[index - 1] })}
-                  >
-                    <ArrowUp size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Move down"
-                    disabled={index < 0 || index >= list.length - 1}
-                    onClick={() => move(id, { col, target: list[index + 1], after: true })}
-                  >
-                    <ArrowDown size={16} />
-                  </button>
-                </div>
-              </div>
-            </div>
+          {view === "editor" && <MiniHome controls={controls} focusWidget={focusWidget.current} />}
+          <div className="mini-tools live-toolbar">
+            <strong>{widgets[id]}</strong>
+            <LiveOptions draft={controls.draft} open={controls.open} show={controls.update} />
           </div>
           <footer className="hl-actions">
             <button type="button" disabled={isDefault} onClick={() => setAction("reset")}>
@@ -706,15 +601,18 @@ function Editor({
               aria-label="Undo"
               title="Undo"
               disabled={!history.length}
-              onClick={() => {
-                const last = history[history.length - 1];
-                setHistory(history.slice(0, -1));
-                save({ ...prefs, layout: last });
-                if (last.hidden.includes(id)) select(widgetIds.find((w) => !last.hidden.includes(w))!);
-                setMessage("Change undone");
-              }}
+              onClick={() => undo()}
             >
               <Undo2 size={16} />
+            </button>
+            <button
+              type="button"
+              aria-label="Redo"
+              title="Redo"
+              disabled={!future.length}
+              onClick={() => undo(true)}
+            >
+              <Redo2 size={16} />
             </button>
             <div
               className="hl-status"
@@ -801,13 +699,12 @@ function Editor({
                   className="hl-primary"
                   disabled={action === "save" && (!name.trim() || exists)}
                 >
-                  {action === "reset" ? "Restore " + (defaultName) : action === "save" ? "Save" : "Delete"}
+                  {action === "reset" ? "Restore " + defaultName : action === "save" ? "Save" : "Delete"}
                 </button>
               </div>
             </form>
           </div>
         )}
-        <div className="hl-ghost" ref={preview} hidden />
       </div>
     </dialog>
   );

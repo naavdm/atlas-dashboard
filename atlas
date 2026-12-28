@@ -4,7 +4,22 @@ umask 077
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 root=$(cd -- "$(dirname -- "$0")" && pwd -P)
 open=1
+if [[ $# == 1 && $1 == --companion-check ]]; then
+  [[ $(uname -s) == Linux && $EUID != 0 && $HOME == /* ]] || fail "Use a regular Linux account."
+  node=$(command -v node) || fail "Install Node.js 22.16 or newer."
+  [[ -f "$root/dist/assistant-setup.mjs" ]] || fail "Build this version first. See README.md."
+  exec env -i HOME="$HOME/.atlas-local" LANG=C.UTF-8 "$node" "$root/dist/assistant-setup.mjs" --companion-check
+fi
+assistant_setup=0
+if [[ $# == 1 && $1 == --assistant-setup ]]; then
+  assistant_setup=1
+  shift
+fi
 codex=0
+codex_links=0
+desktop_queue=0
+companion=0
+chatgpt_browser=0
 claude=0
 if [[ $# == 1 && $1 == --claude-setup ]]; then
   exec node "$root/claude-statusline.mjs" --setup
@@ -13,17 +28,32 @@ for arg in "$@"; do
   case "$arg" in
     --no-open) open=0 ;;
     --codex) codex=1 ;;
+    --codex-links) codex_links=1 ;;
+    --codex-queue) desktop_queue=1 ;;
+    --companion) companion=1 ;;
+    --chatgpt-browser) chatgpt_browser=1 ;;
     --claude) claude=1 ;;
-    *) fail "Usage: ./atlas [--no-open] [--codex] [--claude] or ./atlas --claude-setup" ;;
+    *) fail "Usage: ./atlas [--no-open] [--codex] [--codex-links] [--codex-queue] [--companion] [--chatgpt-browser] [--claude] or ./atlas --companion-check or ./atlas --assistant-setup or ./atlas --claude-setup" ;;
   esac
 done
 extra=()
 if ((codex)); then
   cli=$(type -P codex) || fail "Install the Codex CLI and sign in first, or run ./atlas without --codex."
   [[ "$cli" == /* ]] || fail "Use an absolute directory for Codex on PATH."
-  extra=("ATLAS_CODEX_BIN=$cli" "ATLAS_CLI_PATH=$PATH" "ATLAS_USER_HOME=$HOME" "CODEX_HOME=${CODEX_HOME:-$HOME/.codex}")
+  extra=("ATLAS_CODEX_BIN=$cli" "ATLAS_CLI_PATH=$PATH" "CODEX_HOME=${CODEX_HOME:-$HOME/.codex}")
 fi
+if ((desktop_queue)); then
+  [[ -x /usr/lib/chatgpt/resources/codex && -x /usr/bin/python3 ]] || fail "Codex desktop queue is unavailable on this installation."
+  extra+=("ATLAS_DESKTOP_QUEUE=1")
+  for key in DISPLAY WAYLAND_DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP DESKTOP_SESSION; do
+    if [[ -n ${!key:-} ]]; then extra+=("ATLAS_DESKTOP_${key}=${!key}"); fi
+  done
+fi
+if ((codex_links)); then extra+=("ATLAS_CODEX_LINKS=1"); fi
+if ((chatgpt_browser)); then extra+=("ATLAS_CHATGPT_BROWSER=1"); fi
+if ((companion)); then extra+=("ATLAS_COMPANION=1"); fi
 if ((claude)); then extra+=("ATLAS_CLAUDE=1"); fi
+if [[ -n ${CLAUDE_CONFIG_DIR:-} ]]; then extra+=("ATLAS_CLAUDE_CUSTOM=1"); fi
 [[ $(uname -s) == Linux && $EUID != 0 ]] || fail "Use a regular Linux account."
 command -v flock >/dev/null || fail "Install util-linux for flock."
 node=$(command -v node) || fail "Install Node.js 22.16 or newer."
@@ -38,6 +68,10 @@ cd "$data"
 exec 9<"$data"
 flock -n 9 || fail "Atlas is already running."
 env -i "$node" -e 'const [major,minor]=process.versions.node.split(".").map(Number);process.exit(major>22||major===22&&minor>=16?0:1)' || fail "Install Node.js 22.16 or newer."
+if ((assistant_setup)); then
+  [[ -f "$root/dist/assistant-setup.mjs" ]] || fail "Rebuild this version before opening setup."
+  exec env -i HOME="$data" LANG=C.UTF-8 "$node" "$root/dist/assistant-setup.mjs"
+fi
 if [[ $open == 1 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v xdg-open >/dev/null; then
   (
     exec 9<&-
@@ -52,4 +86,4 @@ if [[ $open == 1 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v xdg-ope
     } wait()' "$url" && xdg-open "$url"
   ) >/dev/null 2>&1 &
 fi
-exec env -i HOME="$data" LANG=C.UTF-8 ATLAS_PORT="$port" "${extra[@]}" "$node" "$root/dist/server.mjs"
+exec env -i HOME="$data" ATLAS_USER_HOME="$HOME" LANG=C.UTF-8 ATLAS_PORT="$port" "${extra[@]}" "$node" "$root/dist/server.mjs"

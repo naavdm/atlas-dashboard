@@ -1,15 +1,19 @@
-import { upgradeLayout } from "@shared/atlas-home-preferences";
+import { upgradeLayout, validGeometry } from "@shared/atlas-home-preferences";
 import { columns, decodeLayout, widgetIds, type Layout, type Widget } from "./home-layout";
 
 export { localTemplates as homeTemplates } from "./local-home";
 
 export function sameLayout(a: Layout, b: Layout) {
   return (
-    columns.every((c) => a.lanes[c].join() === b.lanes[c].join()) &&
+    columns.every(
+      (c) => a.lanes[c].join() === b.lanes[c].join() && a.geometry?.tracks[c] === b.geometry?.tracks[c],
+    ) &&
     widgetIds.every(
       (w) =>
         a.hidden.includes(w) === b.hidden.includes(w) &&
         a.sizes[w] === b.sizes[w] &&
+        a.geometry?.heights[w] === b.geometry?.heights[w] &&
+        a.geometry?.dials[w] === b.geometry?.dials[w] &&
         a.settings?.[w]?.join() === b.settings?.[w]?.join(),
     )
   );
@@ -36,7 +40,11 @@ function knownWidgets(list: unknown): list is Widget[] {
 // Local storage may recover old layouts. Portable files must match the public schema exactly.
 function checkedLayout(data: unknown): Layout {
   const invalid = new Error("Invalid layout. Choose a JSON file exported from Atlas Home.");
-  if (!exactKeys(data, ["lanes", "hidden", "sizes"])) throw invalid;
+  if (
+    !exactKeys(data, ["lanes", "hidden", "sizes"]) &&
+    !(exactKeys(data, ["lanes", "hidden", "sizes", "geometry"]) && validGeometry(data.geometry))
+  )
+    throw invalid;
   const { lanes, hidden, sizes } = data;
   if (!exactKeys(lanes, columns) || !columns.every((col) => knownWidgets(lanes[col]))) throw invalid;
   const ids = columns.flatMap((col) => lanes[col]);
@@ -53,12 +61,17 @@ function checkedLayout(data: unknown): Layout {
     !Object.values(sizes).every((v) => v === "large" || v === "small")
   )
     throw invalid;
-  return decodeLayout({ lanes, hidden, sizes });
+  return decodeLayout(data);
 }
 
 export function exportLayout(layout: Layout) {
   // Never serialize the preferences object, local layout names, widget contents or account context.
-  const safe = checkedLayout({ lanes: layout.lanes, hidden: layout.hidden, sizes: layout.sizes });
+  const safe = checkedLayout({
+    lanes: layout.lanes,
+    hidden: layout.hidden,
+    sizes: layout.sizes,
+    ...(layout.geometry ? { geometry: layout.geometry } : {}),
+  });
   return JSON.stringify({ format: fileFormat, version: 1, layout: safe }, null, 2);
 }
 export function importLayout(text: string): Layout {

@@ -1,0 +1,72 @@
+.project-detail [id^="setting-project-"] {
+  scroll-margin-block: 44px;
+}
+.project-detail [id^="setting-project-"]:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.project-index .st-row {
+  min-height: 48px;
+  text-align: left;
+}
+.project-index .st-row small {
+  text-align: right;
+}
+.project-index .st-row > svg,
+.project-detail .project-next-step > svg {
+  flex: none;
+}
+.project-detail .project-attention {
+  display: flex;
+  gap: 2px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.project-detail .project-attention .st-link {
+  min-height: 30px;
+  padding-block: 4px;
+  font-size: var(--type-meta);
+}
+.project-detail .project-next-step {
+  text-align: left;
+  min-height: 30px;
+  overflow-wrap: anywhere;
+}
+.project-detail .project-task-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(155px, 36%);
+  gap: 10px;
+}
+.project-overview-band .project-mobile-cost.st-link {
+  display: none;
+}
+@container studio (max-width: 755px) {
+  .project-overview-band .project-mobile-cost.st-link {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    text-align: left;
+    min-height: 32px;
+    margin: -6px 12px -4px;
+  }
+}
+@container studio (max-width: 512px) {
+  .project-detail .project-task-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-open-sections svg {
+    display: none;
+  }
+  .studio .st-btn.project-open-sections {
+    padding-inline: 8px;
+  }
+}
+@container studio (max-width: 348px) {
+  .project-open-sections svg {
+    display: block;
+  }
+  .project-open-sections span {
+    display: none;
+  }
+}

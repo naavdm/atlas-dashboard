@@ -1,0 +1,86 @@
+.st-calendar-selection {
+  padding-block: 0.8rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.st-calendar-selection :is(.st-between, .st-segments, .st-tools) {
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.st-calendar-display small {
+  display: block;
+  margin-block: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.st-calendar-display summary {
+  cursor: pointer;
+  color: var(--bright);
+  padding-block: 0.4rem;
+}
+.st-calendar-display[open] {
+  display: grid;
+  gap: 0.55rem;
+}
+.st-calendar-color {
+  min-width: 35px;
+  min-height: 36px;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+}
+.st-calendar-color span {
+  width: 21px;
+  height: 21px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--cal);
+  color: #042130;
+  border-radius: 50%;
+}
+.st-calendar-color:is(:hover, [aria-pressed="true"]) span {
+  outline: 1px solid var(--cal);
+  outline-offset: 3px;
+}
+.st-calendar-offers {
+  max-height: min(36dvh, 18rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--bright);
+  display: grid;
+  gap: 0.2rem;
+  border-radius: 0.65rem;
+}
+.st-calendar-offers .st-check {
+  padding: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border-radius: 0.45rem;
+}
+.st-calendar-offers .st-check:has(input:checked) {
+  background: color-mix(in srgb, var(--cyan) 16%, transparent);
+}
+.st-calendar-offers .st-check:has(input:disabled) {
+  cursor: default;
+  color: var(--muted);
+}
+.st-calendar-offers span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.st-calendar-search {
+  position: relative;
+}
+.st-calendar-search > svg {
+  position: absolute;
+  left: 0.75rem;
+  pointer-events: none;
+  top: calc(50% - 0.5rem);
+}
+.studio.st-modal .st-calendar-search input[type="search"] {
+  padding-left: 2.2rem;
+}

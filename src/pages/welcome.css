@@ -1,0 +1,289 @@
+.atlas-setup.as-welcome {
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 30% 45%, #08303d88, transparent 55%), #030e16;
+  font:
+    500 15px/1.5 "Atlas Inter",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.012em;
+  color: #daf0fc;
+  padding: clamp(12px, 3vw, 40px);
+}
+.as-landing {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(450px, 1fr);
+  width: min(100%, 964px);
+  border-radius: 26px;
+  overflow: clip;
+  background: linear-gradient(125deg, #0c2838, #071a28 88%);
+  box-shadow:
+    0 24px 94px #0005,
+    inset 0 1px #e0ffff09;
+}
+.as-horizon {
+  background: url(/atlas/horizon.svg) center / cover;
+  mask-image: linear-gradient(90deg, black 68%, transparent);
+}
+.as-welcome-content {
+  min-width: 0;
+  padding: clamp(24px, 4.6vh, 52px) clamp(22px, 3.8vw, 48px) clamp(20px, 4vh, 42px) 15px;
+  display: grid;
+  gap: clamp(14px, 2.4vh, 24px);
+}
+.as-mark,
+.as-links,
+.as-local,
+.as-links button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.as-mark {
+  gap: 15px;
+  margin-left: -3px;
+}
+.as-greeting h1 {
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.21;
+}
+.as-greeting p {
+  max-width: 42ch;
+  margin-top: 8px;
+  color: #a6c3d3;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.as-workspace {
+  display: grid;
+  gap: 6px;
+  color: #bed8e9;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.as-workspace input {
+  min-width: 0;
+  background: #04141fd1;
+  border: 1px solid #244554;
+  border-radius: 11px;
+  color: #e3f6ff;
+  padding: 11px 15px;
+  font:
+    500 16px/1.4 "Atlas Inter",
+    system-ui,
+    sans-serif;
+}
+.as-choices {
+  display: grid;
+  gap: 10px;
+}
+.as-choices button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 24px minmax(0, 1fr) 16px;
+  gap: 14px;
+  padding: 15px 16px;
+  background: #102e41aa;
+  color: #dbf4ff;
+  border: 0;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.as-choices button:first-child {
+  background: linear-gradient(112deg, #105164, #0c394f);
+}
+.as-choices button:first-child strong {
+  color: #83f6ff;
+}
+.as-choices strong {
+  font-size: 15px;
+  line-height: 1.38;
+  font-weight: 600;
+  display: block;
+}
+.as-choices small {
+  display: block;
+  color: #a9c5d6;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.as-choices button:first-child small {
+  color: #c3e3ed;
+}
+.as-choices svg {
+  color: #56e7fc;
+  width: 21px;
+}
+.as-choices svg:last-child {
+  width: 16px;
+  color: #8ebcd2;
+}
+@media (hover: hover) {
+  .as-choices button:enabled:hover {
+    background: #154659;
+  }
+  .as-choices button:enabled:hover svg:last-child {
+    color: #7ef4ff;
+    transform: translateX(2px);
+  }
+}
+.as-choices button:enabled:active {
+  transform: scale(0.99);
+}
+.as-links {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 0;
+  margin: -8px 0;
+}
+.as-links button,
+.as-card h1 .as-return {
+  background: none;
+  color: #a7c7d9;
+  min-height: 44px;
+  font:
+    500 13px/1.4 "Atlas Inter",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+}
+.as-links button:first-child {
+  color: #70edff;
+}
+.as-card h1 .as-return {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  background: #113247;
+  border-radius: 50%;
+}
+.as-links button:enabled:hover {
+  color: #d1fcff;
+}
+.as-local {
+  justify-content: center;
+  color: #91acbd;
+  font-size: 12px;
+  text-align: center;
+}
+.as-welcome [role="alert"] {
+  color: #ffb5a7;
+}
+.as-welcome :is(input, button):focus-visible {
+  outline: 2px solid #71f6ff;
+  outline-offset: 3px;
+}
+.as-welcome button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (min-width: 826px) and (max-height: 900px) {
+  .atlas-setup.as-welcome {
+    padding-block: 14px;
+  }
+  .as-welcome-content {
+    padding-block: clamp(16px, 3.2vh, 26px);
+    gap: clamp(10px, 1.65vh, 14px);
+  }
+  .as-greeting p {
+    margin-block-start: 4px;
+  }
+  .as-choices {
+    gap: 8px;
+  }
+  .as-choices button {
+    padding-block: clamp(7px, 1.4vh, 12px);
+  }
+}
+@media (max-width: 825px) {
+  .as-landing {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 540px);
+    position: relative;
+  }
+  .as-horizon {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 55%;
+    height: 187px;
+    mask-image: radial-gradient(ellipse at right top, black, transparent 74%);
+    background-position: 50% 46%;
+    pointer-events: none;
+  }
+  .as-welcome-content {
+    position: relative;
+    padding: clamp(18px, 5vw, 36px);
+    gap: 18px;
+  }
+  .as-mark img:last-child {
+    max-width: 105px;
+  }
+  .as-choices button {
+    min-height: 68px;
+    padding: 13px 10px 13px 14px;
+    gap: 10px;
+  }
+  .as-choices strong {
+    font-size: 14px;
+  }
+  .as-greeting p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .as-choices button {
+    grid-template-columns: 20px 1fr;
+  }
+  .as-choices button svg:last-child {
+    display: none;
+  }
+  .as-links button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .as-landing {
+    animation: as-rise 440ms cubic-bezier(0.15, 0.82, 0.22, 1) both;
+  }
+  .as-choices button,
+  .as-choices svg {
+    transition:
+      background-color 0.18s ease,
+      transform 0.18s ease,
+      color 0.18s ease;
+  }
+  .as-choices button {
+    animation: as-rise 380ms 60ms cubic-bezier(0.15, 0.82, 0.22, 1) backwards;
+  }
+  .as-choices button:nth-child(2) {
+    animation-delay: 0.11s;
+  }
+  .as-choices button:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+  .as-choices button:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+}
+@keyframes as-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

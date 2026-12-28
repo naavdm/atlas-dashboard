@@ -1,0 +1,1446 @@
+@font-face {
+  font-family: "Atlas Inter";
+  src: url("/fonts/inter/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0180-02FF,U+0370-1FFF,U+2070-2081,U+2083-20AB,U+20AD-2121,U+2123-218F,U+219A-2211,U+2213-2247,U+2249-2263,U+2266-2317,U+2319-25CA,U+25CC-260F,U+2613-2704,U+2706-2712,U+2715-FEFE,U+FF00-FFFC,U+FFFE-10FFFF;
+}
+@font-face {
+  font-family: "Atlas Inter";
+  src: url("/fonts/inter/Inter-Regular-latin-v1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F,U+0300-036F,U+2000-206F,U+2082,U+20AC,U+2122,U+2190-2199,U+2212,U+2248,U+2264-2265,U+2318,U+25CB,U+2610-2612,U+2705,U+2713-2714,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Atlas Inter";
+  src: url("/fonts/inter/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0180-02FF,U+0370-1FFF,U+2070-2081,U+2083-20AB,U+20AD-2121,U+2123-218F,U+219A-2211,U+2213-2247,U+2249-2263,U+2266-2317,U+2319-25CA,U+25CC-260F,U+2613-2704,U+2706-2712,U+2715-FEFE,U+FF00-FFFC,U+FFFE-10FFFF;
+}
+@font-face {
+  font-family: "Atlas Inter";
+  src: url("/fonts/inter/Inter-Medium-latin-v1.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F,U+0300-036F,U+2000-206F,U+2082,U+20AC,U+2122,U+2190-2199,U+2212,U+2248,U+2264-2265,U+2318,U+25CB,U+2610-2612,U+2705,U+2713-2714,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Atlas Inter";
+  src: url("/fonts/inter/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0180-02FF,U+0370-1FFF,U+2070-2081,U+2083-20AB,U+20AD-2121,U+2123-218F,U+219A-2211,U+2213-2247,U+2249-2263,U+2266-2317,U+2319-25CA,U+25CC-260F,U+2613-2704,U+2706-2712,U+2715-FEFE,U+FF00-FFFC,U+FFFE-10FFFF;
+}
+@font-face {
+  font-family: "Atlas Inter";
+  src: url("/fonts/inter/Inter-SemiBold-latin-v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F,U+0300-036F,U+2000-206F,U+2082,U+20AC,U+2122,U+2190-2199,U+2212,U+2248,U+2264-2265,U+2318,U+25CB,U+2610-2612,U+2705,U+2713-2714,U+FEFF,U+FFFD;
+}
+/* Aurora uses Inter for reading and Rajdhani for compact labels and gauges. */
+html.aurora {
+  --text-ui: "Atlas Inter", system-ui, sans-serif;
+  --display-ui: "Atlas Display", sans-serif;
+  --type-body: clamp(14px, min(11.25px + 0.21vw, 1.94dvh), 17px);
+  --type-meta: max(12px, calc(var(--type-body) - 2px));
+  --panel-pad: clamp(12px, min(1.05vw, 1.8dvh), 21px);
+  --panel-gap: clamp(10px, 1.35dvh, 18px);
+  font: 500 var(--type-body)/1.44 var(--text-ui);
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+
+  --aqua: #31e2fa;
+  --mist: #96b6c8;
+  --frost: #daf0fc;
+  --ink: #001926;
+  --tile: #091e2d;
+  --soft: #102c40;
+  --edge: #dcf7ff0e;
+  --primary: linear-gradient(115deg, #55eafa, #24d9fa);
+  --layer: linear-gradient(122deg, #0b2232, #081c2a 56%, #091e2d);
+  --lift: inset 0 1px 0 var(--edge), 0 6px 18px #01101a29;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  background: #030e16;
+  color: #a8c9da;
+}
+.aurora .studio {
+  --cyan: var(--aqua);
+  --bright: var(--frost);
+  --muted: var(--mist);
+  --line: #163343;
+  --surface: #081e2c;
+}
+.aurora .atlas-local-shell {
+  background: radial-gradient(ellipse 75% 55% at 20% 0%, #08344442, transparent), #030e16;
+}
+.aurora .atlas-local-header {
+  background: #061521;
+  border-color: #102634;
+}
+.aurora .st-nav {
+  background: linear-gradient(175deg, #061928, #04121e 84%);
+  border-color: #102835;
+}
+.aurora .st-nav :is(a, .st-collapse) {
+  border-radius: 11px;
+}
+.aurora .st-nav[data-expanded="true"] :is(a, .st-collapse) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.aurora .st-nav a[aria-current="page"] {
+  box-shadow: inset 0 1px #8df6ff19;
+  background: linear-gradient(110deg, #114352, #0b2b3c);
+  color: #62ecff;
+}
+.aurora .st-nav svg {
+  color: #87adbf;
+}
+.aurora .st-nav a[aria-current="page"] svg {
+  color: var(--aqua);
+}
+.aurora .st-nav .st-section {
+  color: #7198ae;
+  letter-spacing: 0.11em;
+}
+.aurora .st-title h1 svg {
+  display: none;
+}
+.aurora :is(.home-panel, .portfolio-list, .overview-band) {
+  --wash: var(--tone, var(--aqua));
+  border-color: transparent;
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      ellipse 76% 88% at 0% 0%,
+      color-mix(in srgb, var(--wash) 6%, transparent),
+      transparent 90%
+    ),
+    var(--layer);
+  box-shadow: var(--lift);
+}
+.aurora .overview-band .st-stat {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.aurora .home-panel :is(.home-panel-heading h2, .ac-open) {
+  color: #64e8fa;
+}
+.aurora .home-panel:not(.st-habit) > .home-panel-heading {
+  letter-spacing: 0.045em;
+}
+.aurora .home-panel .home-panel-heading svg {
+  color: var(--wash);
+}
+.aurora .home-panel .home-panel-heading .st-btn.primary svg {
+  color: inherit;
+}
+.aurora .home-gauge {
+  --wash: var(--aqua);
+}
+.aurora .home-gauge-track {
+  stroke: #1b3a4b;
+}
+.aurora .home-gauge-progress {
+  stroke: #35e4fc;
+  filter: drop-shadow(0 0 3px #23dffc42);
+}
+.aurora .home-gauge-reading strong {
+  color: #d8f6ff;
+}
+.aurora .home-panel.tw {
+  background:
+    radial-gradient(ellipse at 34% 55%, #072635, transparent 58%), linear-gradient(125deg, #061928, #04121f);
+}
+.aurora .tw .tw-stage {
+  background-color: transparent;
+}
+.aurora .tw-status {
+  background: #02101c9c;
+  border-color: transparent;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 #7decff0c;
+}
+.aurora .tw-measure svg {
+  background: #0b2838;
+  border-radius: 10px;
+}
+.aurora .tw-rows button + button {
+  border-color: #123042;
+}
+.aurora .pr-card {
+  border-color: transparent;
+  background: #061623;
+  border-radius: 12px;
+}
+.aurora .pr-cover {
+  border-radius: 10px;
+}
+.aurora .home-panel.st-goal {
+  border-color: transparent;
+}
+.aurora .st-meter {
+  height: 6px;
+  background: #1a3b4c;
+}
+.aurora .st-tiles .home-panel:not(.st-cover-btn) {
+  padding: clamp(16px, 1.5vw, 25px);
+}
+.aurora .st-row + .st-row,
+.aurora .portfolio-line + .portfolio-line {
+  border-top-color: #173240;
+}
+.aurora .portfolio-name .pr-cover {
+  border-radius: 13px;
+}
+.aurora .tasks-panel .task-row {
+  border-color: #143246;
+}
+.aurora .st-box span {
+  background: #061622;
+  border-color: #507487;
+  border-radius: 7px;
+}
+.aurora .st-box[aria-checked="true"] span {
+  background: #34e6c6;
+  color: var(--ink);
+  border-color: transparent;
+}
+.aurora .st-task-tools,
+.aurora .st-task-tabs {
+  border-color: #173546;
+}
+.aurora .st-badge {
+  border-color: transparent;
+  border-radius: 8px;
+  background: #133545;
+  color: #9be9ff;
+}
+.aurora
+  :is(
+    .st-btn,
+    .home-icon-button,
+    .st-icon,
+    .pr-tools button,
+    .cal-tools button,
+    .ac-arrows button,
+    .tw-top button,
+    .ac-gear,
+    .tasks-panel .task-add,
+    .live-toolbar button,
+    .hl-actions button,
+    .hl-header button
+  ) {
+  border-color: transparent;
+  border-radius: 10px;
+  background: #102e40;
+  color: #b9daea;
+}
+.aurora .st-icon,
+.aurora .home-icon-button {
+  background: #0d2636;
+}
+.aurora .st-icon.danger,
+.aurora .st-btn.danger {
+  background: #4b2730;
+  color: #ffbbb4;
+}
+.aurora .home-icon-button[data-review="true"] {
+  color: #ffe393;
+  background: #3a3125;
+}
+.aurora
+  :is(
+    .st-btn.primary,
+    .tasks-panel .task-add,
+    .pr-tools .pr-primary,
+    .pr-dialog .pr-primary,
+    .cal-primary,
+    .hl-actions .hl-done,
+    .live-toolbar .live-save,
+    .hl-editor .live-launch
+  ) {
+  background: var(--primary);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0 4px 15px #1ce2fa0b;
+}
+.aurora .st-btn.primary.danger {
+  background: #ffb19b;
+  color: #321312;
+}
+.aurora .st-btn[aria-pressed="true"],
+.aurora .st-icon[aria-pressed="true"],
+.aurora .live-toolbar button[aria-pressed="true"] {
+  background: #115269;
+  color: #adf6ff;
+}
+.aurora :is(.st-segments, .task-views, .cal-views, .aq-tabs) {
+  background: #041725;
+  border-color: transparent;
+  border-radius: 12px;
+  gap: 3px;
+}
+.aurora .routine-summary .st-segments {
+  background: #091e2d;
+}
+.aurora :is(.st-segments, .task-views, .cal-views, .aq-tabs) button {
+  border-radius: 9px;
+  border-color: transparent;
+  box-shadow: none;
+}
+.aurora :is(.st-segments, .task-views, .cal-views, .aq-tabs) button[aria-pressed="true"] {
+  background: #133c4c;
+  color: #8df2ff;
+  border-color: transparent;
+}
+.aurora
+  .studio
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+    textarea,
+    select,
+    .st-search
+  ) {
+  background-color: #051725;
+  border-color: #26485a;
+  border-radius: 10px;
+}
+.aurora .studio .st-search input[type="search"] {
+  background: none;
+  border: none;
+}
+.aurora .studio .st-search svg {
+  color: #89b7cb;
+}
+.aurora :is(.st-modal, .hl-editor, .tw-dialog, .pr-dialog, .cal-dialog, .st-drawer, .usage-actions) {
+  background:
+    radial-gradient(ellipse 85% 50% at 0 0, #12415859, transparent), linear-gradient(140deg, #0b2232, #071928);
+  border-color: #193447;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px #daf7ff0c,
+    0 30px 94px #0009;
+}
+/* Calendar settings share the same reading type and control scale as the
+   workspace dialogs. Keep the compact display face on the widget itself. */
+.aurora .cal-dialog {
+  font: 500 var(--type-body) / 1.48 var(--text-ui);
+  letter-spacing: -0.012em;
+  color: var(--frost);
+}
+.aurora .cal-dialog header {
+  color: var(--frost);
+}
+.aurora .cal-dialog h2 {
+  font: 600 1.32em / 1.3 var(--text-ui);
+  letter-spacing: -0.025em;
+}
+.aurora .cal-dialog :is(small, p):not([role="alert"]) {
+  color: var(--mist);
+  font-size: max(13px, 0.94em);
+}
+.aurora .cal-dialog fieldset {
+  gap: 16px;
+}
+.aurora .cal-dialog :is(button, input) {
+  font-family: var(--text-ui);
+  border-radius: 10px;
+}
+.aurora .cal-dialog label {
+  gap: 7px;
+  color: #b7d6e5;
+}
+.aurora .cal-dialog input {
+  min-height: 40px;
+  padding: 9px 11px;
+}
+.aurora .cal-dialog input::file-selector-button {
+  font: inherit;
+  font-size: 0.95em;
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+.aurora .cal-dialog button:not(.cal-colors button) {
+  min-height: 40px;
+  font-size: max(13px, 0.96em);
+  font-weight: 540;
+}
+.aurora .cal-dialog header button {
+  min-width: 40px;
+}
+.aurora .cal-dialog button:not(.cal-colors button,.cal-primary,.cal-danger,[aria-pressed="true"]):not(:hover) {
+  background: #102e40;
+  border-color: transparent;
+}
+.aurora .cal-dialog .cal-providers button[aria-pressed="true"] {
+  border-color: transparent;
+  background: #114255;
+}
+.aurora .cal-dialog .cal-cloud-link {
+  margin-bottom: 4px;
+  padding: 8px 12px;
+}
+.aurora .cal-dialog footer {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.aurora .cal-dialog .cal-colors {
+  flex-wrap: wrap;
+}
+.aurora .usage-actions .st-btn {
+  background: transparent;
+}
+.aurora .st-drawer {
+  border-radius: 0;
+}
+.aurora .hl-editor {
+  --hl-line: #173649;
+  --hl-cyan: #69edff;
+}
+.aurora dialog::backdrop {
+  background: #000911b8;
+}
+.aurora .st-modal .st-actions {
+  border-color: #18384a;
+}
+.aurora .st-tools .st-btn:not(.danger) svg,
+.aurora .home-panel-heading button svg {
+  color: inherit;
+}
+.aurora .st-btn:disabled {
+  opacity: 0.55;
+}
+/* Each routine inherits its color from the user's saved palette. */
+.aurora .st-habit.home-panel {
+  background:
+    radial-gradient(
+      ellipse 42% 210% at 0% 40%,
+      color-mix(in srgb, var(--tone) 12%, transparent),
+      transparent 82%
+    ),
+    linear-gradient(108deg, #071d2b, #081c2a 52%, #091e2d);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.aurora .st-habit::before {
+  content: "";
+  width: 170px;
+  height: 170px;
+  position: absolute;
+  inset: 50% auto auto -38px;
+  transform: translateY(-50%);
+  opacity: 0.1;
+  background: repeating-radial-gradient(
+    circle at center,
+    var(--tone) 0px,
+    transparent 0.9px,
+    transparent 11px
+  );
+  mask-image: linear-gradient(to right, #000, transparent);
+  pointer-events: none;
+}
+.aurora .st-habit[data-selected="true"] {
+  border-color: var(--tone);
+}
+.aurora .routine-line {
+  position: relative;
+  grid-template-columns:
+    52px minmax(0, 1.2fr) minmax(254px, 1.45fr) minmax(86px, 0.55fr) minmax(176px, auto)
+    36px;
+  gap: clamp(10px, 1.15vw, 24px);
+}
+.aurora .routine-symbol {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tone) 11%, #0a1c29);
+  color: var(--tone);
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--tone) 24%, transparent),
+    0 0 22px color-mix(in srgb, var(--tone) 9%, transparent);
+}
+.aurora .routine-summary summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.aurora .routine-summary summary::-webkit-details-marker {
+  display: none;
+}
+.aurora .routine-title h2 {
+  color: #d9f1fb;
+}
+.aurora .routine-title {
+  border: none;
+  padding: 0;
+}
+.aurora .routine-week {
+  gap: 0;
+}
+.aurora .routine-week button span {
+  border: 0;
+  border-radius: 8px;
+  background: #102633;
+}
+.aurora .routine-week [data-state="done"] span {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 15%, #02111b);
+}
+.aurora .routine-week button:last-child span {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.aurora .routine-week button:last-child:not([data-state="done"]):not([data-state="skip"]) span {
+  background: transparent;
+}
+.aurora .routine-line .st-tools {
+  align-items: center;
+}
+.aurora .routine-line .st-btn {
+  gap: 6px;
+  border: none;
+
+  color: #a8c7d7;
+  background: none;
+}
+.aurora .routine-line .st-btn:first-child {
+  border-radius: 12px;
+}
+.aurora .routine-line .st-btn[aria-pressed="true"] {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, #031623);
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+.aurora .routine-line .st-btn:nth-child(2) svg {
+  display: none;
+}
+.aurora .routine-options .st-icon {
+  background: transparent;
+  color: #91b7ce;
+}
+@container habit (max-width:900px) {
+  .aurora .routine-line {
+    grid-template-columns: 46px minmax(0, 1fr) 36px;
+    gap: 14px 10px;
+  }
+  .aurora .routine-title h2 {
+    color: #d9f1fb;
+  }
+  .aurora .routine-title {
+    grid-area: 1/2;
+  }
+  .aurora .routine-symbol {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  .aurora .routine-options {
+    grid-area: 1/3;
+  }
+  .aurora .routine-week {
+    grid-area: 2/1/3/-1;
+  }
+  .aurora .routine-streak {
+    grid-area: 3/1/4/-1;
+    justify-self: start;
+    max-width: 33%;
+  }
+  .aurora .routine-line > .st-tools:not(.routine-options) {
+    grid-area: 3/1/4/-1;
+    justify-self: end;
+    max-width: 65%;
+    justify-content: end;
+  }
+}
+@container habit (max-width:300px) {
+  .aurora .routine-line > .st-tools:not(.routine-options) {
+    grid-row: 4;
+    justify-self: stretch;
+    max-width: 100%;
+    justify-content: start;
+  }
+  .aurora .routine-streak {
+    max-width: none;
+  }
+}
+@media (max-width: 640px) {
+  .aurora .st-habit::before {
+    top: 36px;
+  }
+  .aurora .routine-line {
+    row-gap: 10px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .aurora .home-panel:hover {
+    box-shadow:
+      inset 0 1px 0 #e4faff18,
+      inset 0 0 0 1px #85dfff19,
+      0 6px 21px #0001;
+  }
+  .aurora .overview-band .st-stat:hover {
+    box-shadow: none;
+  }
+  .aurora
+    :is(
+      .st-btn,
+      .st-icon,
+      .st-segments button,
+      .home-icon-button,
+      .tw-top button,
+      .ac-arrows button,
+      .st-nav a,
+      .st-collapse,
+      .usage-actions button
+    ):where(:enabled, a):hover {
+    background-color: #154357;
+    color: #cbfaff;
+  }
+  .aurora .st-nav a:hover svg {
+    color: #58ecff;
+  }
+  .aurora
+    :is(
+      .st-btn.primary,
+      .pr-primary,
+      .task-add,
+      .cal-primary,
+      .routine-line .st-btn:first-child
+    ):enabled:hover {
+    color: #001825;
+    background: linear-gradient(115deg, #89f8ff, #51e5ff);
+  }
+  .aurora .st-row:is(button):enabled:hover,
+  .aurora .tasks-panel .task-row:hover,
+  .aurora .st-task:hover,
+  .aurora .portfolio-line:is(button):hover {
+    background-color: #52d9ff09;
+  }
+  .aurora .routine-week button:enabled:hover span {
+    box-shadow: inset 0 0 0 1px var(--tone);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora
+    :is(
+      .st-btn,
+      .home-icon-button,
+      .st-link,
+      .routine-week span,
+      .tw-top button,
+      .cal-tools button,
+      .pr-tools button,
+      .usage-actions button,
+      .tasks-panel .task-row,
+      .st-quick-views button,
+      .st-box span,
+      .task-row [role="checkbox"] span,
+      .st-icon,
+      .st-segments button,
+      .st-nav a,
+      .st-collapse,
+      .ac-arrows button,
+      .task-add,
+      .task-views button,
+      .cal-views button,
+      .portfolio-line,
+      .st-row
+    ) {
+    transition:
+      background-color 140ms var(--ease),
+      color 140ms var(--ease),
+      border-color 140ms var(--ease),
+      transform 120ms var(--ease);
+  }
+  .aurora
+    .atlas-local-shell:not([data-motion="low"], [data-motion="still"])
+    :is(
+      .st-btn,
+      .st-icon,
+      .home-icon-button,
+      .st-segments button,
+      .task-add,
+      .pr-primary,
+      .cal-primary,
+      .tw-top button,
+      .ac-arrows button,
+      .task-views button,
+      .st-quick-views button,
+      .cal-views button,
+      .st-collapse
+    ):enabled:active {
+    /* Override the base button scale so the press only happens once. */
+    scale: none;
+    transform: scale(0.97);
+    transition-duration: 70ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .aurora
+      .atlas-local-shell:not([data-motion="low"], [data-motion="still"])
+      :is(
+        .st-btn.primary,
+        .pr-primary,
+        .task-add,
+        .routine-line .st-btn:first-child,
+        .routine-week button span
+      ):hover:not(:active, :disabled) {
+      transform: translateY(-1px);
+    }
+  }
+  .aurora .st-page > .st-title,
+  .aurora .routine-detail {
+    animation: aurora-in 0.19s var(--ease);
+  }
+  .aurora :is(.st-modal, .hl-editor, .tw-dialog, .pr-dialog, .cal-dialog)[open] {
+    animation: aurora-open 0.18s var(--ease);
+  }
+  @keyframes aurora-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  @keyframes aurora-open {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+  }
+}
+.aurora :is(button, a, summary, select, input, textarea):focus-visible {
+  outline: 2px solid #78f3ff;
+  outline-offset: 2px;
+}
+.aurora :is(.st-nav, .routine-week) :focus-visible {
+  outline-offset: -2px;
+}
+html.aurora:has([data-contrast="true"])
+  :is(
+    .home-panel,
+    .st-btn,
+    .st-icon,
+    .home-icon-button,
+    .st-segments,
+    .st-segments button[aria-pressed="true"],
+    .st-search,
+    select,
+    input,
+    textarea
+  ) {
+  border: 1px solid #75bccd;
+}
+html.aurora:has([data-contrast="true"]) :is(small, .st-dim, .st-title p) {
+  color: #c8e3f0;
+}
+@media (forced-colors: active) {
+  .aurora :is(.home-panel, .st-btn, .st-icon, .home-icon-button, .st-segments button) {
+    border: 1px solid ButtonText;
+  }
+  .aurora :is(.st-btn, .st-segments button)[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+/* Use category color only where it helps distinguish adjacent controls. */
+.aurora .home-panel-heading button:is(.pr-primary, .task-add, .st-btn.primary) svg {
+  color: inherit;
+}
+.aurora .studio .st-quick-views button {
+  border-radius: 10px;
+}
+.aurora .studio .st-quick-views :is([aria-pressed="true"], [data-current="true"]) {
+  border-color: transparent;
+  background: #133e51;
+  color: #89edff;
+}
+.aurora .st-metrics:not(.overview-band) .st-stat {
+  justify-content: start;
+  gap: 6px;
+}
+.aurora .st-metrics:not(.overview-band) .st-stat > span {
+  color: #b5d5e5;
+}
+.aurora .st-metrics:not(.overview-band) .st-stat > span svg,
+.aurora .st-tiles .st-panel .home-panel-heading h2 > svg {
+  background: color-mix(in srgb, var(--wash) 9%, #061825);
+  border-radius: 9px;
+  padding: 7px;
+  box-sizing: content-box;
+  color: var(--wash);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--wash) 15%, transparent);
+}
+.aurora .st-tiles .st-panel .home-panel-heading h2 {
+  gap: 11px;
+  color: #c3dfec;
+}
+.aurora
+  .st-tiles
+  .st-panel:has(svg:is(.lucide-bot, .lucide-cpu, .lucide-terminal, .lucide-code, .lucide-brain)) {
+  --wash: #af9bff;
+}
+.aurora
+  .st-tiles
+  .st-panel:has(svg:is(.lucide-calendar-days, .lucide-list-checks, .lucide-calendar, .lucide-folder)) {
+  --wash: #40e9bb;
+}
+.aurora .st-stat:has(.lucide-circle-check, .lucide-check, .lucide-check-check, .lucide-circle-check-big) {
+  --wash: #4de6ba;
+}
+.aurora .st-stat:has(.lucide-triangle-alert, .lucide-circle-alert, .lucide-circle-x) {
+  --wash: #ffab83;
+}
+.aurora :is(.st-goal, .st-note, .st-habit).home-panel {
+  --wash: var(--tone, var(--aqua));
+}
+.aurora .st-goal.home-panel {
+  background:
+    radial-gradient(
+      ellipse 75% 180% at 0% 10%,
+      color-mix(in srgb, var(--wash) 12%, transparent),
+      transparent
+    ),
+    var(--layer);
+}
+.aurora .st-goal .st-meter::-webkit-progress-value {
+  background: var(--tone);
+}
+.aurora .st-goal .st-meter::-moz-progress-bar {
+  background: var(--tone);
+}
+.aurora .routine-summary:not(:has(details[open])) {
+  align-items: center;
+}
+.aurora .routine-summary:has(details[open]) details {
+  width: 100%;
+}
+.aurora .routine-summary .routine-totals {
+  padding-top: 8px;
+}
+@media (max-width: 640px) {
+  .aurora .routine-summary:not(:has(details[open])) summary {
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .aurora .routine-summary summary svg {
+    width: 22px;
+    height: 22px;
+  }
+  .aurora .routine-summary .st-segments button {
+    padding-inline: 9px;
+  }
+}
+.aurora .home-panel-heading .st-link svg {
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora .st-nav a svg {
+    transition:
+      color 0.16s var(--ease),
+      background-color 0.16s var(--ease);
+  }
+  .aurora .atlas-local-shell:not([data-motion="low"], [data-motion="still"]) .st-nav a:active {
+    transform: scale(0.98);
+  }
+}
+
+.aurora .home-panel h2,
+.aurora .tw-status h3,
+.aurora .st-section,
+.aurora .home-footer {
+  font-family: var(--display-ui);
+  font-weight: 600;
+}
+.aurora .home-panel:not(.home-gauge) .home-panel-heading h2 {
+  font-size: clamp(15px, calc(var(--type-body) + 1px), 19px);
+  letter-spacing: 0.055em;
+  gap: 8px;
+}
+.aurora .home-panel-heading h2 > svg,
+.aurora .home-panel-heading h2 button > svg {
+  stroke-width: 1.75;
+}
+.aurora .home-gauge h2 {
+  font-size: clamp(11px, 10.5cqi, 15px);
+  letter-spacing: 0.025em;
+  gap: 4px;
+}
+.aurora .home-gauge-reading strong,
+.aurora .tw-measure strong,
+.aurora .st-stat strong,
+.aurora .aq strong {
+  font-family: var(--display-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.aurora .home-gauge-reading span {
+  font-size: 10cqi;
+  letter-spacing: 0;
+  color: #a0bfd0;
+}
+.aurora .tw-status {
+  font-size: clamp(12px, var(--type-meta), 15px);
+}
+.aurora .tw-status h3 {
+  font-size: 1.14em;
+}
+.aurora .tw-status .tw-measure strong {
+  font-size: 1.52em;
+}
+.aurora .home-toolbar-date {
+  line-height: 1.5;
+}
+/* Keep toolbars quiet while preserving active and warning states. */
+.aurora .atlas-local-header .home-icon-button:not([data-review="true"], [aria-pressed="true"]),
+.aurora .home-panel .tw-top button,
+.aurora .home-panel .ac-arrows button,
+.aurora .pr-tools button:not(.pr-primary, [aria-pressed="true"]),
+.aurora .cal-tools button,
+.aurora .st-title .st-icon {
+  background: transparent;
+  color: #93b7ca;
+  box-shadow: none;
+}
+.aurora .home-toolbar {
+  gap: 3px;
+}
+.aurora .home-toolbar-date {
+  margin-inline-end: 11px;
+}
+.aurora .home-toolbar svg {
+  stroke-width: 1.7;
+}
+.aurora .home-panel .ac-arrows {
+  gap: 0;
+}
+.aurora .home-panel .ac-arrows button {
+  min-width: 28px;
+  min-height: 28px;
+}
+.aurora .atlas-local-header .home-icon-button:not([data-review="true"], [aria-pressed="true"]):hover,
+.aurora .home-panel .ac-arrows button:hover,
+.aurora .home-panel .tw-top button:hover,
+.aurora .st-title .st-icon:hover {
+  background: #123548;
+  color: #70edff;
+}
+.aurora :is(button, input, select, .st-btn, .st-icon) {
+  letter-spacing: -0.01em;
+}
+.aurora
+  :is(
+    .st-btn,
+    .task-add,
+    .pr-primary,
+    .st-link,
+    .home-toolbar-date,
+    .cal-views button,
+    .task-views button,
+    .st-quick-views button,
+    .st-segments button,
+    .st-nav a
+  ) {
+  font-weight: 540;
+}
+.aurora .st-title .st-btn.primary:not(.danger) {
+  background: linear-gradient(125deg, #69e6f5, #41d6ec);
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: max(0.96em, 13px);
+  font-weight: 600;
+  box-shadow: inset 0 1px #ffffff38;
+  gap: 7px;
+  border-radius: 11px;
+}
+.aurora .st-title .st-btn.primary:not(.danger):enabled:hover {
+  background: #8ff6ff;
+}
+.aurora .home-panel :is(.task-add, .pr-tools .pr-primary, .cal-primary) {
+  background: #103949;
+  color: #6ceafa;
+  box-shadow: none;
+  min-height: 30px;
+  font-weight: 600;
+  font-size: max(12px, 0.91em);
+  padding: 4px 11px;
+  gap: 5px;
+  border-radius: 9px;
+}
+.aurora .home-panel :is(.task-add, .pr-tools .pr-primary, .cal-primary):hover {
+  background: #145264;
+  color: #c5f8ff;
+}
+.aurora .home-panel .task-row {
+  min-height: 53px;
+}
+.aurora .task-edit {
+  row-gap: 2px;
+}
+.aurora .task-edit .task-title {
+  font-weight: 600;
+  line-height: 1.35;
+  color: #d0e6f2;
+}
+.aurora .ac-fact {
+  font-weight: 500;
+  line-height: 1.56;
+  color: #bed8e6;
+}
+.aurora .home-panel.ac-insight {
+  gap: 7px;
+}
+.aurora .st-page {
+  padding: clamp(20px, 2.25vw, 40px) clamp(16px, 2.5vw, 56px) 48px;
+  --gap: clamp(16px, 1.5vw, 28px);
+  gap: var(--gap);
+}
+.aurora .st-title h1 {
+  font-family: var(--text-ui);
+  font-size: clamp(24px, 2.05vw, 36px);
+  letter-spacing: -0.043em;
+  font-weight: 600;
+  line-height: 1.22;
+}
+.aurora .st-title p {
+  font-size: max(13px, 0.96em);
+  margin-top: 5px;
+  color: #90b3c5;
+}
+.aurora .st-title .st-tools {
+  gap: 7px;
+}
+.aurora .st-title .st-tools :is(.st-icon, .st-btn) svg {
+  stroke-width: 1.8;
+}
+.aurora .st-panel {
+  padding: clamp(14px, 1.56vw, 28px);
+  gap: 16px;
+}
+/* Let a compact chart shrink below its dates' combined intrinsic width. */
+.aurora .st-chart {
+  grid-template-columns: minmax(0, 1fr);
+}
+.aurora .st-axis {
+  container: aurora-axis / inline-size;
+}
+@container aurora-axis (width < 21em) {
+  .aurora .st-axis small:not(:first-child, :last-child, :nth-child(3)) {
+    display: none;
+  }
+}
+.aurora .st-page .st-task-content strong {
+  font-size: 1.05em;
+  letter-spacing: -0.014em;
+  font-weight: 600;
+  line-height: 1.38;
+}
+.aurora .st-page .st-task-meta {
+  gap: 3px 12px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.aurora .st-page .st-task {
+  padding-block: 12px;
+  gap: 12px;
+}
+.aurora .st-task .st-box span {
+  height: 18px;
+  width: 18px;
+  border-radius: 6px;
+}
+/* Routine check-ins use the saved routine accent. */
+.aurora .st-page .st-habit.home-panel {
+  padding: clamp(16px, 1.65vw, 28px) clamp(16px, 1.7vw, 28px);
+}
+.aurora .st-page .routine-title h2 {
+  font: 600 clamp(16px, 1.24vw, 22px)/1.32 var(--text-ui);
+  letter-spacing: -0.024em;
+  margin-bottom: 5px;
+}
+.aurora .st-page .routine-title small {
+  font-size: max(12.5px, 0.92em);
+  font-weight: 500;
+  color: #92b5c8;
+}
+.aurora .st-page .routine-line .st-tools {
+  gap: 10px;
+}
+.aurora .routine-week button {
+  font-size: max(12px, 0.88em);
+  font-weight: 500;
+  gap: 7px;
+}
+.aurora .routine-streak {
+  font-size: max(12px, 0.93em);
+  color: #aac9d8;
+  gap: 6px;
+}
+.aurora .st-page .routine-line .st-btn {
+  font-weight: 600;
+  font-size: max(13px, 0.95em);
+  padding: 8px;
+  min-height: 38px;
+  line-height: 1.3;
+}
+.aurora .st-page .routine-line .st-btn:first-child[aria-pressed="false"] {
+  background: color-mix(in srgb, var(--tone) 12%, #061924);
+  color: color-mix(in srgb, var(--tone) 83%, white);
+  padding-inline: 14px;
+  box-shadow: none;
+  border-radius: 10px;
+}
+.aurora .st-page .routine-line .st-btn:first-child:is([aria-pressed="true"], :enabled:hover) {
+  background: var(--tone);
+  color: #041922;
+  box-shadow: none;
+  padding-inline: 14px;
+}
+.aurora .st-page[data-section="routines"] .routine-list {
+  gap: 14px;
+}
+.aurora .st-segments button,
+.aurora .st-quick-views button,
+.aurora .st-task-tabs select {
+  font-size: max(13px, 0.95em);
+}
+@media (max-width: 640px) {
+  .aurora .st-page {
+    padding-inline: 14px;
+    gap: 17px;
+  }
+  .aurora .st-page .st-habit.home-panel {
+    padding: 15px;
+  }
+  .aurora .st-page .routine-line .st-btn {
+    min-height: 42px;
+  }
+  .aurora .st-title .st-btn.primary:not(.danger) {
+    padding: 8px 12px;
+  }
+  .aurora .st-task .st-task-meta {
+    gap: 3px 8px;
+  }
+  .aurora .st-page .st-task {
+    gap: 6px;
+  }
+  .aurora .st-page .routine-summary .st-segments button {
+    padding-inline: 8px;
+  }
+}
+/* Tight spaces on Home benefit from keeping the condensed instrument face. */
+.aurora .pr-cards .pr-card .pr-progress .pr-between:first-child {
+  font: 600 clamp(14px, 1.1vw, 18px)/1.2 var(--display-ui);
+  gap: 5px;
+}
+.aurora .pr-cover b {
+  font-family: var(--display-ui);
+}
+.aurora .home-panel.cal-panel .cal-tools button {
+  background: transparent;
+  color: #94bbcd;
+}
+.aurora .home-panel.cal-panel .cal-tools button:hover {
+  background: #123548;
+  color: #70edff;
+}
+.aurora .home-panel.cal-panel .cal-tools button svg {
+  color: inherit;
+}
+.aurora .home-panel .tw-status .tw-rows strong {
+  font-size: clamp(18px, 1.52em, 24px);
+}
+.aurora .st-page .st-title .st-tools .st-icon {
+  min-height: 38px;
+  min-width: 36px;
+}
+.aurora .home-panel .task-row .task-edit {
+  padding-block: 5px;
+}
+@container tasks (min-width:310px) and (max-width:340px) {
+  .aurora .task-edit {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 4px;
+  }
+  .aurora .task-edit time {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    margin-top: 0;
+  }
+  .aurora .task-row .task-title {
+    font-size: 13px;
+  }
+}
+@media (min-width: 1150px) and (max-height: 1050px) {
+  .aurora .atlas-home-shell .home-personal-grid[data-developer] {
+    --panel-pad: clamp(10px, 1.45dvh, 14px);
+  }
+  .aurora .atlas-home-shell .home-personal-grid[data-developer] .pr-cards {
+    gap: 7px;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  }
+  .aurora .atlas-home-shell .home-personal-grid[data-developer] .pr-cards[data-list="true"] {
+    grid-template-columns: 1fr;
+  }
+  .aurora .home-panel .pr-progress {
+    padding: 8px;
+  }
+  .aurora .home-panel .task-row {
+    min-height: 48px;
+  }
+}
+
+/* Feedback stays local to the control. No perpetual animation or layer promotion. */
+.aurora .tasks-panel .home-panel-heading {
+  position: relative;
+}
+.aurora .task-feedback {
+  color: #62e4cd;
+  font-size: var(--type-meta);
+  font-weight: 500;
+  letter-spacing: normal;
+  pointer-events: none;
+}
+.aurora .task-feedback > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.aurora .tasks-panel .task-feedback {
+  position: absolute;
+  left: 54%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+@container tasks (max-width: 325px) {
+  .aurora .tasks-panel .task-feedback > span > span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+.aurora .st-nav a[aria-current="page"] {
+  position: relative;
+}
+.aurora .st-nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 24% auto 24% 0;
+  width: 2px;
+  background: var(--aqua);
+  border-radius: 2px;
+}
+.aurora [data-side="right"] .st-nav a[aria-current="page"]::before {
+  left: auto;
+  right: 0;
+}
+.aurora :is(.st-box, .task-row [role="checkbox"]):focus-visible span {
+  border-color: var(--aqua);
+}
+@media (hover: hover) and (pointer: fine) {
+  .aurora :is(.st-box, .task-row [role="checkbox"]):enabled:hover span {
+    border-color: var(--aqua);
+    background-color: #104256;
+  }
+  .aurora
+    .home-panel
+    :is(.cal-tools, .pr-tools)
+    button:enabled:not(.pr-primary, [aria-pressed="true"]):hover {
+    color: #70edff;
+    background-color: #123548;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora .atlas-local-shell:is([data-motion="low"], [data-motion="still"]) :is(.st-btn, .st-icon):active {
+    scale: none;
+  }
+  .aurora
+    .atlas-local-shell:not([data-motion="low"], [data-motion="still"])
+    .st-nav
+    a[aria-current="page"]::before {
+    animation: aurora-mark 160ms var(--ease);
+  }
+  .aurora .task-feedback > span {
+    animation: aurora-in 150ms var(--ease);
+  }
+  .aurora [data-side="right"] .st-drawer[open] {
+    animation-name: aurora-right;
+  }
+  .aurora .home-icon-button[aria-busy="true"] svg {
+    animation: aurora-refresh 360ms var(--ease);
+  }
+  .aurora :is(.st-task-content .st-chevron, .task-edit > svg) {
+    transition:
+      color 140ms var(--ease),
+      transform 140ms var(--ease);
+  }
+  .aurora .atlas-local-shell:not([data-motion="low"], [data-motion="still"]) {
+    & :is(.st-box, .task-row [role="checkbox"], .routine-week button):enabled:active span {
+      transform: scale(0.9);
+      transition-duration: 70ms;
+    }
+    & .st-task-content:focus-visible .st-chevron,
+    & .task-edit:focus-visible > svg {
+      transform: translateX(2px);
+      color: var(--aqua);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      & .st-task-content:enabled:hover .st-chevron,
+      & .task-edit:enabled:hover > svg {
+        transform: translateX(2px);
+        color: var(--aqua);
+      }
+    }
+  }
+  @keyframes aurora-mark {
+    from {
+      transform: scaleY(0.3);
+      opacity: 0;
+    }
+  }
+  @keyframes aurora-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes aurora-refresh {
+    from {
+      transform: rotate(-180deg);
+    }
+  }
+}
+
+/* Editor controls sit above the cards without replacing their Aurora surfaces. */
+.aurora .atlas-home-shell .live-canvas button[data-live-id] {
+  border-radius: var(--radius, 16px);
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #8cd8ff12;
+}
+.aurora .atlas-home-shell .live-canvas button[aria-pressed="true"] {
+  border: 1px solid #47e5f6;
+  box-shadow:
+    inset 0 0 0 1px #4bdaf737,
+    0 0 13px #18dbff15;
+}
+.aurora .live-canvas .live-grip {
+  border-radius: 8px;
+  height: 16px;
+  width: 46px;
+  background: #12374a;
+  border-color: transparent;
+  color: #a0c8d8;
+}
+.aurora .live-canvas [aria-pressed="true"] .live-grip,
+.aurora .live-canvas [aria-pressed="true"] .live-resize {
+  background: #51e6f8;
+  color: #022332;
+}
+/* Let a finger grab a full strip without painting over the last row of text. */
+.aurora .live-canvas [data-side="none"] .live-resize {
+  background: transparent;
+  color: #95ceda;
+  height: 42px;
+  width: 64px;
+}
+.aurora .live-canvas [data-side="none"] .live-resize::after {
+  inset: auto 9px 5px;
+  height: 14px;
+  border: 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(currentColor 0 0) center / 24px 3px no-repeat,
+    #113c4f;
+}
+.aurora .live-canvas [data-side="none"][aria-pressed="true"] .live-resize::after {
+  background:
+    linear-gradient(#042937 0 0) center / 24px 3px no-repeat,
+    #51e6f8;
+}
+.aurora .live-canvas [data-drop]::after {
+  border-radius: 15px;
+  background: #30ddff0e;
+  border-color: #56efff;
+}
+.aurora .live-canvas .live-dimensions {
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px #0005;
+  font: 500 13px/1.35 var(--text-ui);
+  font-variant-numeric: tabular-nums;
+}
+.aurora .live-ghost strong {
+  font-weight: 600;
+}
+.aurora .atlas-home-shell .live-toolbar :is(button, select) {
+  border-radius: 10px;
+}
+.aurora .atlas-home-shell .live-toolbar .live-group {
+  border-radius: 12px;
+  gap: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .aurora
+    .atlas-home-shell
+    .live-canvas:not([data-drag])
+    button[data-live-id]:not([aria-pressed="true"]):hover {
+    border-color: #4293a6;
+    background-color: #31c5ff06;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora .live-edge::before {
+    transition: opacity 110ms var(--ease);
+  }
+  .aurora .live-toolbar button {
+    transition:
+      color 120ms var(--ease),
+      background-color 120ms var(--ease);
+  }
+}
+@media (forced-colors: active) {
+  .aurora .atlas-home-shell .live-canvas button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  /* Let a finger grab a full strip without painting over the last row of text. */
+  .aurora .live-canvas [data-side="none"] .live-resize {
+    background: transparent;
+    color: #95ceda;
+    height: 42px;
+    width: 64px;
+  }
+  .aurora .live-canvas [data-side="none"] .live-resize::after {
+    inset: auto 9px 5px;
+    height: 14px;
+    border: 0;
+    border-radius: 8px;
+    background:
+      linear-gradient(currentColor 0 0) center / 24px 3px no-repeat,
+      #113c4f;
+  }
+  .aurora .live-canvas [data-side="none"][aria-pressed="true"] .live-resize::after {
+    background:
+      linear-gradient(#042937 0 0) center / 24px 3px no-repeat,
+      #51e6f8;
+  }
+  .aurora .live-canvas [data-drop]::after {
+    border-color: Highlight;
+  }
+}

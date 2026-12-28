@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Atlas Dashboard · Selected ChatGPT chats",
+  "description": "Link individual ChatGPT conversations to your own local Atlas Dashboard. Sending requires separate approval.",
+  "version": "0.2.0",
+  "permissions": ["activeTab", "scripting", "storage", "nativeMessaging", "alarms"],
+  "optional_host_permissions": ["https://chatgpt.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Link this ChatGPT conversation", "default_popup": "popup.html" }
+}

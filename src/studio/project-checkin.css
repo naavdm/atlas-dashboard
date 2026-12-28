@@ -1,0 +1,325 @@
+.pci-notice {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  border-radius: 12px;
+  padding: 12px 20px;
+  box-shadow: 0 10px 24px #0005;
+  color: var(--cyan);
+  background: var(--tile, #072330);
+  pointer-events: none;
+  width: max-content;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+}
+dialog.st-modal[data-wide]:has(> .pci) {
+  scroll-padding-bottom: 72px;
+}
+.pci,
+.pci-impact {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--dialog-note, var(--muted));
+}
+.pci-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 12px;
+  padding: 16px 0;
+  background: linear-gradient(112deg, color-mix(in srgb, var(--cyan) 11%, transparent), var(--dialog-wash));
+}
+.pci-stats > div {
+  display: grid;
+  gap: 3px;
+  padding: 0 clamp(12px, 1.3vw, 24px);
+}
+.pci-stats > div + div {
+  border-inline-start: 1px solid var(--dialog-rule);
+}
+.pci-stats strong {
+  font-size: clamp(23px, 1.6vw, 32px);
+  line-height: 1.2;
+}
+.pci strong,
+.pci h3,
+.pci label,
+.pci-impact strong {
+  color: var(--dialog-title, var(--bright));
+}
+.pci-stats strong span {
+  font-size: 0.64em;
+  font-weight: 500;
+  color: var(--dialog-note);
+}
+.pci small,
+.pci-impact small {
+  color: var(--dialog-note, var(--muted));
+  font-size: 0.89em;
+}
+.pci-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 2.4vw, 48px);
+  align-items: start;
+}
+.pci-stack,
+.pci-log,
+.pci-report,
+.pci-prior,
+.pci-impact,
+.pci-comparison {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 11px;
+}
+.pci-stack > * {
+  min-width: 0;
+}
+.pci-stack section + section {
+  margin-top: 5px;
+}
+.pci-heading,
+.pci h3,
+.pci-suggest,
+.pci label.pci-check,
+.pci-outcome,
+.pci-outcome strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pci-heading,
+.pci-outcome {
+  flex-wrap: wrap;
+}
+.pci-heading {
+  justify-content: space-between;
+}
+.pci h3,
+.pci p,
+.pci ul {
+  margin: 0;
+}
+.pci h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.09em;
+}
+.pci h3 svg,
+.pci-suggest > svg,
+.pci-outcome strong svg {
+  color: var(--cyan);
+  flex: none;
+}
+.pci-prior,
+.pci-log {
+  gap: 3px;
+  white-space: pre-wrap;
+}
+.pci-prior {
+  padding-left: 12px;
+  border-left: 2px solid var(--dialog-rule);
+  color: var(--dialog-title);
+}
+.pci-feed {
+  padding: 0;
+  list-style: none;
+}
+.pci-feed li {
+  display: grid;
+  grid-template-columns: minmax(110px, 29%) minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 8px;
+  color: var(--dialog-title);
+  align-items: baseline;
+}
+.pci-feed li + li,
+.pci-log + .pci-log {
+  border-top: 1px solid var(--dialog-rule);
+}
+.pci-log + .pci-log {
+  padding-top: 10px;
+}
+.pci-suggest,
+.pci-report,
+.pci-impact {
+  background: var(--dialog-wash, color-mix(in srgb, var(--cyan) 6%, transparent));
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.pci-suggest {
+  gap: 12px;
+}
+.pci-suggest span {
+  display: grid;
+  gap: 3px;
+}
+.pci-report .st-fold,
+.pci .st-fold {
+  min-width: 0;
+}
+.pci-report .st-evidence {
+  padding-inline-start: 20px;
+}
+.pci-comparison {
+  gap: 6px;
+}
+.pci-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(36px, 1.2fr) 4ch;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.94em;
+}
+.pci-reading strong {
+  text-align: right;
+}
+.pci-meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--dialog-note, var(--muted)) 15%, transparent);
+}
+.pci-meter i {
+  display: block;
+  background: var(--cyan);
+  height: 100%;
+  border-radius: inherit;
+}
+.pci-estimate .pci-meter i {
+  background: #9fbaff;
+}
+.pci-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(96px, 1fr);
+  gap: 14px;
+}
+.pci-controls label:only-child {
+  grid-column: 1/-1;
+}
+.pci label {
+  font-size: 0.96em;
+  min-width: 0;
+}
+.pci textarea {
+  resize: vertical;
+  min-height: 62px;
+}
+.pci label.pci-check {
+  cursor: pointer;
+  font-weight: 500;
+}
+.pci label.pci-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex: none;
+  min-height: 0;
+}
+.pci-outcome strong {
+  color: var(--cyan);
+  font-size: 1.1em;
+}
+.pci-outcome strong svg {
+  stroke-width: 2.5;
+}
+.pci footer.st-actions {
+  border-color: var(--dialog-rule);
+}
+.pci button:focus-visible,
+.pci summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .pci .st-link:enabled:hover {
+    color: var(--cyan);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pci .st-btn {
+    transition:
+      transform 150ms ease-out,
+      background-color 150ms ease-out;
+  }
+  .pci .st-btn:enabled:active {
+    transform: scale(0.96);
+  }
+}
+@media (min-width: 860px) and (max-height: 940px) {
+  .pci,
+  .pci-stack,
+  .pci-report {
+    gap: 9px;
+  }
+  .pci-stats {
+    padding-block: 11px;
+  }
+  .pci-report {
+    padding: 10px 14px;
+  }
+  .pci-reading {
+    font-size: 0.9em;
+  }
+  .pci-feed li {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 859px) {
+  .pci-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .pci-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  .pci-stats > div:nth-child(3) {
+    border: 0;
+  }
+  .pci-reading {
+    grid-template-columns: minmax(0, 1.5fr) minmax(36px, 1fr) 4ch;
+    gap: 7px;
+  }
+  .pci-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pci-feed li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+@media (min-width: 860px) and (max-height: 800px) {
+  dialog.st-modal[data-wide]:has(> .pci) {
+    padding: 14px 20px;
+    max-height: 94dvh;
+  }
+  dialog.st-modal:has(> .pci) > header {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+  .pci-stats {
+    padding-block: 9px;
+  }
+  .pci .pci-stack,
+  .pci .pci-report {
+    gap: 7px;
+  }
+  .pci .pci-report {
+    padding: 10px 12px;
+  }
+  .pci .pci-reading {
+    gap: 9px;
+  }
+  .pci .pci-feed li {
+    padding-block: 4px;
+  }
+  .pci .pci-suggest {
+    padding: 9px 12px;
+  }
+}

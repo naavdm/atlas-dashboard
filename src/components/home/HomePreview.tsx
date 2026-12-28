@@ -126,7 +126,7 @@ export function HomePreview({
   React.useEffect(() => {
     if (!previewDocument) return;
     const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (!event.defaultPrevented && event.key === "Escape") {
         event.preventDefault();
         leave();
       }
@@ -384,9 +384,14 @@ export function HomePreview({
         sourceGrid &&
         createPortal(<LiveCanvas {...controls} sourceGrid={sourceGrid} />, canvas)}
       {controls && panel && <LiveDialog {...controls} />}
-      <dialog className="hp-confirm" ref={confirm} aria-labelledby="hp-question">
+      <dialog className="hp-confirm" ref={confirm} aria-labelledby="hp-question" aria-describedby="hp-loss">
         <h3 id="hp-question">Discard unsaved device changes?</h3>
-        <p>{pending.map((id) => profileNames[id]).join(", ")}</p>
+        <p id="hp-loss">You’ll lose edits to these layouts.</p>
+        <ul aria-label="Unsaved layouts">
+          {pending.map((id) => (
+            <li key={id}>{profileNames[id]}</li>
+          ))}
+        </ul>
         <div className="hp-exit">
           <button type="button" onClick={() => confirm.current?.close()}>
             Keep editing

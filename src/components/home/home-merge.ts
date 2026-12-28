@@ -6,7 +6,7 @@ export const emptyHome: SharedHome = { layout: standard, templates: [] };
 export const initialRevision: HomeRevision = { revision: 0, preferences: null };
 
 // Canonicalize lane order, hidden cards and size keys before comparing device snapshots.
-export function sharedHome(prefs: Preferences, base: HomeRevision): SharedHome {
+export function sharedHome(prefs: Preferences | SharedHome, base: HomeRevision): SharedHome {
   const result: SharedHome = {
     layout: decodeLayout(prefs.layout),
     templates: prefs.templates.map((t) => ({ name: t.name, layout: decodeLayout(t.layout) })),

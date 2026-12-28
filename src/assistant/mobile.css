@@ -1,0 +1,124 @@
+body {
+  margin: 0;
+  background: #06131f;
+  color: #e8f4f9;
+  font-family: system-ui, sans-serif;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+.mobile-home {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 42% 0%, #113641 0%, transparent 62%), linear-gradient(160deg, #091c2a, #040d17);
+}
+.mobile-card {
+  width: min(100%, 390px);
+  min-width: 0;
+}
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 650;
+  gap: 12px;
+  letter-spacing: -0.04em;
+  margin-bottom: clamp(28px, 9vh, 84px);
+}
+.mobile-brand svg {
+  color: #81ecea;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #3fb8bf;
+  padding: 10px;
+  background: linear-gradient(140deg, #13535e, #0b2433);
+  box-shadow: 0 0 42px #009aba38;
+}
+.mobile-card h1 {
+  font-size: clamp(27px, 6vw, 36px);
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+  font-weight: 600;
+  margin: 0;
+}
+.mobile-card p {
+  color: #b3cbd8;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 16px 0 22px;
+  overflow-wrap: anywhere;
+}
+.mobile-card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #82f1eb;
+  border: none;
+  border-radius: 14px;
+  color: #052331;
+  padding: 14px;
+  font-weight: 650;
+  min-height: 54px;
+  width: 100%;
+}
+.mobile-card button.mobile-alt {
+  background: transparent;
+  color: #9ebaca;
+  margin-top: 8px;
+}
+.mobile-card button:disabled {
+  opacity: 0.5;
+}
+.mobile-card output {
+  display: block;
+  color: #89efeb;
+  font-size: clamp(26px, 8vw, 42px);
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.mobile-card [role="alert"] {
+  color: #ffcca4;
+}
+.mobile-note {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #99b5c5;
+}
+.mobile-note + .mobile-note {
+  margin-top: 9px;
+}
+.aa[data-remote="true"] {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  inset: 0;
+  max-width: 100%;
+  margin: auto;
+  width: min(1440px, 100%);
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}

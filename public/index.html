@@ -7,9 +7,8 @@
     <meta name="apple-mobile-web-app-title" content="Atlas Dashboard" />
     <title>Atlas Dashboard</title>
     <link rel="icon" href="/atlas/icon.svg" />
-    <link rel="stylesheet" href="/app.css" />
-    <link rel="preload" as="image" href="/atlas/brand/atlas-wordmark.svg" />
-    <link rel="stylesheet" href="/atlas/launch.css" />
+    <link rel="preload" as="style" href="/app.css" />
+    <!-- launch-styles -->
   </head>
   <body>
     <div id="atlas-launch" class="atlas-launch" role="status" aria-live="polite" aria-label="Loading Atlas">
@@ -22,7 +21,8 @@
       </div>
     </div>
     <div id="root" inert aria-hidden="true"></div>
-    <script src="/atlas/launch.js"></script>
-    <script type="module" src="/app.js"></script>
+    <!-- launch-script -->
+    <link id="atlas-styles" rel="stylesheet" href="/app.css" />
+    <script id="atlas-entry" type="module" src="/app.js"></script>
   </body>
 </html>

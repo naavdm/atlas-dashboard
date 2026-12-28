@@ -3,15 +3,30 @@ import { randomUUID } from "node:crypto";
 import { open, readFile, rename, unlink, mkdir, stat } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import {
-  isHomeRevision,
-  type SharedHome,
-  type HomeRevision,
-} from "@shared/atlas-home-preferences";
+import { isHomeRevision, type SharedHome, type HomeRevision } from "@shared/atlas-home-preferences";
 
 type Change = { actor: "owner"; action: "home.layouts.updated"; at: string; revision: number };
 type Saved = HomeRevision & { version: 1; companyId: string; audit: Change[] };
 const publicState = ({ preferences, revision }: HomeRevision) => ({ preferences, revision });
+
+export function parseSavedLayouts(text: string, companyId: string): Saved {
+  const data: Saved = JSON.parse(text, upgradeLayout);
+  if (
+    data.version !== 1 ||
+    data.companyId !== companyId ||
+    !isHomeRevision(publicState(data)) ||
+    !Array.isArray(data.audit) ||
+    !data.audit.every(
+      (item) =>
+        item.actor === "owner" &&
+        item.action === "home.layouts.updated" &&
+        Number.isSafeInteger(item.revision) &&
+        typeof item.at === "string",
+    )
+  )
+    throw new Error("Invalid layout store");
+  return data;
+}
 
 // The standalone workspace already holds an exclusive state lock. Serialize writes within it.
 export class HomeLayouts {
@@ -23,27 +38,19 @@ export class HomeLayouts {
   private async read(): Promise<Saved> {
     try {
       if ((await stat(this.file)).size > 500000) throw new Error("Invalid layout store");
-      const data: Saved = JSON.parse(await readFile(this.file, "utf8"), upgradeLayout);
-      if (
-        data.version !== 1 ||
-        data.companyId !== this.companyId ||
-        !isHomeRevision(publicState(data)) ||
-        !Array.isArray(data.audit) ||
-        !data.audit.every(
-          (item) =>
-            item.actor === "owner" &&
-            item.action === "home.layouts.updated" &&
-            Number.isSafeInteger(item.revision) &&
-            typeof item.at === "string",
-        )
-      )
-        throw new Error("Invalid layout store");
-      return data;
+      return parseSavedLayouts(await readFile(this.file, "utf8"), this.companyId);
     } catch (err) {
       if ((err as NodeJS.ErrnoException).code === "ENOENT")
         return { version: 1, companyId: this.companyId, revision: 0, preferences: null, audit: [] };
       throw err;
     }
+  }
+  async log() {
+    return (await this.read()).audit.map((e) => ({
+      area: "home",
+      action: "Saved Home layout",
+      at: Date.parse(e.at),
+    }));
   }
   async get() {
     return publicState(await this.read());
