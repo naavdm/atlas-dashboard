@@ -1,0 +1,15 @@
+name: Request a private contact channel
+description: Use only if the repository has no private reporting button. Never post details.
+title: "Please provide a private reporting channel"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request is visible to everyone.** If the [Security tab](https://github.com/naavdm/atlas-dashboard/security) offers private reporting, use it instead. Otherwise keep the title unchanged and check the box below. Never post details or attachments.
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Contact request
+      options:
+        - label: Please provide a way to contact a maintainer privately.
+          required: true

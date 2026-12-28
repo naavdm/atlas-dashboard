@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation, upgrades and troubleshooting
+    url: https://github.com/naavdm/atlas-dashboard/blob/main/.github/SUPPORT.md
+    about: Find your data, check a connection or verify a download.
+  - name: Security and sensitive reports
+    url: https://github.com/naavdm/atlas-dashboard/blob/main/.github/SECURITY.md
+    about: Keep details private. Read this first if you suspect a security issue.

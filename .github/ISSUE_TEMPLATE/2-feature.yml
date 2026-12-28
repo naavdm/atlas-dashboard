@@ -1,0 +1,27 @@
+name: Suggest an improvement
+description: Tell us what would make Atlas more useful day to day.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Use invented examples. Omit real workspace names, screenshots of private data, account details, paths, backups, logs, URLs and keys.
+        For possible data exposure or unauthorized access, [follow the private reporting instructions](https://github.com/naavdm/atlas-dashboard/blob/main/.github/SECURITY.md) instead.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: A short example using fictional data helps.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would make that easier?
+      description: Describe the outcome you want and any workaround you use.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Which screen, platform or workspace mode matters most?

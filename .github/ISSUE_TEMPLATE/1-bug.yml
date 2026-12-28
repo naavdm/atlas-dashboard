@@ -1,0 +1,55 @@
+name: Report a bug
+description: Something failed or behaved differently than expected.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Use invented examples. Omit real workspace names, screenshots of private data, account details, paths, backups, logs, URLs and keys.
+        For possible data exposure or unauthorized access, [follow the private reporting instructions](https://github.com/naavdm/atlas-dashboard/blob/main/.github/SECURITY.md) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Atlas version
+      placeholder: e.g. 0.2.0-rc.4
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Where did this happen?
+      options:
+        - Windows desktop
+        - Linux desktop
+        - Linux browser launcher
+        - Browser connected to Atlas Host
+        - Built from source
+        - Other or unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Workspace mode
+      options:
+        - Standalone
+        - Hosting
+        - Connected
+        - Before setup or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this with sample data?
+      description: Include the operating system version, the steps and how often it happens.
+      placeholder: "1. Open a new workspace…"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Summarize any message in your own words.
+    validations:
+      required: true
